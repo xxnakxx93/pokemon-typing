@@ -230,21 +230,35 @@
 
     @keyframes movePop {
       0% { opacity: 1; transform: translate(-50%, 0) scale(0.95); }
-      70% { opacity: 1; transform: translate(-50%, -34px) scale(1.12); }
-      100% { opacity: 0; transform: translate(-50%, -48px) scale(1.05); }
+      70% { opacity: 1; transform: translate(-50%, -34px) scale(1.08); }
+      100% { opacity: 0; transform: translate(-50%, -48px) scale(1.02); }
     }
     .move-callout {
       position: absolute;
-      font-weight: 900;
-      font-size: 0.9rem;
-      padding: 4px 12px;
-      border-radius: 9999px;
-      border: 2.5px solid #0f172a;
-      box-shadow: 0 4px 10px rgba(0,0,0,0.45);
+      font-family: 'VT323', monospace;
+      font-weight: 700;
+      font-size: 1.35rem;
+      letter-spacing: 0.04em;
+      line-height: 1.15;
+      padding: 6px 14px;
+      border-radius: 2px;
+      border: 3px solid #0f172a;
+      box-shadow: 4px 4px 0 rgba(15, 23, 42, 0.75);
+      width: max-content;
+      max-width: 92vw;
       white-space: nowrap;
       pointer-events: none;
-      animation: movePop 1.2s ease-out forwards;
+      animation: movePop 1.25s ease-out forwards;
       z-index: 35;
+    }
+
+    @keyframes bossMidSpawn {
+      0% { transform: scale(0.2); opacity: 0; }
+      60% { transform: scale(1.18); opacity: 1; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    .boss-mid-spawn {
+      animation: bossMidSpawn 0.35s steps(4, end) forwards;
     }
 
     /* High contrast obstacle word badge (kept classic rounded Times New Roman) */
@@ -1037,7 +1051,44 @@
     let isMuted = false;
     let bgmTimer = null;
     let bgmStep = 0;
-    const BGM_NOTES = [262, 330, 392, 523, 392, 330, 294, 349, 440, 587, 440, 349, 330, 392, 494, 659];
+
+    // 10 giai điệu 8-bit riêng biệt cho 10 vùng đất Pokémon
+    const ZONE_BGM = [
+      // Vùng 1: Rừng Viridian (tươi sáng, phiêu lưu)
+      { tempo: 210, type: 'square', notes: [262, 330, 392, 523, 392, 330, 294, 349, 440, 587, 440, 349, 330, 392, 494, 659] },
+      // Vùng 2: Sa Mạc Hoenn (âm hưởng Route 111 / sa mạc)
+      { tempo: 200, type: 'triangle', notes: [294, 349, 440, 415, 349, 294, 262, 294, 349, 440, 523, 440, 415, 349, 330, 294] },
+      // Vùng 3: Quần Đảo Alola (sóng nước rộn ràng)
+      { tempo: 185, type: 'square', notes: [392, 494, 587, 659, 587, 494, 440, 523, 587, 659, 784, 659, 587, 494, 440, 392] },
+      // Vùng 4: Tháp Ma Lavender (Lavender Town bí ẩn)
+      { tempo: 320, type: 'triangle', notes: [523, 784, 494, 740, 523, 784, 494, 740, 415, 622, 440, 659, 392, 587, 370, 554] },
+      // Vùng 5: Núi Tuyết Sinnoh (trong trẻo, lạnh giá)
+      { tempo: 230, type: 'triangle', notes: [659, 587, 523, 494, 440, 494, 523, 659, 784, 659, 587, 523, 494, 440, 392, 440] },
+      // Vùng 6: Hang Pha Lê Johto (ngân nga, kỳ ảo)
+      { tempo: 240, type: 'square', notes: [330, 392, 494, 659, 587, 494, 392, 330, 294, 370, 440, 587, 523, 440, 370, 294] },
+      // Vùng 7: Núi Lửa Cinnabar (mạnh mẽ, nóng bỏng)
+      { tempo: 175, type: 'sawtooth', notes: [220, 220, 262, 220, 330, 294, 262, 247, 220, 220, 262, 294, 330, 392, 349, 330] },
+      // Vùng 8: Thành Phố Kalos (thanh lịch, vui tươi)
+      { tempo: 195, type: 'square', notes: [523, 587, 659, 784, 659, 587, 523, 440, 494, 523, 587, 659, 587, 523, 494, 392] },
+      // Vùng 9: Đấu Trường Galar (sôi động, cổ vũ)
+      { tempo: 165, type: 'square', notes: [349, 440, 523, 698, 523, 440, 392, 494, 587, 784, 587, 494, 523, 659, 784, 880] },
+      // Vùng 10: Giải Vô Địch (hào hùng, kịch tính)
+      { tempo: 155, type: 'sawtooth', notes: [262, 330, 392, 523, 494, 392, 330, 262, 294, 349, 440, 587, 523, 440, 392, 523] }
+    ];
+
+    // Nhạc Pokémon Battle 8-bit cho các màn Boss 10, 20, 30...
+    const BOSS_BATTLE_BGM = {
+      tempo: 130,
+      type: 'square',
+      notes: [330, 330, 349, 330, 392, 330, 349, 330, 440, 392, 349, 330, 294, 330, 349, 392]
+    };
+
+    function getCurrentBgmTrack() {
+      const lv = LEVELS[currentLevelIdx];
+      if (lv && lv.isBoss) return BOSS_BATTLE_BGM;
+      const zIdx = Math.min(ZONE_BGM.length - 1, Math.floor((currentLevelIdx || 0) / 10));
+      return ZONE_BGM[zIdx] || ZONE_BGM[0];
+    }
 
     function ensureAudio() {
       if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
@@ -1062,14 +1113,23 @@
     }
 
     function startBgm() {
-      if (bgmTimer || isMuted) return;
+      stopBgm();
+      if (isMuted) return;
       try { ensureAudio(); } catch (_) {}
+      const track = getCurrentBgmTrack();
+      bgmStep = 0;
       bgmTimer = setInterval(() => {
         if (isPaused || isInMenu || isMuted) return;
         if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
-        playTone(BGM_NOTES[bgmStep % BGM_NOTES.length], 0.12, 'square', 0.02);
+        const note = track.notes[bgmStep % track.notes.length];
+        playTone(note, track.tempo / 1000 * 0.78, track.type, 0.022);
+        // Thêm nhịp bass nhẹ cho màn Boss Battle
+        const lv = LEVELS[currentLevelIdx];
+        if (lv && lv.isBoss && bgmStep % 2 === 0) {
+          playTone(note / 2, track.tempo / 1000 * 0.7, 'sawtooth', 0.015);
+        }
         bgmStep++;
-      }, 220);
+      }, track.tempo);
     }
 
     function stopBgm() {
@@ -1404,9 +1464,9 @@
       }
 
       const callout = document.createElement('div');
-      callout.className = 'move-callout flex items-center gap-1.5';
-      callout.style.left = `${targetX}px`;
-      callout.style.top = `${Math.max(40, targetY - 78)}px`;
+      callout.className = 'move-callout flex items-center gap-2';
+      callout.style.left = `${Math.min(Math.max(targetX, 140), trackScene.clientWidth - 140)}px`;
+      callout.style.top = `${Math.max(40, targetY - 82)}px`;
       callout.style.background = fx.bg;
       callout.style.color = fx.text;
       callout.innerHTML = `${getPokeSprite(poke.id, 34)} <span>${saveData.trainerName || 'Ash'} • ${poke.name}: ${activeMove.vi}!</span>`;
@@ -1743,8 +1803,15 @@
       const word = pickWord(lv.pool);
       const el = document.createElement('div');
       el.className = 'absolute bottom-[30px] flex flex-col items-center gap-1';
-      const startX = trackScene.clientWidth + 20;
+      // Màn Boss: 50% cơ hội tạo chữ đột xuất ngay ở giữa màn hình
+      const isMidSpawn = lv.isBoss && Math.random() < 0.5;
+      const startX = isMidSpawn
+        ? Math.max(260, Math.round(trackScene.clientWidth * (0.42 + Math.random() * 0.16)))
+        : trackScene.clientWidth + 20;
       el.style.left = `${startX}px`;
+      if (isMidSpawn) {
+        el.classList.add('boss-mid-spawn');
+      }
 
       const obs = { word, typed: 0, x: startX, el };
       const ballType = lv.isBoss ? 'master' : (lv.number > 40 ? 'great' : 'poke');
@@ -1754,6 +1821,8 @@
       `;
       obstaclesLayer.appendChild(el);
       obstacles.push(obs);
+      // Sắp xếp lại thứ tự theo vị trí gần Ash nhất để gõ đúng mục tiêu phía trước
+      obstacles.sort((a, b) => a.x - b.x);
       renderObstacleWord(obs);
       highlightNextKey();
     }
