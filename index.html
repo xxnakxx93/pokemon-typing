@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Hành Trình Pokémon - Tập Gõ 10 Ngón</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <link href="https://fonts.googleapis.com/css2?family=VT323&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&family=VT323&display=swap" rel="stylesheet" />
   <style>
     * { box-sizing: border-box; }
     body {
@@ -13,6 +13,29 @@
       user-select: none;
       overflow-x: hidden;
       margin: 0;
+    }
+    .font-ui {
+      font-family: 'VT323', monospace;
+      letter-spacing: 0.03em;
+    }
+    .home-title-stroke {
+      font-family: 'VT323', monospace;
+      font-weight: 700;
+      color: #ffffff;
+      -webkit-text-stroke: 3px #0f172a;
+      paint-order: stroke fill;
+      text-shadow: 5px 5px 0 #0f172a;
+    }
+    .game-card-pro {
+      background: #f8fafc;
+      border-radius: 2px;
+      border: 4px solid #0f172a;
+      box-shadow: 5px 5px 0 rgba(15, 23, 42, 0.65);
+      transition: transform 0.1s steps(2, end), box-shadow 0.1s steps(2, end);
+    }
+    .game-card-pro:hover {
+      transform: translate(-2px, -3px);
+      box-shadow: 7px 8px 0 rgba(15, 23, 42, 0.75);
     }
     .font-display {
       font-family: 'VT323', monospace;
@@ -362,11 +385,297 @@
 </head>
 <body class="bg-sky-400 min-h-screen flex flex-col">
 
+  <!-- ===================== MÀN HÌNH TRANG CHỦ: GÓC ĐẬU BẮP ===================== -->
+  <div id="homeScreen" class="font-ui flex flex-col min-h-screen w-full relative overflow-x-hidden bg-[#6ec6ff]">
+    <!-- Ảnh nền phong cảnh thế giới hoạt hình (SVG Vector HD) -->
+    <div class="pointer-events-none fixed inset-0 z-0 overflow-hidden">
+      <svg viewBox="0 0 1440 820" preserveAspectRatio="xMidYMid slice" class="w-full h-full">
+        <defs>
+          <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#4facfe"/>
+            <stop offset="52%" stop-color="#a8e6ff"/>
+            <stop offset="100%" stop-color="#fff4d6"/>
+          </linearGradient>
+          <radialGradient id="sunGlow" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#fff9c4" stop-opacity="0.95"/>
+            <stop offset="45%" stop-color="#fde047" stop-opacity="0.45"/>
+            <stop offset="100%" stop-color="#fde047" stop-opacity="0"/>
+          </radialGradient>
+          <linearGradient id="hillFar" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#93c5fd"/>
+            <stop offset="100%" stop-color="#c4b5fd"/>
+          </linearGradient>
+          <linearGradient id="hillMid" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#86efac"/>
+            <stop offset="100%" stop-color="#22c55e"/>
+          </linearGradient>
+          <linearGradient id="hillNear" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#a3e635"/>
+            <stop offset="100%" stop-color="#16a34a"/>
+          </linearGradient>
+          <linearGradient id="roadGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#fef3c7"/>
+            <stop offset="100%" stop-color="#fcd34d"/>
+          </linearGradient>
+        </defs>
+        <!-- Bầu trời -->
+        <rect width="1440" height="820" fill="url(#skyGrad)"/>
+        <!-- Quầng sáng mặt trời -->
+        <circle cx="1180" cy="140" r="240" fill="url(#sunGlow)"/>
+        <!-- Cầu vồng mờ phía xa -->
+        <g opacity="0.22" fill="none" stroke-width="18">
+          <path d="M 180 540 A 520 340 0 0 1 1260 540" stroke="#f87171"/>
+          <path d="M 198 540 A 502 322 0 0 1 1242 540" stroke="#fbbf24"/>
+          <path d="M 216 540 A 484 304 0 0 1 1224 540" stroke="#4ade80"/>
+          <path d="M 234 540 A 466 286 0 0 1 1206 540" stroke="#38bdf8"/>
+        </g>
+        <!-- Mây bồng bềnh -->
+        <g fill="#ffffff" opacity="0.92">
+          <ellipse cx="160" cy="120" rx="68" ry="26"/><ellipse cx="120" cy="128" rx="40" ry="22"/><ellipse cx="205" cy="128" rx="42" ry="20"/>
+          <ellipse cx="620" cy="86" rx="82" ry="28"/><ellipse cx="565" cy="96" rx="46" ry="22"/><ellipse cx="680" cy="96" rx="48" ry="20"/>
+          <ellipse cx="1020" cy="150" rx="74" ry="26"/><ellipse cx="970" cy="158" rx="40" ry="20"/><ellipse cx="1070" cy="160" rx="42" ry="18"/>
+          <ellipse cx="1320" cy="240" rx="60" ry="22"/><ellipse cx="1280" cy="248" rx="34" ry="18"/>
+        </g>
+        <!-- Núi xa -->
+        <path d="M0,560 Q220,410 460,520 T980,480 T1440,510 L1440,820 L0,820 Z" fill="url(#hillFar)" opacity="0.7"/>
+        <!-- Đồi giữa -->
+        <path d="M0,610 Q280,490 620,590 T1440,540 L1440,820 L0,820 Z" fill="url(#hillMid)"/>
+        <!-- Ngôi nhà nhỏ bên phải -->
+        <g transform="translate(1240, 495)">
+          <rect x="0" y="34" width="66" height="46" rx="4" fill="#fef3c7" stroke="#92400e" stroke-width="2"/>
+          <polygon points="-10,38 33,2 76,38" fill="#ef4444" stroke="#991b1b" stroke-width="2"/>
+          <rect x="24" y="54" width="18" height="26" rx="3" fill="#b45309"/>
+          <rect x="8" y="46" width="12" height="12" rx="2" fill="#38bdf8" stroke="#0369a1" stroke-width="1.5"/>
+          <rect x="46" y="46" width="12" height="12" rx="2" fill="#38bdf8" stroke="#0369a1" stroke-width="1.5"/>
+        </g>
+        <!-- Ngôi nhà nhỏ bên trái -->
+        <g transform="translate(110, 520) scale(0.85)">
+          <rect x="0" y="34" width="64" height="44" rx="4" fill="#ffedd5" stroke="#9a3412" stroke-width="2"/>
+          <polygon points="-8,38 32,4 72,38" fill="#f97316" stroke="#9a3412" stroke-width="2"/>
+          <rect x="22" y="54" width="18" height="24" rx="3" fill="#7c2d12"/>
+        </g>
+        <!-- Đồi gần -->
+        <path d="M0,665 Q360,565 760,675 T1440,625 L1440,820 L0,820 Z" fill="url(#hillNear)"/>
+        <!-- Con đường nhỏ uốn lượn -->
+        <path d="M520,820 Q640,715 740,680 Q820,655 960,665 Q800,720 710,820 Z" fill="url(#roadGrad)" opacity="0.85"/>
+        <!-- Cây xanh 2 bên -->
+        <g>
+          <rect x="52" y="610" width="14" height="58" rx="4" fill="#78350f"/>
+          <circle cx="59" cy="590" r="34" fill="#22c55e"/><circle cx="38" cy="605" r="24" fill="#4ade80"/><circle cx="80" cy="608" r="22" fill="#16a34a"/>
+          <rect x="1360" y="585" width="16" height="68" rx="4" fill="#78350f"/>
+          <circle cx="1368" cy="562" r="38" fill="#22c55e"/><circle cx="1342" cy="580" r="26" fill="#4ade80"/><circle cx="1392" cy="582" r="25" fill="#16a34a"/>
+        </g>
+        <!-- Bông hoa nhỏ dưới cỏ -->
+        <g>
+          <circle cx="260" cy="720" r="6" fill="#f472b6"/><circle cx="260" cy="720" r="2.5" fill="#fef08a"/>
+          <circle cx="310" cy="755" r="5" fill="#ffffff"/><circle cx="310" cy="755" r="2" fill="#facc15"/>
+          <circle cx="1080" cy="735" r="6" fill="#facc15"/><circle cx="1080" cy="735" r="2.5" fill="#ea580c"/>
+          <circle cx="1150" cy="765" r="5" fill="#f472b6"/><circle cx="1150" cy="765" r="2" fill="#ffffff"/>
+        </g>
+      </svg>
+    </div>
+
+    <div class="relative z-10 max-w-6xl w-full mx-auto px-4 sm:px-6 py-5 sm:py-7 flex-1 flex flex-col gap-5">
+      <!-- Header Trang chủ -->
+      <header class="flex flex-wrap items-start justify-between gap-4">
+        <div class="flex flex-col gap-2">
+          <h1 class="home-title-stroke text-6xl sm:text-7xl tracking-wide leading-none">
+            Góc Đậu Bắp
+          </h1>
+          <button id="homeQuickPlayBtn" class="pill-8bit w-fit bg-amber-400 hover:bg-amber-300 active:translate-y-0.5 text-slate-900 font-bold text-lg sm:text-xl px-4 py-1.5 transition flex items-center gap-2">
+            <span>▶ Chơi tiếp: Hành Trình Pokémon, màn <span id="homeNextLv">1</span></span>
+          </button>
+        </div>
+
+        <div class="flex items-center gap-2 sm:gap-2.5 pt-1">
+          <div class="pill-8bit bg-indigo-950 text-yellow-300 font-bold text-lg px-3.5 py-1 flex items-center gap-1.5">
+            <span>⭐</span><span id="homeStars">0</span>
+          </div>
+          <div class="pill-8bit bg-amber-950 text-amber-300 font-bold text-lg px-3.5 py-1 flex items-center gap-1.5">
+            <span>🪙</span><span id="homeCoins">0</span>
+          </div>
+          <button id="homeTrainerBtn" class="pill-8bit bg-white hover:bg-slate-100 text-slate-900 font-bold text-lg px-4 py-1 transition">
+            Cài đặt
+          </button>
+          <button id="homeMuteBtn" class="pill-8bit bg-white hover:bg-slate-100 text-slate-900 w-10 h-10 flex items-center justify-center text-lg transition" title="Bật/Tắt âm thanh">
+            🔊
+          </button>
+        </div>
+      </header>
+
+      <!-- Hàng 1: Tin học & Toán -->
+      <section class="flex flex-col gap-2.5">
+        <div class="pill-8bit w-fit bg-white px-3.5 py-0.5 font-bold text-lg text-slate-900 flex items-center gap-1.5">
+          <span>🎯</span><span>Tin học &amp; Toán</span>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3.5">
+          <!-- Thẻ game chính: Hành Trình Pokémon -->
+          <button id="playTypingGameBtn" class="game-card-pro group text-left p-2 flex flex-col cursor-pointer">
+            <div class="w-full h-28 bg-gradient-to-br from-sky-400 via-emerald-300 to-amber-200 border-4 border-slate-900 flex items-center justify-center gap-1 overflow-hidden relative">
+              <div class="absolute inset-x-0 bottom-0 h-8 bg-emerald-600 border-t-4 border-slate-900"></div>
+              <img src="https://play.pokemonshowdown.com/sprites/gen5/pikachu.png" alt="Pikachu" class="w-20 h-20 object-contain pixel-img group-hover:scale-110 transition relative z-10 drop-shadow" />
+              <div class="relative z-10 bg-white px-2 py-0.5 border-2 border-slate-900 shadow font-bold text-base text-slate-900 -ml-2">ABC</div>
+              <span class="absolute top-1.5 left-1.5 bg-emerald-500 text-white text-xs font-bold px-2 py-0.5 border-2 border-slate-900">CHƠI NGAY</span>
+            </div>
+            <div class="px-1 pt-2 pb-1">
+              <div class="font-bold text-2xl text-slate-900 leading-none">Hành Trình Pokémon</div>
+              <div class="text-base text-slate-600 font-bold mt-1 leading-none">Tập gõ 10 ngón</div>
+              <div class="text-base font-bold text-amber-600 mt-1.5 leading-none">⭐ <span id="homeTypingStars">0</span>/600</div>
+            </div>
+          </button>
+
+          <!-- Tay đua siêu tính -->
+          <div class="game-card-pro p-2 flex flex-col opacity-90 cursor-not-allowed">
+            <div class="w-full h-28 bg-gradient-to-br from-orange-300 via-amber-200 to-rose-200 border-4 border-slate-900 flex items-center justify-center relative overflow-hidden">
+              <div class="absolute inset-x-0 bottom-0 h-8 bg-amber-600/60 border-t-4 border-slate-900"></div>
+              <span class="text-5xl drop-shadow-md relative z-10">🏎️</span>
+              <span class="absolute top-1.5 right-1.5 bg-slate-900 text-amber-300 text-xs font-bold px-2 py-0.5">Sắp ra mắt</span>
+            </div>
+            <div class="px-1 pt-2 pb-1">
+              <div class="font-bold text-2xl text-slate-900 leading-none">Tay đua siêu tính</div>
+              <div class="text-base text-slate-600 font-bold mt-1 leading-none">Tính nhanh</div>
+              <div class="text-base font-bold text-slate-500 mt-1.5 leading-none">⭐ 0/60</div>
+            </div>
+          </div>
+
+          <!-- Kéo co đấu voi -->
+          <div class="game-card-pro p-2 flex flex-col opacity-90 cursor-not-allowed">
+            <div class="w-full h-28 bg-gradient-to-br from-amber-100 via-yellow-200 to-emerald-200 border-4 border-slate-900 flex items-center justify-center relative overflow-hidden">
+              <div class="absolute inset-x-0 bottom-0 h-8 bg-emerald-600/50 border-t-4 border-slate-900"></div>
+              <span class="text-5xl drop-shadow-md relative z-10">🐘</span>
+              <span class="absolute top-1.5 right-1.5 bg-slate-900 text-amber-300 text-xs font-bold px-2 py-0.5">Sắp ra mắt</span>
+            </div>
+            <div class="px-1 pt-2 pb-1">
+              <div class="font-bold text-2xl text-slate-900 leading-none">Kéo co đấu voi</div>
+              <div class="text-base text-slate-600 font-bold mt-1 leading-none">Bốn phép tính</div>
+              <div class="text-base font-bold text-slate-500 mt-1.5 leading-none">⭐ 0/60</div>
+            </div>
+          </div>
+
+          <!-- Pháo thủ săn số -->
+          <div class="game-card-pro p-2 flex flex-col opacity-90 cursor-not-allowed">
+            <div class="w-full h-28 bg-gradient-to-br from-sky-200 via-fuchsia-200 to-pink-200 border-4 border-slate-900 flex items-center justify-center relative overflow-hidden">
+              <span class="text-5xl drop-shadow-md relative z-10">🎈</span>
+              <span class="absolute top-1.5 right-1.5 bg-slate-900 text-amber-300 text-xs font-bold px-2 py-0.5">Sắp ra mắt</span>
+            </div>
+            <div class="px-1 pt-2 pb-1">
+              <div class="font-bold text-2xl text-slate-900 leading-none">Pháo thủ săn số</div>
+              <div class="text-base text-slate-600 font-bold mt-1 leading-none">Tính nhẩm</div>
+              <div class="text-base font-bold text-slate-500 mt-1.5 leading-none">⭐ 0/60</div>
+            </div>
+          </div>
+
+          <!-- Giải mã rương báu -->
+          <div class="game-card-pro p-2 flex flex-col opacity-90 cursor-not-allowed">
+            <div class="w-full h-28 bg-gradient-to-br from-indigo-300 via-purple-300 to-violet-400 border-4 border-slate-900 flex items-center justify-center relative overflow-hidden">
+              <span class="text-5xl drop-shadow-md relative z-10">🎁</span>
+              <span class="absolute top-1.5 right-1.5 bg-slate-900 text-amber-300 text-xs font-bold px-2 py-0.5">Sắp ra mắt</span>
+            </div>
+            <div class="px-1 pt-2 pb-1">
+              <div class="font-bold text-2xl text-slate-900 leading-none">Giải mã rương báu</div>
+              <div class="text-base text-slate-600 font-bold mt-1 leading-none">Suy luận, logic</div>
+              <div class="text-base font-bold text-slate-500 mt-1.5 leading-none">⭐ 0/60</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Hàng 2: Tiếng Anh, Khoa học, Lịch sử - Địa lý & Thi đấu -->
+      <section class="flex flex-col gap-2.5">
+        <div class="flex flex-wrap gap-2">
+          <div class="pill-8bit bg-white px-3.5 py-0.5 font-bold text-lg text-slate-900 flex items-center gap-1.5">
+            <span>📖</span><span>Tiếng Anh</span>
+          </div>
+          <div class="pill-8bit bg-white px-3.5 py-0.5 font-bold text-lg text-slate-900 flex items-center gap-1.5">
+            <span>🌿</span><span>Khoa học</span>
+          </div>
+          <div class="pill-8bit bg-white px-3.5 py-0.5 font-bold text-lg text-slate-900 flex items-center gap-1.5">
+            <span>🌍</span><span>Lịch sử, Địa lý</span>
+          </div>
+          <div class="pill-8bit bg-white px-3.5 py-0.5 font-bold text-lg text-slate-900 flex items-center gap-1.5">
+            <span>🏅</span><span>Thi đấu</span>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3.5">
+          <!-- Câu cá bắt từ -->
+          <div class="game-card-pro p-2 flex flex-col opacity-90 cursor-not-allowed">
+            <div class="w-full h-28 bg-gradient-to-br from-cyan-200 via-sky-300 to-blue-300 border-4 border-slate-900 flex items-center justify-center relative overflow-hidden">
+              <span class="text-5xl drop-shadow-md relative z-10">🎣</span>
+              <span class="absolute top-1.5 right-1.5 bg-slate-900 text-amber-300 text-xs font-bold px-2 py-0.5">Sắp ra mắt</span>
+            </div>
+            <div class="px-1 pt-2 pb-1">
+              <div class="font-bold text-2xl text-slate-900 leading-none">Câu cá bắt từ</div>
+              <div class="text-base text-slate-600 font-bold mt-1 leading-none">100 từ, 5 chủ đề</div>
+              <div class="text-base font-bold text-slate-500 mt-1.5 leading-none">⭐ 0/45</div>
+            </div>
+          </div>
+
+          <!-- Nhà máy phân loại -->
+          <div class="game-card-pro p-2 flex flex-col opacity-90 cursor-not-allowed">
+            <div class="w-full h-28 bg-gradient-to-br from-emerald-200 via-teal-200 to-cyan-200 border-4 border-slate-900 flex items-center justify-center relative overflow-hidden">
+              <span class="text-5xl drop-shadow-md relative z-10">🧪</span>
+              <span class="absolute top-1.5 right-1.5 bg-slate-900 text-amber-300 text-xs font-bold px-2 py-0.5">Sắp ra mắt</span>
+            </div>
+            <div class="px-1 pt-2 pb-1">
+              <div class="font-bold text-2xl text-slate-900 leading-none">Nhà máy phân loại</div>
+              <div class="text-base text-slate-600 font-bold mt-1 leading-none">Quan sát, phân loại</div>
+              <div class="text-base font-bold text-slate-500 mt-1.5 leading-none">⭐ 0/36</div>
+            </div>
+          </div>
+
+          <!-- Bay khắp năm châu -->
+          <div class="game-card-pro p-2 flex flex-col opacity-90 cursor-not-allowed">
+            <div class="w-full h-28 bg-gradient-to-br from-indigo-900 via-blue-700 to-sky-400 border-4 border-slate-900 flex items-center justify-center relative overflow-hidden">
+              <span class="text-5xl drop-shadow-md relative z-10">✈️</span>
+              <span class="absolute top-1.5 right-1.5 bg-slate-900 text-amber-300 text-xs font-bold px-2 py-0.5">Sắp ra mắt</span>
+            </div>
+            <div class="px-1 pt-2 pb-1">
+              <div class="font-bold text-2xl text-slate-900 leading-none">Bay khắp năm châu</div>
+              <div class="text-base text-slate-600 font-bold mt-1 leading-none">Các nước thế giới</div>
+              <div class="text-base font-bold text-slate-500 mt-1.5 leading-none">⭐ 0/18</div>
+            </div>
+          </div>
+
+          <!-- Chuyến tàu xuyên Việt -->
+          <div class="game-card-pro p-2 flex flex-col opacity-90 cursor-not-allowed">
+            <div class="w-full h-28 bg-gradient-to-br from-sky-300 via-emerald-200 to-amber-200 border-4 border-slate-900 flex items-center justify-center relative overflow-hidden">
+              <span class="text-5xl drop-shadow-md relative z-10">🚄</span>
+              <span class="absolute top-1.5 right-1.5 bg-slate-900 text-amber-300 text-xs font-bold px-2 py-0.5">Sắp ra mắt</span>
+            </div>
+            <div class="px-1 pt-2 pb-1">
+              <div class="font-bold text-2xl text-slate-900 leading-none">Tàu xuyên Việt</div>
+              <div class="text-base text-slate-600 font-bold mt-1 leading-none">Đất nước Việt Nam</div>
+              <div class="text-base font-bold text-slate-500 mt-1.5 leading-none">⭐ 0/18</div>
+            </div>
+          </div>
+
+          <!-- Giải đấu -->
+          <div class="box-8bit bg-gradient-to-b from-amber-300 via-amber-400 to-orange-400 p-4 flex flex-col items-center justify-center text-center cursor-not-allowed relative">
+            <span class="absolute top-2 right-2 bg-slate-900 text-amber-300 text-xs font-bold px-2 py-0.5">Sắp ra mắt</span>
+            <span class="text-5xl drop-shadow-md mb-1.5">🏆</span>
+            <div class="font-bold text-3xl text-slate-900 leading-none">Giải đấu</div>
+            <div class="text-base text-amber-950 font-bold mt-1 leading-tight">2 đến 6 đội thi nhiều trò</div>
+          </div>
+        </div>
+      </section>
+
+      <footer class="mt-auto pt-1 text-center">
+        <span class="pill-8bit inline-block bg-white text-slate-900 text-base font-bold px-5 py-1">
+          Góc Đậu Bắp • Không gian học mà chơi dành cho bé
+        </span>
+      </footer>
+    </div>
+  </div>
+
   <!-- ===================== MÀN HÌNH BẢN ĐỒ MENU ===================== -->
-  <div id="mapScreen" class="flex flex-col min-h-screen w-full bg-gradient-to-b from-sky-400 via-sky-300 to-emerald-400">
+  <div id="mapScreen" class="hidden flex-col min-h-screen w-full bg-gradient-to-b from-sky-400 via-sky-300 to-emerald-400">
     <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b-4 border-slate-800 px-3 sm:px-6 py-3 shadow-md">
       <div class="max-w-5xl mx-auto flex flex-wrap items-center justify-between gap-2">
         <div class="flex items-center gap-2.5">
+          <button id="backToHomeBtn" class="bg-sky-100 hover:bg-sky-200 text-slate-900 font-extrabold text-xs sm:text-sm px-2.5 py-1.5 rounded-full border-2 border-slate-900 shadow shrink-0" title="Về trang chủ Góc Đậu Bắp">
+            🏠 Trang chủ
+          </button>
           <svg width="46" height="46" viewBox="0 0 16 16" shape-rendering="crispEdges" class="shrink-0 drop-shadow-[0_2px_0_#0f172a]">
             <rect x="5" y="1" width="6" height="1" fill="#0f172a"/>
             <rect x="3" y="2" width="2" height="1" fill="#0f172a"/>
@@ -1042,6 +1351,7 @@
     function toggleMute() {
       isMuted = !isMuted;
       const icon = isMuted ? '🔇' : '🔊';
+      if (homeMuteBtn) homeMuteBtn.textContent = icon;
       mapMuteBtn.textContent = icon;
       gameMuteBtn.textContent = icon;
       if (isMuted) stopBgm();
@@ -1049,6 +1359,13 @@
     }
 
     // ===================== THAM CHIẾU DOM =====================
+    const homeScreen = document.getElementById('homeScreen');
+    const homeStars = document.getElementById('homeStars');
+    const homeCoins = document.getElementById('homeCoins');
+    const homeTypingStars = document.getElementById('homeTypingStars');
+    const homeNextLv = document.getElementById('homeNextLv');
+    const homeMuteBtn = document.getElementById('homeMuteBtn');
+
     const mapScreen = document.getElementById('mapScreen');
     const mapPathContainer = document.getElementById('mapPathContainer');
     const mapStars = document.getElementById('mapStars');
@@ -1452,6 +1769,31 @@
       });
     }
 
+    function showHomeScreen() {
+      isInMenu = true;
+      isPaused = true;
+      setScenePaused(true);
+      stopBgm();
+      if (animFrameId) { cancelAnimationFrame(animFrameId); animFrameId = null; }
+      if (wpmTimer) { clearInterval(wpmTimer); wpmTimer = null; }
+
+      pauseModal.classList.add('hidden'); pauseModal.classList.remove('flex');
+      resultModal.classList.add('hidden'); resultModal.classList.remove('flex');
+      gameContainer.classList.add('hidden'); gameContainer.classList.remove('flex');
+      mapScreen.classList.add('hidden'); mapScreen.classList.remove('flex');
+      homeScreen.classList.remove('hidden'); homeScreen.classList.add('flex');
+
+      homeStars.textContent = saveData.stars;
+      homeCoins.textContent = saveData.coins;
+      homeTypingStars.textContent = saveData.stars;
+      let nextIdx = 0;
+      for (let i = 0; i < LEVELS.length; i++) {
+        if (isLevelUnlocked(i)) nextIdx = i;
+        else break;
+      }
+      homeNextLv.textContent = nextIdx + 1;
+    }
+
     function showMapMenu() {
       isInMenu = true;
       isPaused = true;
@@ -1460,6 +1802,7 @@
       if (animFrameId) { cancelAnimationFrame(animFrameId); animFrameId = null; }
       if (wpmTimer) { clearInterval(wpmTimer); wpmTimer = null; }
 
+      homeScreen.classList.add('hidden'); homeScreen.classList.remove('flex');
       pauseModal.classList.add('hidden'); pauseModal.classList.remove('flex');
       resultModal.classList.add('hidden'); resultModal.classList.remove('flex');
       gameContainer.classList.add('hidden'); gameContainer.classList.remove('flex');
@@ -1892,6 +2235,22 @@
     }
 
     // ===================== GẮN SỰ KIỆN =====================
+    homeMuteBtn.onclick = toggleMute;
+    document.getElementById('homeTrainerBtn').onclick = openTrainerModal;
+    document.getElementById('playTypingGameBtn').onclick = () => {
+      showMapMenu();
+      if (!saveData.hasChosenTrainer) openTrainerModal();
+    };
+    document.getElementById('homeQuickPlayBtn').onclick = () => {
+      let nextIdx = 0;
+      for (let i = 0; i < LEVELS.length; i++) {
+        if (isLevelUnlocked(i)) nextIdx = i;
+        else break;
+      }
+      startLevel(nextIdx);
+    };
+    document.getElementById('backToHomeBtn').onclick = showHomeScreen;
+
     mapMuteBtn.onclick = toggleMute;
     gameMuteBtn.onclick = toggleMute;
     document.getElementById('openTrainerBtn').onclick = openTrainerModal;
@@ -1917,8 +2276,7 @@
 
     window.addEventListener('DOMContentLoaded', () => {
       renderKeyboard();
-      showMapMenu();
-      if (!saveData.hasChosenTrainer) openTrainerModal();
+      showHomeScreen();
     });
   </script>
 </body>
