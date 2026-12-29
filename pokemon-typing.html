@@ -1,0 +1,1529 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hành Trình Pokémon - Tập Gõ 10 Ngón</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=JetBrains+Mono:wght@700;800&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Times New Roman', Times, serif;
+      user-select: none;
+      overflow-x: hidden;
+    }
+    .font-display {
+      font-family: 'Times New Roman', Times, serif;
+    }
+    .font-display {
+      font-family: 'Baloo 2', 'Nunito', sans-serif;
+    }
+
+    /* Treasure Map Zone Card */
+    .treasure-zone {
+      position: relative;
+      border-radius: 1.5rem;
+      border: 4px solid rgba(255, 255, 255, 0.85);
+      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.25), inset 0 2px 0 rgba(255,255,255,0.4);
+      overflow: hidden;
+    }
+    .treasure-deco {
+      position: absolute;
+      opacity: 0.45;
+      pointer-events: none;
+      filter: drop-shadow(0 2px 2px rgba(0,0,0,0.2));
+    }
+    .treasure-path-line {
+      height: 6px;
+      border-top: 5px dashed rgba(255, 255, 255, 0.8);
+      filter: drop-shadow(0 2px 2px rgba(0,0,0,0.35));
+    }
+
+    /* Poké Ball Map Nodes */
+    .map-node {
+      position: relative;
+      width: 54px;
+      height: 54px;
+      border-radius: 9999px;
+      border: 3px solid #1e293b;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+      box-shadow: 0 5px 0 #0f172a, 0 8px 14px rgba(0,0,0,0.3);
+      overflow: visible;
+    }
+    @media (min-width: 640px) {
+      .map-node { width: 62px; height: 62px; }
+    }
+    .map-node:not(:disabled):hover {
+      transform: translateY(-4px) scale(1.06);
+      box-shadow: 0 8px 0 #0f172a, 0 12px 18px rgba(0,0,0,0.35);
+    }
+    .map-node:not(:disabled):active {
+      transform: translateY(2px);
+      box-shadow: 0 2px 0 #0f172a;
+    }
+    .map-node::before {
+      content: '';
+      position: absolute;
+      left: 0; right: 0; top: 50%;
+      height: 4px;
+      background: #1e293b;
+      transform: translateY(-50%);
+      z-index: 1;
+    }
+    .map-node .node-label {
+      position: relative;
+      z-index: 2;
+      width: 26px;
+      height: 26px;
+      border-radius: 9999px;
+      background: #ffffff;
+      border: 3px solid #1e293b;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 0.85rem;
+      color: #0f172a;
+      box-shadow: inset 0 -2px 0 #cbd5e1;
+    }
+    .map-node-unlocked {
+      background: linear-gradient(180deg, #ef4444 0%, #dc2626 48%, #ffffff 52%, #f1f5f9 100%);
+    }
+    .map-node-mastered {
+      background: linear-gradient(180deg, #2563eb 0%, #1d4ed8 48%, #ffffff 52%, #e2e8f0 100%);
+      box-shadow: 0 0 0 3px #facc15, 0 5px 0 #0f172a;
+    }
+    .map-node-boss {
+      background: linear-gradient(180deg, #7e22ce 0%, #6b21a8 48%, #ffffff 52%, #f3e8ff 100%);
+      box-shadow: 0 0 0 3px #fbbf24, 0 5px 0 #0f172a;
+    }
+    .map-node-locked {
+      background: linear-gradient(180deg, #64748b 0%, #475569 48%, #cbd5e1 52%, #94a3b8 100%);
+      opacity: 0.8;
+      cursor: not-allowed;
+    }
+    .boss-crown {
+      position: absolute;
+      top: -16px;
+      font-size: 18px;
+      z-index: 3;
+      filter: drop-shadow(0 2px 2px rgba(0,0,0,0.4));
+    }
+
+    /* Scrolling Road & Fence */
+    @keyframes scrollLeft {
+      from { background-position-x: 0; }
+      to { background-position-x: -160px; }
+    }
+    .scrolling-fence {
+      background-image: repeating-linear-gradient(
+        90deg,
+        #e2e8f0 0px, #e2e8f0 14px,
+        #94a3b8 14px, #94a3b8 18px,
+        transparent 18px, transparent 36px
+      );
+      animation: scrollLeft 1.1s linear infinite;
+    }
+    .scrolling-road {
+      background-image: repeating-linear-gradient(
+        90deg,
+        rgba(0,0,0,0.06) 0px, rgba(0,0,0,0.06) 18px,
+        transparent 18px, transparent 40px
+      );
+      animation: scrollLeft 0.7s linear infinite;
+    }
+    .paused-anim {
+      animation-play-state: paused !important;
+    }
+
+    @keyframes bikeBounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-4px); }
+    }
+    .ash-bike {
+      animation: bikeBounce 0.35s ease-in-out infinite;
+    }
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-6px); }
+      75% { transform: translateX(6px); }
+    }
+    .shake-hit {
+      animation: shake 0.25s ease-in-out 2;
+    }
+
+    @keyframes beamFlash {
+      0% { opacity: 1; transform: scaleY(1.5); }
+      65% { opacity: 0.95; transform: scaleY(1.1); }
+      100% { opacity: 0; transform: scaleY(0.15); }
+    }
+    .attack-beam {
+      position: absolute;
+      transform-origin: left center;
+      pointer-events: none;
+      animation: beamFlash 0.75s ease-out forwards;
+      border: 2.5px solid #0f172a;
+      z-index: 25;
+    }
+
+    @keyframes pixelBoltFlash {
+      0% { opacity: 1; filter: drop-shadow(0 0 8px #facc15); transform: scaleY(1.15); }
+      25% { opacity: 0.75; }
+      50% { opacity: 1; filter: drop-shadow(0 0 12px #fef08a); transform: scaleY(0.95); }
+      100% { opacity: 0; transform: scaleY(0.25); }
+    }
+    .pixel-bolt {
+      position: absolute;
+      transform-origin: left center;
+      pointer-events: none;
+      animation: pixelBoltFlash 0.8s steps(6, end) forwards;
+      z-index: 26;
+    }
+
+    .pixel-projectile {
+      position: absolute;
+      pointer-events: none;
+      z-index: 26;
+      filter: drop-shadow(0 3px 0 rgba(15, 23, 42, 0.7));
+    }
+
+    @keyframes movePop {
+      0% { opacity: 1; transform: translate(-50%, 0) scale(0.95); }
+      70% { opacity: 1; transform: translate(-50%, -34px) scale(1.12); }
+      100% { opacity: 0; transform: translate(-50%, -48px) scale(1.05); }
+    }
+    .move-callout {
+      position: absolute;
+      font-weight: 900;
+      font-size: 0.85rem;
+      padding: 3px 10px;
+      border-radius: 9999px;
+      border: 2.5px solid #0f172a;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.45);
+      white-space: nowrap;
+      pointer-events: none;
+      animation: movePop 1.2s ease-out forwards;
+      z-index: 35;
+    }
+
+    /* High contrast obstacle word badge */
+    .obstacle-word-chip {
+      font-family: 'Times New Roman', Times, serif;
+      background: #020617;
+      border: 3px solid #f8fafc;
+      border-radius: 0.85rem;
+      padding: 4px 12px;
+      box-shadow: 0 5px 14px rgba(0, 0, 0, 0.55);
+      letter-spacing: 0.12em;
+      font-size: 1.45rem;
+      line-height: 1.2;
+      font-variant-ligatures: none;
+    }
+    .obstacle-word-chip .char-curr {
+      display: inline-block;
+      color: #fde047;
+      background: rgba(250, 204, 21, 0.2);
+      border-bottom: 3px solid #fde047;
+      border-radius: 0.25rem;
+      padding: 0 2px;
+      margin: 0 1px;
+    }
+    .obstacle-word-chip .char-punct {
+      font-size: 1.55rem;
+      font-weight: 800;
+    }
+
+    /* Virtual Keyboard & Hand Guide */
+    .kb-key {
+      font-family: 'Times New Roman', Times, serif;
+      min-width: 36px;
+      height: 42px;
+      border-radius: 0.55rem;
+      border: 2.5px solid #1e293b;
+      box-shadow: 0 3px 0 #1e293b;
+      font-weight: 800;
+      font-size: 1.05rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.08s ease, box-shadow 0.08s ease;
+    }
+    @media (min-width: 640px) {
+      .kb-key { min-width: 46px; height: 48px; font-size: 1.15rem; }
+    }
+
+    /* Virtual Keyboard & Hand Guide */
+    .kb-key {
+      min-width: 34px;
+      height: 40px;
+      border-radius: 0.55rem;
+      border: 2px solid #1e293b;
+      box-shadow: 0 3px 0 #1e293b;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.08s ease, box-shadow 0.08s ease;
+    }
+    @media (min-width: 640px) {
+      .kb-key { min-width: 44px; height: 46px; }
+    }
+    .kb-active {
+      transform: scale(1.12) translateY(-2px);
+      box-shadow: 0 0 0 3px #facc15, 0 5px 0 #1e293b;
+      background: #fef08a !important;
+      color: #0f172a !important;
+    }
+    .finger-pad {
+      transition: fill 0.12s ease, stroke 0.12s ease, transform 0.12s ease;
+    }
+    .finger-active {
+      fill: #facc15 !important;
+      stroke: #dc2626 !important;
+      stroke-width: 3 !important;
+      filter: drop-shadow(0 0 8px rgba(250, 204, 21, 0.95));
+    }
+  </style>
+</head>
+<body class="bg-sky-400 min-h-screen flex flex-col">
+
+  <!-- ===================== MÀN HÌNH BẢN ĐỒ MENU ===================== -->
+  <div id="mapScreen" class="flex flex-col min-h-screen w-full bg-gradient-to-b from-sky-400 via-sky-300 to-emerald-400">
+    <!-- Top Header -->
+    <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b-4 border-slate-800 px-3 sm:px-6 py-3 shadow-md">
+      <div class="max-w-5xl mx-auto flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-2">
+          <div class="w-10 h-10 rounded-full border-4 border-slate-800 bg-gradient-to-b from-red-500 from-50% to-white to-50% flex items-center justify-center shadow">
+            <div class="w-3.5 h-3.5 rounded-full bg-white border-2 border-slate-800"></div>
+          </div>
+          <div>
+            <h1 class="font-display font-extrabold text-lg sm:text-2xl text-slate-900 leading-none">
+              Hành Trình Pokémon
+            </h1>
+            <p class="text-[11px] sm:text-xs font-bold text-slate-600">
+              Đạt ít nhất 1★ để mở khóa màn tiếp theo • Mỗi 10 màn được Tiến hóa!
+            </p>
+          </div>
+        </div>
+        <div class="flex items-center gap-2">
+          <button id="openTeamBtn" class="bg-red-500 hover:bg-red-600 text-white font-extrabold text-xs sm:text-sm px-3 py-1.5 rounded-full border-2 border-slate-900 shadow flex items-center gap-1">
+            <span>🔴 Đội hình</span>
+            <span id="mapTeamCount" class="bg-white text-red-600 px-1.5 rounded-full">1</span>/6
+          </button>
+          <div class="bg-indigo-950 text-yellow-300 font-extrabold text-xs sm:text-sm px-3 py-1.5 rounded-full border-2 border-slate-900 flex items-center gap-1">
+            <span>⭐</span><span id="mapStars">0</span>
+          </div>
+          <div class="bg-amber-950 text-amber-300 font-extrabold text-xs sm:text-sm px-3 py-1.5 rounded-full border-2 border-slate-900 flex items-center gap-1">
+            <span>🪙</span><span id="mapCoins">0</span>
+          </div>
+          <button id="mapMuteBtn" class="bg-slate-100 hover:bg-slate-200 border-2 border-slate-900 w-9 h-9 rounded-full flex items-center justify-center text-base shadow" title="Bật/Tắt âm thanh">
+            🔊
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- 10 Zones Container -->
+    <main class="max-w-4xl w-full mx-auto px-3 sm:px-6 py-6 flex flex-col gap-6">
+      <div id="mapPathContainer" class="flex flex-col gap-6"></div>
+    </main>
+  </div>
+
+  <!-- ===================== MÀN HÌNH CHƠI GAME ===================== -->
+  <div id="gameContainer" class="hidden flex-col min-h-screen w-full bg-sky-500">
+    <!-- HUD Top -->
+    <div class="bg-white/95 border-b-4 border-slate-800 px-3 sm:px-5 py-2.5 flex items-center justify-between gap-2 shadow">
+      <div class="flex items-center gap-2">
+        <button id="pauseBtn" class="w-10 h-10 rounded-full bg-slate-100 hover:bg-slate-200 border-2 border-slate-800 font-extrabold text-lg shadow flex items-center justify-center">
+          ⏸
+        </button>
+        <div id="hudHearts" class="text-lg sm:text-xl tracking-wide">❤️❤️❤️</div>
+      </div>
+
+      <div class="flex-1 max-w-md bg-slate-100 border-2 border-slate-800 rounded-full px-3 py-1 flex items-center justify-between gap-2 shadow-inner">
+        <span id="hudLevelBadge" class="bg-red-500 text-white text-xs font-extrabold px-2.5 py-0.5 rounded-full whitespace-nowrap">Màn 1</span>
+        <span id="hudLevelTitle" class="font-display font-extrabold text-sm sm:text-base text-slate-900 truncate">Rừng Viridian</span>
+        <button id="gameMuteBtn" class="text-base px-1" title="Âm thanh">🔊</button>
+      </div>
+
+      <div class="flex items-center gap-1.5 text-xs sm:text-sm font-extrabold">
+        <div class="bg-indigo-950 text-yellow-300 px-2.5 py-1 rounded-full border-2 border-slate-800">⭐ <span id="hudStars">0</span></div>
+        <div class="bg-amber-950 text-amber-300 px-2.5 py-1 rounded-full border-2 border-slate-800">🪙 <span id="hudCoins">0</span></div>
+      </div>
+    </div>
+
+    <!-- Stats Pill Bar -->
+    <div class="max-w-5xl w-full mx-auto px-3 pt-2 flex flex-wrap items-center justify-between gap-2">
+      <div id="gameMessage" class="bg-white/95 border-2 border-slate-800 text-slate-800 font-extrabold text-xs sm:text-sm px-3 py-1 rounded-full shadow">
+        Gõ đúng chữ trên quả Poké Ball để Ash đâm vỡ nó!
+      </div>
+      <div class="flex items-center gap-2 text-xs sm:text-sm font-extrabold">
+        <span class="bg-white border-2 border-slate-800 px-3 py-1 rounded-full shadow">💥 <span id="hudProgress">0/8</span></span>
+        <span class="bg-white border-2 border-slate-800 px-3 py-1 rounded-full shadow text-amber-600">🔥 x<span id="hudCombo">1</span></span>
+        <span class="bg-white border-2 border-slate-800 px-3 py-1 rounded-full shadow text-indigo-700">⚡ <span id="hudWpm">0</span> WPM</span>
+        <span class="bg-white border-2 border-slate-800 px-3 py-1 rounded-full shadow text-emerald-700">🎯 <span id="hudAcc">100</span>%</span>
+      </div>
+    </div>
+
+    <!-- Track Scene (Extended 8-bit style) -->
+    <div id="trackScene" class="relative w-full max-w-5xl mx-auto mt-2 rounded-2xl border-4 border-slate-800 overflow-hidden shadow-xl" style="height: 270px; background: linear-gradient(180deg, #38bdf8 0%, #7dd3fc 52%, #4ade80 52%, #22c55e 100%);">
+      <!-- Biome Sky/Sea Deco -->
+      <div id="sceneDecoLayer" class="absolute inset-x-0 top-0 h-[52%] pointer-events-none overflow-hidden"></div>
+      <!-- Sun/Moon -->
+      <div class="absolute top-5 right-10 w-14 h-14 rounded-full bg-yellow-200/90 shadow-[0_0_25px_rgba(254,240,138,0.9)]"></div>
+      <!-- Active Team Companion Row -->
+      <div id="companionStrip" class="absolute top-3 left-3 flex items-center gap-1.5 bg-white/80 px-2.5 py-1 rounded-full border-2 border-slate-800 text-xs font-extrabold z-20"></div>
+
+      <!-- Fence -->
+      <div id="sceneFence" class="scrolling-fence absolute inset-x-0 bottom-[82px] h-5 border-b-2 border-slate-700 z-10"></div>
+
+      <!-- Road -->
+      <div id="sceneRoad" class="scrolling-road absolute inset-x-0 bottom-0 h-[82px] bg-[#fde68a] border-t-4 border-[#92400e]"></div>
+
+      <!-- Ash & Pikachu 8-bit SVG -->
+      <div id="ashWrapper" class="absolute left-6 sm:left-10 bottom-[26px] z-20 ash-bike">
+        <svg width="88" height="84" viewBox="0 0 24 24" shape-rendering="crispEdges" xmlns="http://www.w3.org/2000/svg">
+          <!-- Pikachu on shoulder -->
+          <rect x="2" y="5" width="1" height="3" fill="#1e293b"/>
+          <rect x="3" y="6" width="1" height="2" fill="#facc15"/>
+          <rect x="5" y="5" width="1" height="3" fill="#1e293b"/>
+          <rect x="4" y="6" width="1" height="2" fill="#facc15"/>
+          <rect x="2" y="8" width="4" height="4" fill="#facc15"/>
+          <rect x="2" y="10" width="1" height="1" fill="#ef4444"/>
+          <rect x="4" y="9" width="1" height="1" fill="#0f172a"/>
+          <!-- Ash Hat -->
+          <rect x="8" y="3" width="6" height="2" fill="#ef4444"/>
+          <rect x="8" y="5" width="7" height="1" fill="#ef4444"/>
+          <rect x="11" y="4" width="2" height="1" fill="#ffffff"/>
+          <rect x="7" y="6" width="8" height="1" fill="#1e293b"/>
+          <!-- Face -->
+          <rect x="8" y="7" width="6" height="4" fill="#fed7aa"/>
+          <rect x="12" y="8" width="1" height="2" fill="#0f172a"/>
+          <!-- Backpack -->
+          <rect x="5" y="10" width="3" height="5" fill="#eab308"/>
+          <rect x="5" y="10" width="1" height="5" fill="#a16207"/>
+          <!-- Shirt / Body -->
+          <rect x="8" y="11" width="5" height="4" fill="#2563eb"/>
+          <rect x="13" y="12" width="2" height="2" fill="#fed7aa"/>
+          <!-- Bike Frame -->
+          <rect x="7" y="15" width="9" height="2" fill="#dc2626"/>
+          <rect x="14" y="12" width="2" height="6" fill="#dc2626"/>
+          <rect x="13" y="11" width="3" height="1" fill="#1e293b"/>
+          <!-- Back Wheel -->
+          <rect x="5" y="17" width="5" height="5" fill="#1e293b"/>
+          <rect x="6" y="18" width="3" height="3" fill="#e2e8f0"/>
+          <rect x="7" y="19" width="1" height="1" fill="#475569"/>
+          <!-- Front Wheel -->
+          <rect x="14" y="17" width="5" height="5" fill="#1e293b"/>
+          <rect x="15" y="18" width="3" height="3" fill="#e2e8f0"/>
+          <rect x="16" y="19" width="1" height="1" fill="#475569"/>
+        </svg>
+      </div>
+
+      <!-- Obstacles & Particles Layer -->
+      <div id="obstaclesLayer" class="absolute inset-0 z-20 pointer-events-none"></div>
+      <div id="particlesLayer" class="absolute inset-0 z-30 pointer-events-none"></div>
+    </div>
+
+    <!-- Virtual Keyboard -->
+    <div class="max-w-4xl w-full mx-auto px-2 py-2.5 flex-1 flex flex-col justify-center gap-2">
+      <div id="virtualKeyboard" class="bg-white/95 border-4 border-slate-800 rounded-2xl p-2 sm:p-3 shadow-lg flex flex-col gap-1.5 items-center"></div>
+
+      <!-- Hand Guide SVG -->
+      <div class="bg-white/90 border-4 border-slate-800 rounded-2xl px-3 py-2 shadow-lg flex flex-col items-center">
+        <div id="fingerHintText" class="text-xs sm:text-sm font-extrabold text-indigo-950 mb-1">
+          Ngón tay gợi ý: sẵn sàng!
+        </div>
+        <div class="flex items-end justify-center gap-6 sm:gap-14">
+          <!-- Left Hand -->
+          <svg id="leftHandSvg" viewBox="0 0 140 95" class="w-28 sm:w-36 h-auto">
+            <rect id="finger-LP" class="finger-pad" x="10" y="34" width="18" height="36" rx="9" fill="#fecaca" stroke="#1e293b" stroke-width="2.5"/>
+            <rect id="finger-LR" class="finger-pad" x="34" y="18" width="18" height="50" rx="9" fill="#fed7aa" stroke="#1e293b" stroke-width="2.5"/>
+            <rect id="finger-LM" class="finger-pad" x="58" y="8" width="19" height="58" rx="9" fill="#fef08a" stroke="#1e293b" stroke-width="2.5"/>
+            <rect id="finger-LI" class="finger-pad" x="83" y="16" width="19" height="52" rx="9" fill="#bbf7d0" stroke="#1e293b" stroke-width="2.5"/>
+            <rect id="finger-LT" class="finger-pad" x="108" y="42" width="22" height="34" rx="11" fill="#e2e8f0" stroke="#1e293b" stroke-width="2.5"/>
+            <path d="M12 62 Q12 88 70 88 Q112 88 112 62 Z" fill="#fde68a" stroke="#1e293b" stroke-width="2.5"/>
+          </svg>
+          <!-- Right Hand -->
+          <svg id="rightHandSvg" viewBox="0 0 140 95" class="w-28 sm:w-36 h-auto">
+            <rect id="finger-RT" class="finger-pad" x="10" y="42" width="22" height="34" rx="11" fill="#e2e8f0" stroke="#1e293b" stroke-width="2.5"/>
+            <rect id="finger-RI" class="finger-pad" x="38" y="16" width="19" height="52" rx="9" fill="#bae6fd" stroke="#1e293b" stroke-width="2.5"/>
+            <rect id="finger-RM" class="finger-pad" x="63" y="8" width="19" height="58" rx="9" fill="#fef08a" stroke="#1e293b" stroke-width="2.5"/>
+            <rect id="finger-RR" class="finger-pad" x="88" y="18" width="18" height="50" rx="9" fill="#fed7aa" stroke="#1e293b" stroke-width="2.5"/>
+            <rect id="finger-RP" class="finger-pad" x="112" y="34" width="18" height="36" rx="9" fill="#fecaca" stroke="#1e293b" stroke-width="2.5"/>
+            <path d="M28 62 Q28 88 70 88 Q128 88 128 62 Z" fill="#fde68a" stroke="#1e293b" stroke-width="2.5"/>
+          </svg>
+        </div>
+      </div>
+
+      <p class="text-center text-xs font-extrabold text-white drop-shadow">
+        Mẹo: Gõ trực tiếp trên bàn phím máy tính • Phím và ngón tay tiếp theo sẽ phát sáng màu vàng!
+      </p>
+    </div>
+  </div>
+
+  <!-- ===================== MODAL: TẠM DỪNG ===================== -->
+  <div id="pauseModal" class="hidden fixed inset-0 z-50 bg-slate-900/70 backdrop-blur-sm items-center justify-center p-4">
+    <div class="bg-white border-4 border-slate-800 rounded-3xl p-6 max-w-xs w-full text-center shadow-2xl">
+      <h2 class="font-display font-extrabold text-2xl text-slate-900 mb-4">Tạm Dừng</h2>
+      <div class="flex flex-col gap-2.5">
+        <button id="resumeBtn" class="bg-emerald-500 hover:bg-emerald-600 text-white font-extrabold py-2.5 rounded-2xl border-2 border-slate-900 shadow">▶ Tiếp tục</button>
+        <button id="restartBtn" class="bg-amber-400 hover:bg-amber-500 text-slate-900 font-extrabold py-2.5 rounded-2xl border-2 border-slate-900 shadow">↻ Chơi lại màn này</button>
+        <button id="backToMapBtn" class="bg-sky-500 hover:bg-sky-600 text-white font-extrabold py-2.5 rounded-2xl border-2 border-slate-900 shadow">🗺 Về Bản đồ</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== MODAL: KẾT QUẢ & THU PHỤC / TIẾN HÓA ===================== -->
+  <div id="resultModal" class="hidden fixed inset-0 z-50 bg-slate-900/75 backdrop-blur-sm items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-white border-4 border-slate-800 rounded-3xl p-5 sm:p-6 max-w-lg w-full text-center shadow-2xl my-auto">
+      <h2 id="resultTitle" class="font-display font-extrabold text-2xl sm:text-3xl text-slate-900">Hoàn Thành!</h2>
+      <div id="resultStars" class="text-4xl my-2">⭐⭐⭐</div>
+      <div class="flex justify-center gap-3 text-xs sm:text-sm font-extrabold mb-3">
+        <span class="bg-indigo-100 text-indigo-800 px-3 py-1 rounded-full">⚡ <span id="resWpm">0</span> WPM</span>
+        <span class="bg-emerald-100 text-emerald-800 px-3 py-1 rounded-full">🎯 <span id="resAcc">100</span>%</span>
+        <span class="bg-amber-100 text-amber-800 px-3 py-1 rounded-full">🪙 +<span id="resCoins">0</span></span>
+      </div>
+
+      <!-- Catch / Evolve Section -->
+      <div id="catchSection" class="hidden bg-sky-50 border-2 border-slate-800 rounded-2xl p-3 mb-4">
+        <h3 id="catchTitle" class="font-display font-extrabold text-base text-slate-900 mb-2">Chọn 1 Pokémon để thu phục!</h3>
+        <div id="catchGrid" class="grid grid-cols-3 gap-2"></div>
+      </div>
+
+      <div class="flex flex-wrap justify-center gap-2">
+        <button id="resMapBtn" class="bg-slate-200 hover:bg-slate-300 text-slate-900 font-extrabold px-4 py-2 rounded-2xl border-2 border-slate-900 shadow">🗺 Bản đồ</button>
+        <button id="resRetryBtn" class="bg-amber-400 hover:bg-amber-500 text-slate-900 font-extrabold px-4 py-2 rounded-2xl border-2 border-slate-900 shadow">↻ Chơi lại</button>
+        <button id="resNextBtn" class="bg-emerald-500 hover:bg-emerald-600 text-white font-extrabold px-4 py-2 rounded-2xl border-2 border-slate-900 shadow">Màn tiếp ➜</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== MODAL: ĐỘI HÌNH POKÉMON ===================== -->
+  <div id="teamModal" class="hidden fixed inset-0 z-50 bg-slate-900/75 backdrop-blur-sm items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-white border-4 border-slate-800 rounded-3xl p-5 max-w-lg w-full shadow-2xl my-auto">
+      <div class="flex items-center justify-between mb-3">
+        <h2 class="font-display font-extrabold text-xl text-slate-900">🔴 Đội Hình Của Bạn (Tối đa 6)</h2>
+        <button id="closeTeamBtn" class="w-8 h-8 rounded-full bg-slate-200 border-2 border-slate-800 font-extrabold">✕</button>
+      </div>
+      <div id="activeTeamBox" class="grid grid-cols-3 sm:grid-cols-6 gap-2 bg-red-50 border-2 border-red-300 rounded-2xl p-2.5 mb-3 min-h-[72px]"></div>
+      <h3 class="font-extrabold text-sm text-slate-700 mb-2">Bộ sưu tập (chạm để thêm/bỏ khỏi đội):</h3>
+      <div id="collectionBox" class="grid grid-cols-3 sm:grid-cols-4 gap-2 max-h-56 overflow-y-auto p-1"></div>
+    </div>
+  </div>
+
+  <script>
+    // ===================== DỮ LIỆU 10 VÙNG ĐẤT POKÉMON =====================
+    const MAP_ZONES = [
+      { name: 'Rừng Viridian', icon: '🌿', bg: 'linear-gradient(135deg, #22c55e, #15803d)', sky: 'linear-gradient(180deg, #38bdf8, #86efac)', road: '#fde68a', decos: ['🌳','🍃','🌼','🍄'] },
+      { name: 'Sa Mạc Hoenn', icon: '🏜️', bg: 'linear-gradient(135deg, #f59e0b, #b45309)', sky: 'linear-gradient(180deg, #fbbf24, #fde68a)', road: '#fcd34d', decos: ['🌵','🦂','☀️','🪨'] },
+      { name: 'Quần Đảo Alola', icon: '🌊', bg: 'linear-gradient(135deg, #0ea5e9, #0369a1)', sky: 'linear-gradient(180deg, #0284c7, #38bdf8)', road: '#e2e8f0', decos: ['🌴','🐚','🌊','🌺'] },
+      { name: 'Tháp Ma Lavender', icon: '👻', bg: 'linear-gradient(135deg, #7e22ce, #3b0764)', sky: 'linear-gradient(180deg, #4c1d95, #9333ea)', road: '#cbd5e1', decos: ['🌙','👻','🕯️','🦇'] },
+      { name: 'Núi Tuyết Sinnoh', icon: '❄️', bg: 'linear-gradient(135deg, #38bdf8, #0284c7)', sky: 'linear-gradient(180deg, #bae6fd, #e0f2fe)', road: '#f1f5f9', decos: ['❄️','⛄','🏔️','✨'] },
+      { name: 'Hang Pha Lê Johto', icon: '💎', bg: 'linear-gradient(135deg, #14b8a6, #0f766e)', sky: 'linear-gradient(180deg, #0f766e, #5eead4)', road: '#99f6e4', decos: ['💎','✨','🪨','🔮'] },
+      { name: 'Núi Lửa Cinnabar', icon: '🌋', bg: 'linear-gradient(135deg, #ea580c, #991b1b)', sky: 'linear-gradient(180deg, #dc2626, #fb923c)', road: '#fca5a5', decos: ['🌋','🔥','🪨','💥'] },
+      { name: 'Thành Phố Kalos', icon: '🗼', bg: 'linear-gradient(135deg, #6366f1, #312e81)', sky: 'linear-gradient(180deg, #4338ca, #a5b4fc)', road: '#e0e7ff', decos: ['🗼','✨','🌃','⭐'] },
+      { name: 'Đấu Trường Galar', icon: '🏟️', bg: 'linear-gradient(135deg, #ec4899, #831843)', sky: 'linear-gradient(180deg, #be185d, #f9a8d4)', road: '#fce7f3', decos: ['🏟️','🎉','⚡','🏆'] },
+      { name: 'Giải Vô Địch', icon: '🏆', bg: 'linear-gradient(135deg, #eab308, #a16207)', sky: 'linear-gradient(180deg, #f59e0b, #fef08a)', road: '#fef9c3', decos: ['🏆','👑','⭐','✨'] }
+    ];
+
+    // ===================== POKÉDEX (PHÂN CẤP 1 / 2 / 3) =====================
+    const POKEDEX = {
+      pikachu:    { id: 'pikachu',    name: 'Pikachu',    icon: '⚡', stage: 1, evolvesTo: 'raichu',     type: 'electric', move: 'Điện 100.000V!' },
+      raichu:     { id: 'raichu',     name: 'Raichu',     icon: '🌩️', stage: 2, evolvesTo: null,         type: 'electric', move: 'Sấm Sét!' },
+      bulbasaur:  { id: 'bulbasaur',  name: 'Bulbasaur',  icon: '🌱', stage: 1, evolvesTo: 'ivysaur',    type: 'grass',    move: 'Phi Tiêu Lá!' },
+      ivysaur:    { id: 'ivysaur',    name: 'Ivysaur',    icon: '🌿', stage: 2, evolvesTo: 'venusaur',   type: 'grass',    move: 'Roi Dây Leo!' },
+      venusaur:   { id: 'venusaur',   name: 'Venusaur',   icon: '🌺', stage: 3, evolvesTo: null,         type: 'grass',    move: 'Tia Năng Lượng!' },
+      charmander: { id: 'charmander', name: 'Charmander', icon: '🔥', stage: 1, evolvesTo: 'charmeleon', type: 'fire',     move: 'Phun Lửa!' },
+      charmeleon: { id: 'charmeleon', name: 'Charmeleon', icon: '🦎', stage: 2, evolvesTo: 'charizard',  type: 'fire',     move: 'Cầu Lửa!' },
+      charizard:  { id: 'charizard',  name: 'Charizard',  icon: '🐉', stage: 3, evolvesTo: null,         type: 'fire',     move: 'Bão Lửa!' },
+      squirtle:   { id: 'squirtle',   name: 'Squirtle',   icon: '💧', stage: 1, evolvesTo: 'wartortle',  type: 'water',    move: 'Súng Nước!' },
+      wartortle:  { id: 'wartortle',  name: 'Wartortle',  icon: '🐢', stage: 2, evolvesTo: 'blastoise',  type: 'water',    move: 'Tia Áp Lực!' },
+      blastoise:  { id: 'blastoise',  name: 'Blastoise',  icon: '🌊', stage: 3, evolvesTo: null,         type: 'water',    move: 'Đại Pháo Nước!' },
+      eevee:      { id: 'eevee',      name: 'Eevee',      icon: '🦊', stage: 1, evolvesTo: 'sylveon',    type: 'normal',   move: 'Tia Sao!' },
+      sylveon:    { id: 'sylveon',    name: 'Sylveon',    icon: '🎀', stage: 2, evolvesTo: null,         type: 'fairy',    move: 'Ánh Trăng!' },
+      gastly:     { id: 'gastly',     name: 'Gastly',     icon: '👻', stage: 1, evolvesTo: 'gengar',     type: 'ghost',    move: 'Bóng Ma!' },
+      gengar:     { id: 'gengar',     name: 'Gengar',     icon: '😈', stage: 2, evolvesTo: null,         type: 'ghost',    move: 'Cầu Bóng Tối!' },
+      snorlax:    { id: 'snorlax',    name: 'Snorlax',    icon: '😴', stage: 2, evolvesTo: null,         type: 'normal',   move: 'Chấn Động!' },
+      dragonite:  { id: 'dragonite',  name: 'Dragonite',  icon: '🐲', stage: 3, evolvesTo: null,         type: 'dragon',   move: 'Hơi Thở Rồng!' }
+    };
+
+    const TYPE_FX = {
+      electric: { colors: ['#facc15', '#ea580c', '#0f172a'], bg: '#fef08a', text: '#713f12', beam: 'linear-gradient(90deg, #ea580c, #facc15, #ffffff)' },
+      fire:     { colors: ['#dc2626', '#f97316', '#fef08a'], bg: '#ffedd5', text: '#7c2d12', beam: 'linear-gradient(90deg, #991b1b, #ef4444, #fde047)' },
+      water:    { colors: ['#0369a1', '#0ea5e9', '#ffffff'], bg: '#e0f2fe', text: '#0c4a6e', beam: 'linear-gradient(90deg, #1e3a8a, #0284c7, #e0f2fe)' },
+      grass:    { colors: ['#15803d', '#22c55e', '#fef08a'], bg: '#dcfce7', text: '#14532d', beam: 'linear-gradient(90deg, #14532d, #16a34a, #bbf7d0)' },
+      ghost:    { colors: ['#581c87', '#9333ea', '#f0abfc'], bg: '#f3e8ff', text: '#3b0764', beam: 'linear-gradient(90deg, #1e1b4b, #7e22ce, #e879f9)' },
+      fairy:    { colors: ['#be185d', '#f472b6', '#ffffff'], bg: '#fce7f3', text: '#831843', beam: 'linear-gradient(90deg, #9d174d, #ec4899, #fdf2f8)' },
+      dragon:   { colors: ['#312e81', '#4f46e5', '#facc15'], bg: '#e0e7ff', text: '#1e1b4b', beam: 'linear-gradient(90deg, #1e1b4b, #4338ca, #facc15)' },
+      normal:   { colors: ['#334155', '#facc15', '#ffffff'], bg: '#f8fafc', text: '#0f172a', beam: 'linear-gradient(90deg, #334155, #eab308, #ffffff)' }
+    };
+
+    // ===================== TẠO 99 MÀN CHƠI =====================
+    const STAGE_POOLS = [
+      // Màn 1-10: Đủ cả 3 hàng phím lẻ (cơ sở -> trên -> dưới)
+      ['f', 'j', 'd', 'k'],
+      ['s', 'l', 'a', ';'],
+      ['g', 'h', 'f', 'j', 'd', 'k'],
+      ['a', 's', 'd', 'f', 'g', 'h', 'j', 'k', 'l', ';'],
+      ['r', 'u', 'e', 'i'],
+      ['w', 'o', 'q', 'p', 't', 'y'],
+      ['q', 'w', 'e', 'r', 't', 'y', 'u', 'i', 'o', 'p'],
+      ['v', 'm', 'c', 'n'],
+      ['x', 'b', 'z', ',', '.'],
+      ['z', 'x', 'c', 'v', 'b', 'n', 'm', ',', '.', '/']
+    ];
+
+    const POOL_2_LETTERS = [
+      ['di', 'an', 'un', 'ca', 'la', 'ma', 'ba', 'bo', 'me', 'em'],
+      ['co', 'da', 'ga', 'ha', 'ke', 'le', 'mi', 'na', 'no', 'oa'],
+      ['oi', 'on', 'su', 'ta', 'te', 'ti', 'to', 'tu', 've', 'xa'],
+      ['fj', 'dk', 'sl', 'gh', 'ru', 'ei', 'wo', 'qp', 'vm', 'cn'],
+      ['ao', 'ay', 'bu', 'cu', 'do', 'du', 'gu', 'ho', 'im', 'in']
+    ];
+
+    const POOL_3_LETTERS = [
+      ['meo', 'cho', 'ga ', 'lon', 'voi', 'ho ', 'khi', 'soc', 'chim', 'ong'],
+      ['hoa', 'cay', 'la ', 'qua', 'cam', 'tao', 'nho', 'dua', 'oi ', 'mit'],
+      ['nha', 'ban', 'ghe', 'giu', 'den', 'cua', 'san', 'bep', 'mai', 'tu '],
+      ['tro', 'cho', 'hoc', 'doc', 'hat', 'mua', 'vui', 'tot', 'dep', 'xanh'],
+      ['may', 'gio', 'sun', 'sao', 'dem', 'ngay', 'troi', 'bien', 'nui', 'song']
+    ];
+
+    const POOL_4_LETTERS = [
+      ['xanh', 'vang', 'hong', 'nang', 'mua ', 'sao ', 'thoi', 'gio ', 'may ', 'song'],
+      ['sao ', 'thoc', 'khoa', 'sach', 'viet', 'phim', 'hinh', 'xem ', 'choi', 'nhay'],
+      ['bong', 'chim', 'buom', 'suon', 'vung', 'rung', 'dinh', 'suoi', 'gieng', 'hang'],
+      ['banh', 'keo ', 'nuoc', 'sua ', 'com ', 'chao', 'canh', 'thit', 'trung', 'rauu']
+    ];
+
+    // Màn 50 trở đi: CHẾ ĐỘ GÕ TIẾNG VIỆT CÓ DẤU
+    const POOL_VIET_WORDS_MED = [
+      ['bầu trời', 'cầu vồng', 'rừng xanh', 'biển cả', 'dòng sông', 'ngọn núi', 'ánh nắng', 'cơn mưa'],
+      ['hoa sen', 'hoa mai', 'hoa đào', 'hoa cúc', 'bông hoa', 'chiếc lá', 'cây xanh', 'trái ngọt'],
+      ['gia đình', 'ông bà', 'cha mẹ', 'anh em', 'bạn bè', 'thầy cô', 'trường học', 'lớp học'],
+      ['chăm chỉ', 'ngoan ngoãn', 'dũng cảm', 'tự tin', 'yêu thương', 'vui vẻ', 'khỏe mạnh', 'bình an']
+    ];
+
+    const POOL_VIET_WORDS_HARD = [
+      ['tiếng việt', 'quê hương', 'đất nước', 'hòa bình', 'thiên nhiên', 'môi trường', 'sức khỏe'],
+      ['phương hướng', 'tương lai', 'ước mơ', 'khám phá', 'phiêu lưu', 'thử thách', 'chiến thắng'],
+      ['đồng bằng', 'cao nguyên', 'đảo xa', 'bến cảng', 'con đường', 'ngôi nhà', 'cánh đồng'],
+      ['bầu không khí', 'mặt trời mọc', 'trăng rằm sáng', 'gió thổi nhẹ', 'nước trong xanh']
+    ];
+
+    const POOL_PHRASES = [
+      ['đi học vui vẻ', 'yêu tiếng việt', 'chăm chỉ luyện tập', 'gõ nhanh và đúng'],
+      ['bảo vệ rừng xanh', 'giữ gìn môi trường', 'yêu quý gia đình', 'kính trọng thầy cô'],
+      ['cùng nhau tiến bước', 'không ngừng cố gắng', 'tự tin chiến thắng', 'mãi là bạn tốt'],
+      ['hành trình khám phá', 'chuyến đi tuyệt vời', 'niềm vui mỗi ngày', 'chúc bạn thành công']
+    ];
+
+    const LEVELS = Array.from({ length: 99 }, (_, i) => {
+      const lv = i + 1;
+      const isBoss = lv % 10 === 0 || lv === 99;
+      let pool;
+      if (lv <= 10) {
+        pool = STAGE_POOLS[i];
+      } else if (lv <= 20) {
+        pool = POOL_2_LETTERS[(lv - 11) % POOL_2_LETTERS.length];
+      } else if (lv <= 30) {
+        pool = POOL_3_LETTERS[(lv - 21) % POOL_3_LETTERS.length];
+      } else if (lv <= 49) {
+        pool = POOL_4_LETTERS[(lv - 31) % POOL_4_LETTERS.length];
+      } else if (lv <= 70) {
+        pool = POOL_VIET_WORDS_MED[(lv - 50) % POOL_VIET_WORDS_MED.length];
+      } else if (lv <= 85) {
+        pool = POOL_VIET_WORDS_HARD[(lv - 71) % POOL_VIET_WORDS_HARD.length];
+      } else {
+        pool = POOL_PHRASES[(lv - 86) % POOL_PHRASES.length];
+      }
+
+      const count = isBoss ? 6 : Math.min(14, 7 + Math.floor(lv / 15));
+      const speed = 58 + lv * 0.95 + (isBoss ? 18 : 0);
+      return {
+        index: i,
+        number: lv,
+        isBoss,
+        isVietnamese: lv >= 50,
+        pool,
+        count,
+        speed,
+        title: isBoss ? `Boss Màn ${lv}${lv >= 50 ? ' (TV)' : ''}` : `${MAP_ZONES[Math.floor(i / 10)].name}${lv >= 50 ? ' • Tiếng Việt' : ''}`
+      };
+    });
+
+    // ===================== LƯU DỮ LIỆU (LOCALSTORAGE) =====================
+    const SAVE_KEY = 'poke_typing_save_v3';
+    let saveData = {
+      stars: 0,
+      coins: 0,
+      levelStars: {},
+      collection: ['pikachu'],
+      team: ['pikachu']
+    };
+    try {
+      const raw = localStorage.getItem(SAVE_KEY);
+      if (raw) saveData = Object.assign(saveData, JSON.parse(raw));
+    } catch (_) {}
+
+    function persistSave() {
+      try { localStorage.setItem(SAVE_KEY, JSON.stringify(saveData)); } catch (_) {}
+    }
+
+    function isLevelUnlocked(idx) {
+      if (idx === 0) return true;
+      return ((saveData.levelStars && saveData.levelStars[idx - 1]) || 0) >= 1;
+    }
+
+    // ===================== ÂM THANH 8-BIT (WEB AUDIO API) =====================
+    let audioCtx = null;
+    let isMuted = false;
+    let bgmTimer = null;
+    let bgmStep = 0;
+    const BGM_NOTES = [262, 330, 392, 523, 392, 330, 294, 349, 440, 587, 440, 349, 330, 392, 494, 659];
+
+    function ensureAudio() {
+      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+    }
+
+    function playTone(freq, dur = 0.08, type = 'square', vol = 0.05) {
+      if (isMuted) return;
+      try {
+        ensureAudio();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = type;
+        osc.frequency.value = freq;
+        gain.gain.setValueAtTime(vol, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + dur);
+      } catch (_) {}
+    }
+
+    function startBgm() {
+      if (bgmTimer || isMuted) return;
+      bgmTimer = setInterval(() => {
+        if (isPaused || isInMenu || isMuted) return;
+        playTone(BGM_NOTES[bgmStep % BGM_NOTES.length], 0.12, 'square', 0.02);
+        bgmStep++;
+      }, 220);
+    }
+
+    function stopBgm() {
+      if (bgmTimer) { clearInterval(bgmTimer); bgmTimer = null; }
+    }
+
+    function toggleMute() {
+      isMuted = !isMuted;
+      const icon = isMuted ? '🔇' : '🔊';
+      mapMuteBtn.textContent = icon;
+      gameMuteBtn.textContent = icon;
+      if (isMuted) stopBgm();
+      else if (!isInMenu && !isPaused) startBgm();
+    }
+
+    // ===================== THAM CHIẾU DOM =====================
+    const mapScreen = document.getElementById('mapScreen');
+    const mapPathContainer = document.getElementById('mapPathContainer');
+    const mapStars = document.getElementById('mapStars');
+    const mapCoins = document.getElementById('mapCoins');
+    const mapTeamCount = document.getElementById('mapTeamCount');
+    const mapMuteBtn = document.getElementById('mapMuteBtn');
+    const gameMuteBtn = document.getElementById('gameMuteBtn');
+
+    const gameContainer = document.getElementById('gameContainer');
+    const hudHearts = document.getElementById('hudHearts');
+    const hudLevelBadge = document.getElementById('hudLevelBadge');
+    const hudLevelTitle = document.getElementById('hudLevelTitle');
+    const hudStars = document.getElementById('hudStars');
+    const hudCoins = document.getElementById('hudCoins');
+    const hudProgress = document.getElementById('hudProgress');
+    const hudCombo = document.getElementById('hudCombo');
+    const hudWpm = document.getElementById('hudWpm');
+    const hudAcc = document.getElementById('hudAcc');
+    const gameMessage = document.getElementById('gameMessage');
+
+    const trackScene = document.getElementById('trackScene');
+    const sceneDecoLayer = document.getElementById('sceneDecoLayer');
+    const sceneFence = document.getElementById('sceneFence');
+    const sceneRoad = document.getElementById('sceneRoad');
+    const ashWrapper = document.getElementById('ashWrapper');
+    const companionStrip = document.getElementById('companionStrip');
+    const obstaclesLayer = document.getElementById('obstaclesLayer');
+    const particlesLayer = document.getElementById('particlesLayer');
+    const virtualKeyboard = document.getElementById('virtualKeyboard');
+    const fingerHintText = document.getElementById('fingerHintText');
+
+    const pauseModal = document.getElementById('pauseModal');
+    const resultModal = document.getElementById('resultModal');
+    const teamModal = document.getElementById('teamModal');
+
+    // ===================== BIẾN TRẠNG THÁI GAME =====================
+    let isInMenu = true;
+    let isPaused = true;
+    let currentLevelIdx = 0;
+    let hearts = 3;
+    let combo = 0;
+    let destroyedCount = 0;
+    let spawnedCount = 0;
+    let totalKeys = 0;
+    let correctKeys = 0;
+    let lastWord = '';
+    let wordQueue = [];
+    let startTime = 0;
+    let obstacles = [];
+    let spawnCooldown = 0;
+    let animFrameId = null;
+    let wpmTimer = null;
+    let lastFrameTime = 0;
+    let attackerTurn = 0;
+
+    // ===================== BÀN PHÍM ẢO & HƯỚNG DẪN 10 NGÓN =====================
+    const KB_ROWS = [
+      ['q','w','e','r','t','y','u','i','o','p'],
+      ['a','s','d','f','g','h','j','k','l',';'],
+      ['z','x','c','v','b','n','m',',','.','/'],
+      [' ']
+    ];
+    const FINGER_MAP = {
+      q:'LP', a:'LP', z:'LP',
+      w:'LR', s:'LR', x:'LR',
+      e:'LM', d:'LM', c:'LM',
+      r:'LI', f:'LI', v:'LI', t:'LI', g:'LI', b:'LI',
+      y:'RI', h:'RI', n:'RI', u:'RI', j:'RI', m:'RI',
+      i:'RM', k:'RM', ',':'RM',
+      o:'RR', l:'RR', '.':'RR',
+      p:'RP', ';':'RP', '/':'RP',
+      ' ':'RT'
+    };
+    const FINGER_COLOR = {
+      LP:'bg-red-100', LR:'bg-orange-100', LM:'bg-yellow-100', LI:'bg-green-100',
+      RI:'bg-sky-100', RM:'bg-yellow-100', RR:'bg-orange-100', RP:'bg-red-100',
+      LT:'bg-slate-200', RT:'bg-slate-200'
+    };
+    const FINGER_NAMES = {
+      LP:'Út trái', LR:'Áp út trái', LM:'Giữa trái', LI:'Trỏ trái', LT:'Cái trái',
+      RT:'Cái phải (Phím Cách)', RI:'Trỏ phải', RM:'Giữa phải', RR:'Áp út phải', RP:'Út phải'
+    };
+
+    function renderKeyboard() {
+      virtualKeyboard.innerHTML = '';
+      KB_ROWS.forEach((row) => {
+        const rowEl = document.createElement('div');
+        rowEl.className = 'flex items-center justify-center gap-1 sm:gap-1.5 flex-wrap';
+        row.forEach((k) => {
+          const btn = document.createElement('div');
+          const f = FINGER_MAP[k] || 'RT';
+          const isSpace = k === ' ';
+          const isPunct = [';', ',', '.', '/'].includes(k);
+          btn.dataset.key = k;
+          btn.className = `kb-key ${FINGER_COLOR[f]} text-slate-900 ${isSpace ? 'w-48 sm:w-64 text-xs sm:text-sm' : (isPunct ? 'text-xl sm:text-2xl font-black' : '')}`;
+          btn.textContent = isSpace ? 'SPACE (CÁCH)' : k.toUpperCase();
+          rowEl.appendChild(btn);
+        });
+        virtualKeyboard.appendChild(rowEl);
+      });
+    }
+
+    function spawnBurst(x, y, colorsOverride = null) {
+      const colors = colorsOverride || ['#ef4444', '#facc15', '#22c55e', '#38bdf8', '#ffffff'];
+      for (let i = 0; i < 16; i++) {
+        const p = document.createElement('div');
+        p.className = 'absolute w-3.5 h-3.5 rounded-full border border-slate-900/70';
+        p.style.left = `${x}px`;
+        p.style.top = `${y}px`;
+        p.style.background = colors[i % colors.length];
+        p.style.boxShadow = `0 0 10px ${colors[i % colors.length]}`;
+        particlesLayer.appendChild(p);
+        const angle = (Math.PI * 2 * i) / 16;
+        const dist = 42 + Math.random() * 55;
+        p.animate([
+          { transform: 'translate(0,0) scale(1.2)', opacity: 1 },
+          { transform: `translate(${Math.cos(angle)*dist}px, ${Math.sin(angle)*dist}px) scale(0)`, opacity: 0 }
+        ], { duration: 750, easing: 'ease-out' }).onfinish = () => p.remove();
+      }
+    }
+
+    function spawnPokemonAttack(targetX, targetY) {
+      const teamIds = (saveData.team && saveData.team.length > 0) ? saveData.team : ['pikachu'];
+      const attackerId = teamIds[attackerTurn % teamIds.length];
+      attackerTurn++;
+      const poke = POKEDEX[attackerId] || POKEDEX.pikachu;
+      const fx = TYPE_FX[poke.type] || TYPE_FX.normal;
+
+      const startX = 92;
+      const startY = 196;
+      const dx = targetX - startX;
+      const dy = targetY - startY;
+      const dist = Math.max(40, Math.hypot(dx, dy));
+      const angleDeg = (Math.atan2(dy, dx) * 180) / Math.PI;
+
+      // 8-bit Pixel Art attack visuals by Pokémon type
+      if (poke.type === 'electric') {
+        // Jagged 8-bit lightning bolt
+        const segs = 10;
+        const step = dist / segs;
+        let pts = [];
+        for (let i = 0; i <= segs; i++) {
+          const px = i * step;
+          const py = (i === 0 || i === segs) ? 20 : (i % 2 === 0 ? 8 : 32);
+          pts.push(`${px},${py}`);
+        }
+        const bolt = document.createElement('div');
+        bolt.className = 'pixel-bolt';
+        bolt.style.left = `${startX}px`;
+        bolt.style.top = `${startY - 20}px`;
+        bolt.style.width = `${dist}px`;
+        bolt.style.height = '40px';
+        bolt.style.transform = `rotate(${angleDeg}deg)`;
+        bolt.innerHTML = `
+          <svg width="${dist}" height="40" viewBox="0 0 ${dist} 40" shape-rendering="crispEdges">
+            <polyline points="${pts.join(' ')}" fill="none" stroke="#0f172a" stroke-width="11" stroke-linejoin="miter"/>
+            <polyline points="${pts.join(' ')}" fill="none" stroke="#facc15" stroke-width="6" stroke-linejoin="miter"/>
+            <polyline points="${pts.join(' ')}" fill="none" stroke="#ffffff" stroke-width="2" stroke-linejoin="miter"/>
+          </svg>
+        `;
+        particlesLayer.appendChild(bolt);
+        setTimeout(() => bolt.remove(), 820);
+      } else {
+        // 8-bit pixel projectile sprites (fireball, leaf, water blast, shadow ball, star, dragon wave)
+        const projectileSvgMap = {
+          fire: `<svg width="42" height="42" viewBox="0 0 12 12" shape-rendering="crispEdges">
+            <rect x="4" y="1" width="4" height="2" fill="#0f172a"/>
+            <rect x="2" y="3" width="8" height="6" fill="#0f172a"/>
+            <rect x="4" y="9" width="4" height="2" fill="#0f172a"/>
+            <rect x="4" y="2" width="4" height="8" fill="#dc2626"/>
+            <rect x="3" y="3" width="6" height="6" fill="#ef4444"/>
+            <rect x="4" y="4" width="4" height="4" fill="#f97316"/>
+            <rect x="5" y="5" width="3" height="2" fill="#fef08a"/>
+            <rect x="1" y="4" width="2" height="2" fill="#f97316"/>
+            <rect x="0" y="6" width="2" height="2" fill="#dc2626"/>
+          </svg>`,
+          grass: `<svg width="40" height="40" viewBox="0 0 12 12" shape-rendering="crispEdges">
+            <rect x="2" y="6" width="2" height="2" fill="#14532d"/>
+            <rect x="4" y="4" width="4" height="4" fill="#16a34a"/>
+            <rect x="6" y="2" width="4" height="4" fill="#22c55e"/>
+            <rect x="8" y="2" width="2" height="2" fill="#bbf7d0"/>
+            <rect x="4" y="5" width="4" height="1" fill="#14532d"/>
+            <rect x="3" y="7" width="3" height="1" fill="#14532d"/>
+          </svg>`,
+          water: `<svg width="42" height="36" viewBox="0 0 12 10" shape-rendering="crispEdges">
+            <rect x="2" y="2" width="8" height="6" fill="#0f172a"/>
+            <rect x="1" y="4" width="10" height="2" fill="#0f172a"/>
+            <rect x="2" y="3" width="8" height="4" fill="#0284c7"/>
+            <rect x="4" y="2" width="5" height="6" fill="#38bdf8"/>
+            <rect x="6" y="3" width="3" height="2" fill="#e0f2fe"/>
+          </svg>`,
+          ghost: `<svg width="40" height="40" viewBox="0 0 12 12" shape-rendering="crispEdges">
+            <rect x="3" y="1" width="6" height="10" fill="#0f172a"/>
+            <rect x="1" y="3" width="10" height="6" fill="#0f172a"/>
+            <rect x="3" y="2" width="6" height="8" fill="#581c87"/>
+            <rect x="2" y="3" width="8" height="6" fill="#7e22ce"/>
+            <rect x="4" y="4" width="4" height="4" fill="#c084fc"/>
+            <rect x="5" y="5" width="2" height="2" fill="#f5d0fe"/>
+          </svg>`,
+          fairy: `<svg width="40" height="40" viewBox="0 0 12 12" shape-rendering="crispEdges">
+            <rect x="5" y="1" width="2" height="10" fill="#be185d"/>
+            <rect x="1" y="5" width="10" height="2" fill="#be185d"/>
+            <rect x="3" y="3" width="6" height="6" fill="#f472b6"/>
+            <rect x="5" y="4" width="2" height="4" fill="#ffffff"/>
+          </svg>`,
+          dragon: `<svg width="44" height="36" viewBox="0 0 12 10" shape-rendering="crispEdges">
+            <rect x="1" y="3" width="10" height="4" fill="#0f172a"/>
+            <rect x="2" y="2" width="8" height="6" fill="#312e81"/>
+            <rect x="3" y="3" width="6" height="4" fill="#4f46e5"/>
+            <rect x="5" y="4" width="4" height="2" fill="#facc15"/>
+          </svg>`,
+          normal: `<svg width="38" height="38" viewBox="0 0 12 12" shape-rendering="crispEdges">
+            <rect x="5" y="1" width="2" height="10" fill="#0f172a"/>
+            <rect x="1" y="5" width="10" height="2" fill="#0f172a"/>
+            <rect x="3" y="3" width="6" height="6" fill="#facc15"/>
+            <rect x="5" y="4" width="2" height="4" fill="#ffffff"/>
+          </svg>`
+        };
+        const svgMarkup = projectileSvgMap[poke.type] || projectileSvgMap.normal;
+        const projCount = poke.type === 'grass' ? 3 : 1;
+
+        for (let i = 0; i < projCount; i++) {
+          const proj = document.createElement('div');
+          proj.className = 'pixel-projectile';
+          proj.style.left = `${startX}px`;
+          proj.style.top = `${startY - 20 + (i - (projCount - 1) / 2) * 14}px`;
+          proj.innerHTML = svgMarkup;
+          particlesLayer.appendChild(proj);
+          const spinEnd = poke.type === 'grass' ? 540 : (poke.type === 'fire' ? 180 : 0);
+          proj.animate([
+            { transform: `translate(0, 0) rotate(0deg) scale(1)` },
+            { transform: `translate(${dx - 20}px, ${dy}px) rotate(${spinEnd}deg) scale(1.25)` }
+          ], {
+            duration: 520 + i * 90,
+            easing: 'steps(10, end)'
+          }).onfinish = () => proj.remove();
+        }
+      }
+
+      // Callout badge showing which Pokémon used its move
+      const callout = document.createElement('div');
+      callout.className = 'move-callout';
+      callout.style.left = `${targetX}px`;
+      callout.style.top = `${Math.max(45, targetY - 64)}px`;
+      callout.style.background = fx.bg;
+      callout.style.color = fx.text;
+      callout.textContent = `${poke.icon} ${poke.name}: ${poke.move}`;
+      particlesLayer.appendChild(callout);
+      setTimeout(() => callout.remove(), 1250);
+
+      spawnBurst(targetX, targetY, fx.colors);
+      return poke;
+    }
+
+    function highlightNextKey() {
+      document.querySelectorAll('.kb-key.kb-active').forEach(el => el.classList.remove('kb-active'));
+      document.querySelectorAll('.finger-pad.finger-active').forEach(el => el.classList.remove('finger-active'));
+
+      if (obstacles.length === 0) {
+        if (fingerHintText) fingerHintText.textContent = 'Ngón tay gợi ý: sẵn sàng!';
+        return;
+      }
+      const nextChar = (obstacles[0].word[obstacles[0].typed] || '').toLowerCase();
+      const keyEl = virtualKeyboard.querySelector(`[data-key="${nextChar === '"' ? '\\"' : nextChar}"]`);
+      if (keyEl) keyEl.classList.add('kb-active');
+
+      const fId = FINGER_MAP[nextChar];
+      if (fId) {
+        const fEl = document.getElementById(`finger-${fId}`);
+        if (fEl) fEl.classList.add('finger-active');
+        if (fingerHintText) {
+          fingerHintText.textContent = `Phím tiếp theo: [ ${nextChar === ' ' ? 'SPACE' : nextChar.toUpperCase()} ] → Dùng ngón ${FINGER_NAMES[fId]}`;
+        }
+      }
+    }
+
+    let pokeBallUid = 0;
+    function createPokeBallSvg(type = 'poke', size = 52) {
+      const uid = `pb-${type}-${++pokeBallUid}`;
+      let topColor = '#ef4444';
+      let accent = '';
+      if (type === 'great') {
+        topColor = '#2563eb';
+        accent = `<path d="M10 22 L20 14 L26 24 Z" fill="#ef4444"/><path d="M54 22 L44 14 L38 24 Z" fill="#ef4444"/>`;
+      } else if (type === 'master') {
+        topColor = '#7e22ce';
+        accent = `<circle cx="18" cy="18" r="6" fill="#ec4899"/><circle cx="46" cy="18" r="6" fill="#ec4899"/>`;
+      }
+      return `
+        <svg width="${size}" height="${size}" viewBox="0 0 64 64" class="drop-shadow-md">
+          <defs>
+            <clipPath id="${uid}">
+              <circle cx="32" cy="32" r="28"/>
+            </clipPath>
+          </defs>
+          <g clip-path="url(#${uid})">
+            <rect x="0" y="0" width="64" height="32" fill="${topColor}"/>
+            ${accent}
+            <rect x="0" y="32" width="64" height="32" fill="#f8fafc"/>
+            <ellipse cx="22" cy="14" rx="8" ry="4" fill="rgba(255,255,255,0.45)" transform="rotate(-25 22 14)"/>
+            <rect x="0" y="29" width="64" height="6" fill="#1e293b"/>
+          </g>
+          <circle cx="32" cy="32" r="28" fill="none" stroke="#1e293b" stroke-width="4"/>
+          <circle cx="32" cy="32" r="9" fill="#ffffff" stroke="#1e293b" stroke-width="4"/>
+          <circle cx="32" cy="32" r="4" fill="#e2e8f0"/>
+        </svg>
+      `;
+    }
+
+    // ===================== CÁC HÀM HỖ TRỢ & BẢN ĐỒ MENU =====================
+    function setScenePaused(paused) {
+      const toggle = (el) => {
+        if (!el) return;
+        if (paused) el.classList.add('paused-anim');
+        else el.classList.remove('paused-anim');
+      };
+      toggle(sceneFence);
+      toggle(sceneRoad);
+      toggle(ashWrapper);
+    }
+
+    function showMapMenu() {
+      isInMenu = true;
+      isPaused = true;
+      setScenePaused(true);
+      stopBgm();
+      if (animFrameId) { cancelAnimationFrame(animFrameId); animFrameId = null; }
+      if (wpmTimer) { clearInterval(wpmTimer); wpmTimer = null; }
+
+      pauseModal.classList.add('hidden'); pauseModal.classList.remove('flex');
+      resultModal.classList.add('hidden'); resultModal.classList.remove('flex');
+      gameContainer.classList.add('hidden'); gameContainer.classList.remove('flex');
+      mapScreen.classList.remove('hidden'); mapScreen.classList.add('flex');
+
+      mapStars.textContent = saveData.stars;
+      mapCoins.textContent = saveData.coins;
+      mapTeamCount.textContent = saveData.team.length;
+      mapPathContainer.innerHTML = '';
+
+      MAP_ZONES.forEach((zone, zIdx) => {
+        const startIdx = zIdx * 10;
+        const endIdx = Math.min(startIdx + 10, LEVELS.length);
+        const zoneLevels = LEVELS.slice(startIdx, endIdx);
+
+        const zoneCard = document.createElement('section');
+        zoneCard.className = 'treasure-zone p-4 sm:p-6';
+        zoneCard.style.background = zone.bg;
+
+        // Zone Header
+        const header = document.createElement('div');
+        header.className = 'relative z-10 flex items-center justify-between gap-2 mb-4';
+        header.innerHTML = `
+          <div class="bg-white/95 border-2 border-slate-900 px-3 py-1 rounded-full font-display font-extrabold text-sm sm:text-base text-slate-900 shadow">
+            ${zone.icon} Vùng ${zIdx + 1}: ${zone.name}
+          </div>
+          <div class="bg-slate-900/75 text-white text-xs font-extrabold px-2.5 py-1 rounded-full">
+            Màn ${startIdx + 1} - ${endIdx}
+          </div>
+        `;
+        zoneCard.appendChild(header);
+
+        // Background decorative emojis
+        zone.decos.forEach((icon, i) => {
+          const deco = document.createElement('span');
+          deco.className = 'treasure-deco text-3xl sm:text-4xl';
+          deco.style.left = `${8 + i * 26}%`;
+          deco.style.bottom = `${i % 2 === 0 ? 10 : 55}%`;
+          deco.textContent = icon;
+          zoneCard.appendChild(deco);
+        });
+
+        const createNode = (lv) => {
+          const unlocked = isLevelUnlocked(lv.index);
+          const stars = saveData.levelStars[lv.index] || 0;
+          const wrap = document.createElement('div');
+          wrap.className = 'relative z-10 flex flex-col items-center';
+
+          const btn = document.createElement('button');
+          btn.disabled = !unlocked;
+          let stateClass = 'map-node-locked';
+          if (unlocked) {
+            if (lv.isBoss) stateClass = 'map-node-boss';
+            else if (stars >= 3) stateClass = 'map-node-mastered';
+            else stateClass = 'map-node-unlocked';
+          }
+          btn.className = `map-node ${stateClass}`;
+          btn.innerHTML = `
+            ${lv.isBoss ? '<span class="boss-crown">👑</span>' : ''}
+            <span class="node-label">${unlocked ? lv.number : '🔒'}</span>
+          `;
+          if (unlocked) btn.onclick = () => startLevel(lv.index);
+
+          const starsEl = document.createElement('div');
+          starsEl.className = 'text-[11px] sm:text-xs font-bold mt-1 drop-shadow';
+          starsEl.textContent = '⭐'.repeat(stars) + '☆'.repeat(3 - stars);
+
+          wrap.appendChild(btn);
+          wrap.appendChild(starsEl);
+          return wrap;
+        };
+
+        const firstHalf = zoneLevels.slice(0, 5);
+        const secondHalf = zoneLevels.slice(5).reverse();
+
+        const row1 = document.createElement('div');
+        row1.className = 'relative grid grid-cols-5 gap-2 items-center mb-5';
+        const line1 = document.createElement('div');
+        line1.className = 'treasure-path-line absolute left-8 right-8 top-[27px] sm:top-[31px] z-0';
+        row1.appendChild(line1);
+        firstHalf.forEach(lv => row1.appendChild(createNode(lv)));
+        zoneCard.appendChild(row1);
+
+        if (secondHalf.length > 0) {
+          const row2 = document.createElement('div');
+          row2.className = 'relative grid grid-cols-5 gap-2 items-center';
+          const line2 = document.createElement('div');
+          line2.className = 'treasure-path-line absolute left-8 right-8 top-[27px] sm:top-[31px] z-0';
+          row2.appendChild(line2);
+          secondHalf.forEach(lv => row2.appendChild(createNode(lv)));
+          zoneCard.appendChild(row2);
+        }
+
+        mapPathContainer.appendChild(zoneCard);
+      });
+    }
+
+    // ===================== KHỞI ĐỘNG MÀN CHƠI =====================
+    function startLevel(idx) {
+      currentLevelIdx = idx;
+      const lv = LEVELS[idx];
+      const zone = MAP_ZONES[Math.floor(idx / 10)];
+
+      isInMenu = false;
+      isPaused = false;
+      hearts = 3;
+      combo = 0;
+      destroyedCount = 0;
+      spawnedCount = 0;
+      totalKeys = 0;
+      correctKeys = 0;
+      lastWord = '';
+      wordQueue = [];
+      startTime = Date.now();
+      obstacles = [];
+      obstaclesLayer.innerHTML = '';
+      particlesLayer.innerHTML = '';
+      spawnCooldown = 0.2;
+
+      mapScreen.classList.add('hidden'); mapScreen.classList.remove('flex');
+      pauseModal.classList.add('hidden'); pauseModal.classList.remove('flex');
+      resultModal.classList.add('hidden'); resultModal.classList.remove('flex');
+      gameContainer.classList.remove('hidden'); gameContainer.classList.add('flex');
+
+      // Apply zone theme to track scene
+      trackScene.style.background = `${zone.sky}`;
+      sceneRoad.style.backgroundColor = zone.road;
+      sceneDecoLayer.innerHTML = '';
+      for (let i = 0; i < 6; i++) {
+        const d = document.createElement('span');
+        d.className = 'absolute text-3xl opacity-55';
+        d.style.left = `${i * 18 + 4}%`;
+        d.style.bottom = `${10 + (i % 2) * 18}px`;
+        d.textContent = zone.decos[i % zone.decos.length];
+        sceneDecoLayer.appendChild(d);
+      }
+
+      // Companion strip
+      companionStrip.innerHTML = `<span>Đội hình:</span>` + saveData.team.map(id => {
+        const p = POKEDEX[id];
+        return p ? `<span title="${p.name}" class="text-base">${p.icon}</span>` : '';
+      }).join('');
+
+      hudLevelBadge.textContent = `Màn ${lv.number}`;
+      hudLevelTitle.textContent = lv.title;
+      if (lv.isVietnamese) {
+        gameMessage.textContent = 'Chế độ Tiếng Việt có dấu (Bật Unikey/EVKey hoặc gõ trực tiếp)!';
+      } else {
+        gameMessage.textContent = 'Gõ đúng chữ trên quả Poké Ball để Ash đâm vỡ nó!';
+      }
+      hudStars.textContent = saveData.stars;
+      hudCoins.textContent = saveData.coins;
+      updateHud();
+      setScenePaused(false);
+      startBgm();
+
+      if (wpmTimer) clearInterval(wpmTimer);
+      wpmTimer = setInterval(updateWpmDisplay, 500);
+
+      lastFrameTime = performance.now();
+      if (animFrameId) cancelAnimationFrame(animFrameId);
+      animFrameId = requestAnimationFrame(gameLoop);
+    }
+
+    function updateHud() {
+      const lv = LEVELS[currentLevelIdx];
+      hudHearts.textContent = '❤️'.repeat(hearts) + '🖤'.repeat(Math.max(0, 3 - hearts));
+      hudProgress.textContent = `${destroyedCount}/${lv.count}`;
+      hudCombo.textContent = Math.max(1, combo);
+      const acc = totalKeys === 0 ? 100 : Math.round((correctKeys / totalKeys) * 100);
+      hudAcc.textContent = acc;
+    }
+
+    function updateWpmDisplay() {
+      const mins = Math.max(0.01, (Date.now() - startTime) / 60000);
+      hudWpm.textContent = Math.round((correctKeys / 5) / mins);
+    }
+
+    // ===================== VÒNG LẶP GAME & CHƯỚNG NGẠI VẬT =====================
+    function pickWord(pool) {
+      if (pool.length <= 1) return pool[0];
+      if (wordQueue.length === 0) {
+        // Xáo trộn toàn bộ bộ từ để đảm bảo không lặp lại cho tới khi hết vòng
+        wordQueue = [...pool].sort(() => Math.random() - 0.5);
+        if (wordQueue[0] === lastWord && wordQueue.length > 1) {
+          wordQueue.push(wordQueue.shift());
+        }
+      }
+      const w = wordQueue.shift();
+      lastWord = w;
+      return w;
+    }
+
+    function spawnObstacle() {
+      const lv = LEVELS[currentLevelIdx];
+      if (spawnedCount >= lv.count) return;
+      spawnedCount++;
+      const word = pickWord(lv.pool);
+      const el = document.createElement('div');
+      el.className = 'absolute bottom-[30px] flex flex-col items-center gap-1';
+      const startX = trackScene.clientWidth + 20;
+      el.style.left = `${startX}px`;
+
+      const ballBg = lv.isBoss
+        ? 'bg-gradient-to-b from-purple-700 from-48% via-slate-900 via-50% to-white to-52%'
+        : 'bg-gradient-to-b from-red-500 from-48% via-slate-900 via-50% to-white to-52%';
+
+      const obs = { word, typed: 0, x: startX, el };
+      const ballType = lv.isBoss ? 'master' : (lv.number > 40 ? 'great' : 'poke');
+      el.innerHTML = `
+        <div class="obstacle-word-chip font-black whitespace-nowrap"></div>
+        ${createPokeBallSvg(ballType, 52)}
+      `;
+      obstaclesLayer.appendChild(el);
+      obstacles.push(obs);
+      renderObstacleWord(obs);
+      highlightNextKey();
+    }
+
+    function renderObstacleWord(obs) {
+      const chip = obs.el.querySelector('.obstacle-word-chip');
+      const done = obs.word.slice(0, obs.typed);
+      const curr = obs.word[obs.typed] || '';
+      const rest = obs.word.slice(obs.typed + 1);
+      const formatChar = (c, isCurr = false) => {
+        if (!c) return '';
+        const isPunct = [';', ',', '.', '/', ':', '!'].includes(c);
+        const disp = c === ' ' ? '␣' : c;
+        const cls = `${isCurr ? 'char-curr' : ''} ${isPunct ? 'char-punct' : ''}`.trim();
+        return cls ? `<span class="${cls}">${disp}</span>` : disp;
+      };
+      chip.innerHTML =
+        `<span class="text-emerald-400">${[...done].map(c => formatChar(c)).join('')}</span>` +
+        `${formatChar(curr, true)}` +
+        `<span class="text-white">${[...rest].map(c => formatChar(c)).join('')}</span>`;
+    }
+
+    function gameLoop(now) {
+      if (isPaused || isInMenu) return;
+      const dt = Math.min(0.05, (now - lastFrameTime) / 1000);
+      lastFrameTime = now;
+      const lv = LEVELS[currentLevelIdx];
+
+      spawnCooldown -= dt;
+      if (spawnCooldown <= 0 && spawnedCount < lv.count && obstacles.length < 3) {
+        spawnObstacle();
+        spawnCooldown = Math.max(1.15, 2.3 - lv.number * 0.01);
+      }
+
+      const hitX = 95;
+      for (let i = obstacles.length - 1; i >= 0; i--) {
+        const obs = obstacles[i];
+        obs.x -= lv.speed * dt;
+        obs.el.style.left = `${obs.x}px`;
+        if (obs.x <= hitX) {
+          obs.el.remove();
+          obstacles.splice(i, 1);
+          hearts--;
+          combo = 0;
+          playTone(150, 0.2, 'sawtooth', 0.06);
+          trackScene.classList.remove('shake-hit');
+          void trackScene.offsetWidth;
+          trackScene.classList.add('shake-hit');
+          gameMessage.textContent = 'Ui da! Ash va trúng quả Poké Ball rồi!';
+          updateHud();
+          highlightNextKey();
+          if (hearts <= 0) {
+            finishLevel(false);
+            return;
+          }
+        }
+      }
+
+      if (destroyedCount >= lv.count || (spawnedCount >= lv.count && obstacles.length === 0)) {
+        finishLevel(true);
+        return;
+      }
+
+      animFrameId = requestAnimationFrame(gameLoop);
+    }
+
+    // ===================== XỬ LÝ GÕ PHÍM =====================
+    window.addEventListener('keydown', (e) => {
+      if (isInMenu || isPaused) return;
+      if (e.key === ' ') e.preventDefault();
+      if (e.key.length !== 1) return;
+      const ch = e.key.toLowerCase();
+      ensureAudio();
+
+      if (obstacles.length === 0) return;
+      const target = obstacles[0];
+      totalKeys++;
+
+      if (ch === target.word[target.typed]) {
+        correctKeys++;
+        target.typed++;
+        playTone(520 + target.typed * 40, 0.06, 'triangle', 0.05);
+        if (target.typed >= target.word.length) {
+          combo++;
+          destroyedCount++;
+          const attacker = spawnPokemonAttack(target.x + 24, 210);
+          playTone(740, 0.1, 'square', 0.05);
+          target.el.remove();
+          obstacles.shift();
+          gameMessage.textContent = `${attacker.icon} ${attacker.name} dùng ${attacker.move}` + (combo >= 3 ? ` (Combo x${combo} 🔥)` : '');
+          highlightNextKey();
+        } else {
+          renderObstacleWord(target);
+          highlightNextKey();
+        }
+      } else {
+        combo = 0;
+        playTone(180, 0.09, 'sawtooth', 0.04);
+      }
+      updateHud();
+    });
+
+    // ===================== KẾT THÚC MÀN, THU PHỤC & TIẾN HÓA =====================
+    function finishLevel(won) {
+      isPaused = true;
+      setScenePaused(true);
+      stopBgm();
+      if (animFrameId) cancelAnimationFrame(animFrameId);
+      if (wpmTimer) clearInterval(wpmTimer);
+
+      const lv = LEVELS[currentLevelIdx];
+      const mins = Math.max(0.01, (Date.now() - startTime) / 60000);
+      const wpm = Math.round((correctKeys / 5) / mins);
+      const acc = totalKeys === 0 ? 100 : Math.round((correctKeys / totalKeys) * 100);
+
+      let stars = 0;
+      if (won) {
+        if (hearts >= 3 && acc >= 92) stars = 3;
+        else if (hearts >= 2) stars = 2;
+        else stars = 1;
+      }
+
+      const earnedCoins = won ? (lv.isBoss ? 40 : 15) + stars * 5 + combo : 0;
+      if (won) {
+        const prev = saveData.levelStars[currentLevelIdx] || 0;
+        if (stars > prev) {
+          saveData.stars += (stars - prev);
+          saveData.levelStars[currentLevelIdx] = stars;
+        }
+        saveData.coins += earnedCoins;
+        persistSave();
+      }
+
+      document.getElementById('resultTitle').textContent = won ? `Hoàn Thành Màn ${lv.number}!` : 'Hết Tim Rồi!';
+      document.getElementById('resultStars').textContent = '⭐'.repeat(stars) + '☆'.repeat(3 - stars);
+      document.getElementById('resWpm').textContent = wpm;
+      document.getElementById('resAcc').textContent = acc;
+      document.getElementById('resCoins').textContent = earnedCoins;
+      document.getElementById('resNextBtn').classList.toggle('hidden', !won || currentLevelIdx >= LEVELS.length - 1);
+
+      const catchSection = document.getElementById('catchSection');
+      const catchGrid = document.getElementById('catchGrid');
+      const catchTitle = document.getElementById('catchTitle');
+      catchGrid.innerHTML = '';
+
+      if (won) {
+        const evolvable = saveData.collection.filter(id => POKEDEX[id] && POKEDEX[id].evolvesTo && !saveData.collection.includes(POKEDEX[id].evolvesTo));
+        if (lv.number % 10 === 0 && evolvable.length > 0) {
+          catchSection.classList.remove('hidden');
+          catchTitle.textContent = '✨ Mốc 10 màn! Chọn 1 Pokémon để Tiến hóa:';
+          evolvable.slice(0, 3).forEach(id => {
+            const cur = POKEDEX[id];
+            const next = POKEDEX[cur.evolvesTo];
+            const card = document.createElement('button');
+            card.className = 'bg-amber-50 hover:bg-amber-100 border-2 border-amber-500 rounded-xl p-2 flex flex-col items-center';
+            card.innerHTML = `<span class="text-2xl">${cur.icon}➜${next.icon}</span><span class="text-xs font-extrabold">${next.name}</span>`;
+            card.onclick = () => {
+              if (!saveData.collection.includes(next.id)) saveData.collection.push(next.id);
+              const tIdx = saveData.team.indexOf(id);
+              if (tIdx !== -1) saveData.team[tIdx] = next.id;
+              persistSave();
+              catchSection.classList.add('hidden');
+            };
+            catchGrid.appendChild(card);
+          });
+        } else {
+          // Stage restriction: early levels only give stage 1 Pokémon
+          const maxStage = lv.number <= 20 ? 1 : (lv.number <= 50 ? 2 : 3);
+          const pool = Object.values(POKEDEX).filter(p => p.stage <= maxStage);
+          const shuffled = pool.sort(() => 0.5 - Math.random()).slice(0, 3);
+          catchSection.classList.remove('hidden');
+          catchTitle.textContent = `Chọn 1 Pokémon (Cấp ≤ ${maxStage}) để thu phục:`;
+          shuffled.forEach(p => {
+            const card = document.createElement('button');
+            card.className = 'bg-white hover:bg-sky-100 border-2 border-slate-800 rounded-xl p-2 flex flex-col items-center shadow-sm';
+            card.innerHTML = `<span class="text-3xl">${p.icon}</span><span class="text-xs font-extrabold">${p.name}</span><span class="text-[10px] text-slate-500">Cấp ${p.stage}</span>`;
+            card.onclick = () => {
+              if (!saveData.collection.includes(p.id)) saveData.collection.push(p.id);
+              if (saveData.team.length < 6 && !saveData.team.includes(p.id)) saveData.team.push(p.id);
+              persistSave();
+              catchSection.classList.add('hidden');
+            };
+            catchGrid.appendChild(card);
+          });
+        }
+      } else {
+        catchSection.classList.add('hidden');
+      }
+
+      resultModal.classList.remove('hidden');
+      resultModal.classList.add('flex');
+    }
+
+    // ===================== MODAL ĐỘI HÌNH =====================
+    function renderTeamModal() {
+      const activeBox = document.getElementById('activeTeamBox');
+      const colBox = document.getElementById('collectionBox');
+      activeBox.innerHTML = '';
+      colBox.innerHTML = '';
+      mapTeamCount.textContent = saveData.team.length;
+
+      saveData.team.forEach(id => {
+        const p = POKEDEX[id];
+        if (!p) return;
+        const el = document.createElement('div');
+        el.className = 'bg-white border-2 border-slate-800 rounded-xl p-1.5 text-center shadow-sm';
+        el.innerHTML = `<div class="text-2xl">${p.icon}</div><div class="text-[10px] font-extrabold truncate">${p.name}</div>`;
+        activeBox.appendChild(el);
+      });
+
+      saveData.collection.forEach(id => {
+        const p = POKEDEX[id];
+        if (!p) return;
+        const inTeam = saveData.team.includes(id);
+        const btn = document.createElement('button');
+        btn.className = `border-2 rounded-xl p-2 text-center font-extrabold text-xs ${inTeam ? 'bg-red-100 border-red-500' : 'bg-slate-50 border-slate-300'}`;
+        btn.innerHTML = `<div class="text-2xl">${p.icon}</div><div>${p.name}</div><div class="text-[10px] text-slate-500">Cấp ${p.stage}${inTeam ? ' • Đang chọn' : ''}</div>`;
+        btn.onclick = () => {
+          if (inTeam && saveData.team.length > 1) {
+            saveData.team = saveData.team.filter(x => x !== id);
+          } else if (!inTeam && saveData.team.length < 6) {
+            saveData.team.push(id);
+          }
+          persistSave();
+          renderTeamModal();
+        };
+        colBox.appendChild(btn);
+      });
+    }
+
+    // ===================== GẮN SỰ KIỆN NÚT BẤM =====================
+    mapMuteBtn.onclick = toggleMute;
+    gameMuteBtn.onclick = toggleMute;
+    document.getElementById('openTeamBtn').onclick = () => { renderTeamModal(); teamModal.classList.remove('hidden'); teamModal.classList.add('flex'); };
+    document.getElementById('closeTeamBtn').onclick = () => { teamModal.classList.add('hidden'); teamModal.classList.remove('flex'); };
+    document.getElementById('pauseBtn').onclick = () => { isPaused = true; setScenePaused(true); pauseModal.classList.remove('hidden'); pauseModal.classList.add('flex'); };
+    document.getElementById('resumeBtn').onclick = () => { isPaused = false; setScenePaused(false); lastFrameTime = performance.now(); pauseModal.classList.add('hidden'); pauseModal.classList.remove('flex'); animFrameId = requestAnimationFrame(gameLoop); };
+    document.getElementById('restartBtn').onclick = () => startLevel(currentLevelIdx);
+    document.getElementById('backToMapBtn').onclick = showMapMenu;
+    document.getElementById('resMapBtn').onclick = showMapMenu;
+    document.getElementById('resRetryBtn').onclick = () => startLevel(currentLevelIdx);
+    document.getElementById('resNextBtn').onclick = () => startLevel(Math.min(LEVELS.length - 1, currentLevelIdx + 1));
+
+    // ===================== KHỞI CHẠY =====================
+    window.addEventListener('DOMContentLoaded', () => {
+      renderKeyboard();
+      showMapMenu();
+    });
+  </script>
+</body>
+</html>
