@@ -705,7 +705,7 @@
           <div>
             <h1 class="font-display font-bold text-3xl sm:text-4xl text-slate-900 leading-none">Hành Trình Pokémon</h1>
             <p class="font-pixel text-base sm:text-lg font-bold text-slate-700 leading-tight mt-0.5">
-              200 màn chơi • Trọn bộ 151 Pokémon Gen 1 • Boss Huyền Thoại mỗi 10 màn!
+              200 màn chơi • Trọn bộ 386 Pokémon Gen 1–3 • Boss Huyền Thoại mỗi 10 màn!
             </p>
           </div>
         </div>
@@ -881,7 +881,7 @@
         <button id="closeTeamBtn" class="pill-8bit w-9 h-9 bg-slate-200 font-extrabold">✕</button>
       </div>
       <div id="activeTeamBox" class="grid grid-cols-3 sm:grid-cols-6 gap-2 bg-red-50 border-2 border-red-400 p-2.5 mb-3 min-h-[76px]"></div>
-      <h3 class="font-extrabold text-sm text-slate-700 mb-2">Bộ sưu tập (<span id="collectionCount">1</span>/151 — chạm để thêm/bỏ khỏi đội):</h3>
+      <h3 class="font-extrabold text-sm text-slate-700 mb-2">Bộ sưu tập (<span id="collectionCount">1</span>/386 — chạm để thêm/bỏ khỏi đội):</h3>
       <div id="collectionBox" class="grid grid-cols-3 sm:grid-cols-4 gap-2 max-h-60 overflow-y-auto p-1"></div>
     </div>
   </div>
@@ -973,7 +973,7 @@
       return `<img src="https://play.pokemonshowdown.com/sprites/gen5/${p.id}.png" alt="${p.name}" width="${size}" height="${size}" data-kind="poke" data-key="${p.id}" data-fb-step="0" onerror="handleSpriteError(this)" class="object-contain pixel-img inline-block ${extraClass}" style="width:${size}px;height:${size}px;" />`;
     }
 
-    // ===================== 10 VÙNG ĐẤT POKÉMON =====================
+    // ===================== 20 VÙNG ĐẤT POKÉMON =====================
     const MAP_ZONES = [
       { name: 'Rừng Viridian', icon: '🌿', bg: 'linear-gradient(135deg, #22c55e, #15803d)', sky: 'linear-gradient(180deg, #38bdf8, #86efac)', road: '#fde68a', decos: ['🌳','🍃','🌼','🍄'] },
       { name: 'Sa Mạc Hoenn', icon: '🏜️', bg: 'linear-gradient(135deg, #f59e0b, #b45309)', sky: 'linear-gradient(180deg, #fbbf24, #fde68a)', road: '#fcd34d', decos: ['🌵','🦂','☀️','🪨'] },
@@ -984,6 +984,16 @@
       { name: 'Núi Lửa Cinnabar', icon: '🌋', bg: 'linear-gradient(135deg, #ea580c, #991b1b)', sky: 'linear-gradient(180deg, #dc2626, #fb923c)', road: '#fca5a5', decos: ['🌋','🔥','🪨','💥'] },
       { name: 'Thành Phố Kalos', icon: '🗼', bg: 'linear-gradient(135deg, #6366f1, #312e81)', sky: 'linear-gradient(180deg, #4338ca, #a5b4fc)', road: '#e0e7ff', decos: ['🗼','✨','🌃','⭐'] },
       { name: 'Đấu Trường Galar', icon: '🏟️', bg: 'linear-gradient(135deg, #ec4899, #831843)', sky: 'linear-gradient(180deg, #be185d, #f9a8d4)', road: '#fce7f3', decos: ['🏟️','🎉','⚡','🏆'] },
+      { name: 'Cao Nguyên Indigo', icon: '🏛️', bg: 'linear-gradient(135deg, #64748b, #1e293b)', sky: 'linear-gradient(180deg, #334155, #94a3b8)', road: '#e2e8f0', decos: ['🏛️','⚔️','🛡️','🌟'] },
+      { name: 'Rừng Sương Ecruteak', icon: '🍂', bg: 'linear-gradient(135deg, #d97706, #78350f)', sky: 'linear-gradient(180deg, #f59e0b, #fed7aa)', road: '#fde68a', decos: ['🍁','🍂','🏮','🦊'] },
+      { name: 'Đầm Lầy Great Marsh', icon: '🐸', bg: 'linear-gradient(135deg, #65a30d, #365314)', sky: 'linear-gradient(180deg, #4d7c0f, #bef264)', road: '#d9f99d', decos: ['🐸','🪷','🌿','💧'] },
+      { name: 'Bãi Biển Cerulean', icon: '🏖️', bg: 'linear-gradient(135deg, #06b6d4, #0e7490)', sky: 'linear-gradient(180deg, #22d3ee, #cffafe)', road: '#fef08a', decos: ['🏖️','🦀','⛵','☀️'] },
+      { name: 'Nhà Máy Điện Zapdos', icon: '⚡', bg: 'linear-gradient(135deg, #eab308, #854d0e)', sky: 'linear-gradient(180deg, #ca8a04, #fef08a)', road: '#cbd5e1', decos: ['⚡','⚙️','🔋','💡'] },
+      { name: 'Thung Lũng Hoa Floro', icon: '🌸', bg: 'linear-gradient(135deg, #f472b6, #be185d)', sky: 'linear-gradient(180deg, #f9a8d4, #fce7f3)', road: '#fbcfe8', decos: ['🌸','🦋','🌷','🌈'] },
+      { name: 'Hẻm Núi Meteor Falls', icon: '🌠', bg: 'linear-gradient(135deg, #4f46e5, #1e1b4b)', sky: 'linear-gradient(180deg, #1e1b4b, #6366f1)', road: '#c7d2fe', decos: ['🌠','☄️','🪨','🌌'] },
+      { name: 'Đảo Rồng Dragonspiral', icon: '🐉', bg: 'linear-gradient(135deg, #0f766e, #134e4a)', sky: 'linear-gradient(180deg, #115e59, #2dd4bf)', road: '#99f6e4', decos: ['🐉','🏯','☁️','✨'] },
+      { name: 'Vườn Thiên Đàng Unova', icon: '🌳', bg: 'linear-gradient(135deg, #10b981, #047857)', sky: 'linear-gradient(180deg, #34d399, #a7f3d0)', road: '#d1fae5', decos: ['🌳','🐦','🍀','🌼'] },
+      { name: 'Thành Cổ Paldea', icon: '🏰', bg: 'linear-gradient(135deg, #8b5cf6, #4c1d95)', sky: 'linear-gradient(180deg, #6d28d9, #c4b5fd)', road: '#ddd6fe', decos: ['🏰','👑','🔮','💎'] },
       { name: 'Giải Vô Địch', icon: '🏆', bg: 'linear-gradient(135deg, #eab308, #a16207)', sky: 'linear-gradient(180deg, #f59e0b, #fef08a)', road: '#fef9c3', decos: ['🏆','👑','⭐','✨'] }
     ];
 
@@ -1067,10 +1077,160 @@
       ['moltres','Moltres','fire',3,null,'🔥'],
       ['dratini','Dratini','dragon',1,'dragonair','🐲'],['dragonair','Dragonair','dragon',2,'dragonite','🐉'],['dragonite','Dragonite','dragon',3,null,'🐲'],
       ['mewtwo','Mewtwo','ghost',3,null,'🔮'],
-      ['mew','Mew','fairy',3,null,'✨']
+      ['mew','Mew','fairy',3,null,'✨'],
+
+      // ===== GEN 2 (JOHTO #152 - #251) =====
+      ['chikorita','Chikorita','grass',1,'bayleef','🍃'],['bayleef','Bayleef','grass',2,'meganium','🌿'],['meganium','Meganium','grass',3,null,'🌸'],
+      ['cyndaquil','Cyndaquil','fire',1,'quilava','🔥'],['quilava','Quilava','fire',2,'typhlosion','🔥'],['typhlosion','Typhlosion','fire',3,null,'🌋'],
+      ['totodile','Totodile','water',1,'croconaw','💧'],['croconaw','Croconaw','water',2,'feraligatr','🐊'],['feraligatr','Feraligatr','water',3,null,'🌊'],
+      ['sentret','Sentret','normal',1,'furret','🐿️'],['furret','Furret','normal',2,null,'🐿️'],
+      ['hoothoot','Hoothoot','normal',1,'noctowl','🦉'],['noctowl','Noctowl','normal',2,null,'🦉'],
+      ['ledyba','Ledyba','grass',1,'ledian','🐞'],['ledian','Ledian','grass',2,null,'🐞'],
+      ['spinarak','Spinarak','ghost',1,'ariados','🕷️'],['ariados','Ariados','ghost',2,null,'🕷️'],
+      ['crobat','Crobat','ghost',3,null,'🦇'],
+      ['chinchou','Chinchou','water',1,'lanturn','💡'],['lanturn','Lanturn','water',2,null,'🐟'],
+      ['pichu','Pichu','electric',1,'pikachu','⚡'],
+      ['cleffa','Cleffa','fairy',1,'clefairy','⭐'],
+      ['igglybuff','Igglybuff','fairy',1,'jigglypuff','🎀'],
+      ['togepi','Togepi','fairy',1,'togetic','🥚'],['togetic','Togetic','fairy',2,null,'✨'],
+      ['natu','Natu','ghost',1,'xatu','🐦'],['xatu','Xatu','ghost',2,null,'🔮'],
+      ['mareep','Mareep','electric',1,'flaaffy','🐑'],['flaaffy','Flaaffy','electric',2,'ampharos','🐑'],['ampharos','Ampharos','electric',3,null,'⚡'],
+      ['bellossom','Bellossom','grass',3,null,'🌺'],
+      ['marill','Marill','water',1,'azumarill','💧'],['azumarill','Azumarill','water',2,null,'🐰'],
+      ['sudowoodo','Sudowoodo','normal',2,null,'🌳'],
+      ['politoed','Politoed','water',3,null,'🐸'],
+      ['hoppip','Hoppip','grass',1,'skiploom','🌱'],['skiploom','Skiploom','grass',2,'jumpluff','🌼'],['jumpluff','Jumpluff','grass',3,null,'🌸'],
+      ['aipom','Aipom','normal',1,null,'🐒'],
+      ['sunkern','Sunkern','grass',1,'sunflora','🌻'],['sunflora','Sunflora','grass',2,null,'🌻'],
+      ['yanma','Yanma','grass',1,null,'🪰'],
+      ['wooper','Wooper','water',1,'quagsire','💧'],['quagsire','Quagsire','water',2,null,'🐸'],
+      ['espeon','Espeon','ghost',2,null,'🔮'],['umbreon','Umbreon','ghost',2,null,'🌙'],
+      ['murkrow','Murkrow','ghost',1,null,'🐦'],
+      ['slowking','Slowking','water',2,null,'👑'],
+      ['misdreavus','Misdreavus','ghost',1,null,'👻'],
+      ['unown','Unown','ghost',1,null,'❓'],
+      ['wobbuffet','Wobbuffet','ghost',2,null,'🔵'],
+      ['girafarig','Girafarig','normal',2,null,'🦒'],
+      ['pineco','Pineco','grass',1,'forretress','🌲'],['forretress','Forretress','grass',2,null,'🛡️'],
+      ['dunsparce','Dunsparce','normal',1,null,'🐍'],
+      ['gligar','Gligar','normal',1,null,'🦇'],
+      ['steelix','Steelix','normal',3,null,'⛓️'],
+      ['snubbull','Snubbull','fairy',1,'granbull','🐶'],['granbull','Granbull','fairy',2,null,'🐕'],
+      ['qwilfish','Qwilfish','water',1,null,'🐡'],
+      ['scizor','Scizor','grass',3,null,'✂️'],
+      ['shuckle','Shuckle','grass',1,null,'🐢'],
+      ['heracross','Heracross','grass',2,null,'🪲'],
+      ['sneasel','Sneasel','ghost',2,null,'❄️'],
+      ['teddiursa','Teddiursa','normal',1,'ursaring','🧸'],['ursaring','Ursaring','normal',2,null,'🐻'],
+      ['slugma','Slugma','fire',1,'magcargo','🔥'],['magcargo','Magcargo','fire',2,null,'🐌'],
+      ['swinub','Swinub','water',1,'piloswine','🐗'],['piloswine','Piloswine','water',2,null,'❄️'],
+      ['corsola','Corsola','water',1,null,'🪸'],
+      ['remoraid','Remoraid','water',1,'octillery','🐟'],['octillery','Octillery','water',2,null,'🐙'],
+      ['delibird','Delibird','water',1,null,'🐧'],
+      ['mantine','Mantine','water',2,null,'🌊'],
+      ['skarmory','Skarmory','normal',2,null,'🦅'],
+      ['houndour','Houndour','fire',1,'houndoom','🐕'],['houndoom','Houndoom','fire',2,null,'🔥'],
+      ['kingdra','Kingdra','dragon',3,null,'🐉'],
+      ['phanpy','Phanpy','normal',1,'donphan','🐘'],['donphan','Donphan','normal',2,null,'🐘'],
+      ['porygon2','Porygon2','normal',2,null,'🔷'],
+      ['stantler','Stantler','normal',2,null,'🦌'],
+      ['smeargle','Smeargle','normal',1,null,'🎨'],
+      ['tyrogue','Tyrogue','normal',1,'hitmonlee','🥊'],
+      ['hitmontop','Hitmontop','normal',2,null,'🌀'],
+      ['smoochum','Smoochum','fairy',1,'jynx','❄️'],
+      ['elekid','Elekid','electric',1,'electabuzz','⚡'],
+      ['magby','Magby','fire',1,'magmar','🔥'],
+      ['miltank','Miltank','normal',2,null,'🐄'],
+      ['blissey','Blissey','fairy',3,null,'🥚'],
+      ['raikou','Raikou','electric',3,null,'⚡'],
+      ['entei','Entei','fire',3,null,'🔥'],
+      ['suicune','Suicune','water',3,null,'💎'],
+      ['larvitar','Larvitar','normal',1,'pupitar','🦎'],['pupitar','Pupitar','normal',2,'tyranitar','🪨'],['tyranitar','Tyranitar','normal',3,null,'🦖'],
+      ['lugia','Lugia','water',3,null,'🌊'],
+      ['hooh','Ho-Oh','fire',3,null,'🦅'],
+      ['celebi','Celebi','grass',3,null,'🧚'],
+
+      // ===== GEN 3 (HOENN #252 - #386) =====
+      ['treecko','Treecko','grass',1,'grovyle','🦎'],['grovyle','Grovyle','grass',2,'sceptile','🌿'],['sceptile','Sceptile','grass',3,null,'🌴'],
+      ['torchic','Torchic','fire',1,'combusken','🐥'],['combusken','Combusken','fire',2,'blaziken','🐓'],['blaziken','Blaziken','fire',3,null,'🔥'],
+      ['mudkip','Mudkip','water',1,'marshtomp','💧'],['marshtomp','Marshtomp','water',2,'swampert','🐸'],['swampert','Swampert','water',3,null,'🌊'],
+      ['poochyena','Poochyena','ghost',1,'mightyena','🐺'],['mightyena','Mightyena','ghost',2,null,'🐺'],
+      ['zigzagoon','Zigzagoon','normal',1,'linoone','🦝'],['linoone','Linoone','normal',2,null,'🦝'],
+      ['wurmple','Wurmple','grass',1,'silcoon','🐛'],['silcoon','Silcoon','grass',1,'beautifly','🥚'],['beautifly','Beautifly','grass',2,null,'🦋'],
+      ['cascoon','Cascoon','ghost',1,'dustox','🥚'],['dustox','Dustox','ghost',2,null,'🦋'],
+      ['lotad','Lotad','water',1,'lombre','🍃'],['lombre','Lombre','water',2,'ludicolo','🐸'],['ludicolo','Ludicolo','water',3,null,'🎉'],
+      ['seedot','Seedot','grass',1,'nuzleaf','🌰'],['nuzleaf','Nuzleaf','grass',2,'shiftry','🍂'],['shiftry','Shiftry','grass',3,null,'🌳'],
+      ['taillow','Taillow','normal',1,'swellow','🐦'],['swellow','Swellow','normal',2,null,'🦅'],
+      ['wingull','Wingull','water',1,'pelipper','🕊️'],['pelipper','Pelipper','water',2,null,'🐦'],
+      ['ralts','Ralts','fairy',1,'kirlia','✨'],['kirlia','Kirlia','fairy',2,'gardevoir','💃'],['gardevoir','Gardevoir','fairy',3,null,'👑'],
+      ['surskit','Surskit','water',1,'masquerain','💧'],['masquerain','Masquerain','water',2,null,'🦋'],
+      ['shroomish','Shroomish','grass',1,'breloom','🍄'],['breloom','Breloom','grass',2,null,'🥊'],
+      ['slakoth','Slakoth','normal',1,'vigoroth','🦥'],['vigoroth','Vigoroth','normal',2,'slaking','🦍'],['slaking','Slaking','normal',3,null,'👑'],
+      ['nincada','Nincada','grass',1,'ninjask','🦗'],['ninjask','Ninjask','grass',2,null,'💨'],['shedinja','Shedinja','ghost',2,null,'👻'],
+      ['whismur','Whismur','normal',1,'loudred','🔊'],['loudred','Loudred','normal',2,'exploud','📢'],['exploud','Exploud','normal',3,null,'💥'],
+      ['makuhita','Makuhita','normal',1,'hariyama','🥊'],['hariyama','Hariyama','normal',2,null,'💪'],
+      ['azurill','Azurill','fairy',1,'marill','💧'],
+      ['nosepass','Nosepass','normal',1,null,'🗿'],
+      ['skitty','Skitty','normal',1,'delcatty','🐱'],['delcatty','Delcatty','normal',2,null,'🐈'],
+      ['sableye','Sableye','ghost',2,null,'💎'],
+      ['mawile','Mawile','fairy',2,null,'🦷'],
+      ['aron','Aron','normal',1,'lairon','🛡️'],['lairon','Lairon','normal',2,'aggron','🦖'],['aggron','Aggron','normal',3,null,'⚔️'],
+      ['meditite','Meditite','normal',1,'medicham','🧘'],['medicham','Medicham','normal',2,null,'🧘'],
+      ['electrike','Electrike','electric',1,'manectric','⚡'],['manectric','Manectric','electric',2,null,'⚡'],
+      ['plusle','Plusle','electric',1,null,'➕'],['minun','Minun','electric',1,null,'➖'],
+      ['volbeat','Volbeat','grass',1,null,'✨'],['illumise','Illumise','grass',1,null,'✨'],
+      ['roselia','Roselia','grass',2,null,'🌹'],
+      ['gulpin','Gulpin','ghost',1,'swalot','🟢'],['swalot','Swalot','ghost',2,null,'🟣'],
+      ['carvanha','Carvanha','water',1,'sharpedo','🦈'],['sharpedo','Sharpedo','water',2,null,'🦈'],
+      ['wailmer','Wailmer','water',1,'wailord','🐋'],['wailord','Wailord','water',2,null,'🐳'],
+      ['numel','Numel','fire',1,'camerupt','🐪'],['camerupt','Camerupt','fire',2,null,'🌋'],
+      ['torkoal','Torkoal','fire',2,null,'🐢'],
+      ['spoink','Spoink','ghost',1,'grumpig','🐷'],['grumpig','Grumpig','ghost',2,null,'🐖'],
+      ['spinda','Spinda','normal',1,null,'🐼'],
+      ['trapinch','Trapinch','normal',1,'vibrava','🐜'],['vibrava','Vibrava','dragon',2,'flygon','🪰'],['flygon','Flygon','dragon',3,null,'🐉'],
+      ['cacnea','Cacnea','grass',1,'cacturne','🌵'],['cacturne','Cacturne','grass',2,null,'🌵'],
+      ['swablu','Swablu','normal',1,'altaria','☁️'],['altaria','Altaria','dragon',2,null,'🕊️'],
+      ['zangoose','Zangoose','normal',2,null,'🐱'],['seviper','Seviper','ghost',2,null,'🐍'],
+      ['lunatone','Lunatone','ghost',2,null,'🌙'],['solrock','Solrock','fire',2,null,'☀️'],
+      ['barboach','Barboach','water',1,'whiscash','🐟'],['whiscash','Whiscash','water',2,null,'🐟'],
+      ['corphish','Corphish','water',1,'crawdaunt','🦞'],['crawdaunt','Crawdaunt','water',2,null,'🦞'],
+      ['baltoy','Baltoy','ghost',1,'claydol','🗿'],['claydol','Claydol','ghost',2,null,'🔮'],
+      ['lileep','Lileep','grass',1,'cradily','🌱'],['cradily','Cradily','grass',2,null,'🌿'],
+      ['anorith','Anorith','grass',1,'armaldo','🦐'],['armaldo','Armaldo','grass',2,null,'🦖'],
+      ['feebas','Feebas','water',1,'milotic','🐟'],['milotic','Milotic','water',3,null,'🌊'],
+      ['castform','Castform','normal',1,null,'☁️'],
+      ['kecleon','Kecleon','normal',1,null,'🦎'],
+      ['shuppet','Shuppet','ghost',1,'banette','👻'],['banette','Banette','ghost',2,null,'🪆'],
+      ['duskull','Duskull','ghost',1,'dusclops','💀'],['dusclops','Dusclops','ghost',2,null,'👻'],
+      ['tropius','Tropius','grass',2,null,'🍌'],
+      ['chimecho','Chimecho','ghost',2,null,'🎐'],
+      ['absol','Absol','ghost',2,null,'🌙'],
+      ['wynaut','Wynaut','ghost',1,'wobbuffet','🔵'],
+      ['snorunt','Snorunt','water',1,'glalie','❄️'],['glalie','Glalie','water',2,null,'❄️'],
+      ['spheal','Spheal','water',1,'sealeo','🦭'],['sealeo','Sealeo','water',2,'walrein','🦭'],['walrein','Walrein','water',3,null,'❄️'],
+      ['clamperl','Clamperl','water',1,'huntail','🐚'],['huntail','Huntail','water',2,null,'🐟'],['gorebyss','Gorebyss','water',2,null,'🐟'],
+      ['relicanth','Relicanth','water',2,null,'🐟'],
+      ['luvdisc','Luvdisc','water',1,null,'💖'],
+      ['bagon','Bagon','dragon',1,'shelgon','🐲'],['shelgon','Shelgon','dragon',2,'salamence','🛡️'],['salamence','Salamence','dragon',3,null,'🐉'],
+      ['beldum','Beldum','ghost',1,'metang','🧲'],['metang','Metang','ghost',2,'metagross','🤖'],['metagross','Metagross','ghost',3,null,'⭐'],
+      ['regirock','Regirock','normal',3,null,'🪨'],
+      ['regice','Regice','water',3,null,'🧊'],
+      ['registeel','Registeel','normal',3,null,'🛡️'],
+      ['latias','Latias','dragon',3,null,'✈️'],
+      ['latios','Latios','dragon',3,null,'✈️'],
+      ['kyogre','Kyogre','water',3,null,'🐋'],
+      ['groudon','Groudon','fire',3,null,'🌋'],
+      ['rayquaza','Rayquaza','dragon',3,null,'🐉'],
+      ['jirachi','Jirachi','fairy',3,null,'🌠'],
+      ['deoxys','Deoxys','ghost',3,null,'👽']
     ];
 
-    const LEGENDARY_BOSSES = ['articuno', 'zapdos', 'moltres', 'mewtwo', 'mew'];
+    const LEGENDARY_BOSSES = [
+      'articuno', 'zapdos', 'moltres', 'mewtwo', 'mew',
+      'raikou', 'entei', 'suicune', 'lugia', 'hooh', 'celebi',
+      'regirock', 'regice', 'registeel', 'latias', 'latios',
+      'kyogre', 'groudon', 'rayquaza', 'jirachi', 'deoxys'
+    ];
 
     const TYPE_MOVES = {
       electric: [
@@ -1184,21 +1344,27 @@
       ['bầu trời', 'cầu vồng', 'rừng xanh', 'biển cả', 'dòng sông', 'ngọn núi', 'ánh nắng', 'cơn mưa', 'sấm sét', 'gió nhẹ'],
       ['hoa sen', 'hoa mai', 'hoa đào', 'hoa cúc', 'bông hoa', 'chiếc lá', 'cây xanh', 'trái ngọt', 'vườn cây', 'cánh đồng'],
       ['gia đình', 'ông bà', 'cha mẹ', 'anh em', 'bạn bè', 'thầy cô', 'trường học', 'lớp học', 'sách vở', 'bút chì'],
-      ['chăm chỉ', 'ngoan ngoãn', 'dũng cảm', 'tự tin', 'yêu thương', 'vui vẻ', 'khỏe mạnh', 'bình an', 'hạnh phúc', 'tốt bụng']
+      ['chăm chỉ', 'ngoan ngoãn', 'dũng cảm', 'tự tin', 'yêu thương', 'vui vẻ', 'khỏe mạnh', 'bình an', 'hạnh phúc', 'tốt bụng'],
+      ['con mèo', 'chú chó', 'con cá', 'chim sẻ', 'bươm bướm', 'con kiến', 'chú thỏ', 'con voi', 'sư tử', 'chim công'],
+      ['màu đỏ', 'màu xanh', 'màu vàng', 'màu tím', 'màu hồng', 'màu cam', 'màu trắng', 'màu nâu', 'sặc sỡ', 'rực rỡ']
     ];
 
     const POOL_VIET_WORDS_HARD = [
       ['tiếng việt', 'quê hương', 'đất nước', 'hòa bình', 'thiên nhiên', 'môi trường', 'sức khỏe', 'truyền thống'],
       ['phương hướng', 'tương lai', 'ước mơ', 'khám phá', 'phiêu lưu', 'thử thách', 'chiến thắng', 'kiên trì'],
       ['đồng bằng', 'cao nguyên', 'đảo xa', 'bến cảng', 'con đường', 'ngôi nhà', 'thành phố', 'làng quê'],
-      ['bầu không khí', 'mặt trời mọc', 'trăng rằm sáng', 'gió thổi nhẹ', 'nước trong xanh', 'mây trắng bay']
+      ['bầu không khí', 'mặt trời mọc', 'trăng rằm sáng', 'gió thổi nhẹ', 'nước trong xanh', 'mây trắng bay'],
+      ['bầu trời xanh', 'ánh nắng vàng', 'tiếng chim hót', 'cành cây rung', 'hoa nở rộ', 'suối chảy róc rách'],
+      ['siêng năng học', 'nghe lời cô', 'thích đọc sách', 'vẽ tranh đẹp', 'hát rất hay', 'chơi thể thao']
     ];
 
     const POOL_PHRASES = [
-      ['đi học vui vẻ', 'yêu tiếng việt', 'chăm chỉ luyện tập', 'gõ nhanh và đúng', 'đọc sách mỗi ngày'],
-      ['bảo vệ rừng xanh', 'giữ gìn môi trường', 'yêu quý gia đình', 'kính trọng thầy cô', 'giúp đỡ bạn bè'],
-      ['cùng nhau tiến bước', 'không ngừng cố gắng', 'tự tin chiến thắng', 'mãi là bạn tốt', 'vượt qua khó khăn'],
-      ['hành trình khám phá', 'chuyến đi tuyệt vời', 'niềm vui mỗi ngày', 'chúc bạn thành công', 'tương lai tươi sáng']
+      ['đi học vui vẻ', 'yêu tiếng việt', 'chăm chỉ luyện tập', 'gõ nhanh và đúng', 'đọc sách mỗi ngày', 'em yêu trường em', 'vui chơi lành mạnh', 'học tốt mỗi ngày'],
+      ['bảo vệ rừng xanh', 'giữ gìn môi trường', 'yêu quý gia đình', 'kính trọng thầy cô', 'biết nói cảm ơn', 'lắng nghe cẩn thận', 'chia sẻ niềm vui', 'đoàn kết yêu thương'],
+      ['cùng nhau tiến bước', 'không ngừng cố gắng', 'tự tin chiến thắng', 'mãi là bạn tốt', 'vượt qua khó khăn', 'kiên nhẫn thành công', 'sáng tạo không ngừng', 'dũng cảm tiến lên'],
+      ['hành trình khám phá', 'chuyến đi tuyệt vời', 'niềm vui mỗi ngày', 'chúc bạn thành công', 'tương lai tươi sáng', 'giấc mơ bay cao', 'bầu trời rộng lớn', 'một ngày nắng đẹp'],
+      ['ăn uống đủ chất', 'ngủ sớm dậy sớm', 'tập thể dục sáng', 'rửa tay sạch sẽ', 'giữ vệ sinh chung', 'uống đủ nước nhé', 'bảo vệ đôi mắt', 'sống khỏe mỗi ngày'],
+      ['yêu thiên nhiên xanh', 'trồng thêm nhiều cây', 'tiết kiệm điện nước', 'bỏ rác đúng nơi', 'chăm sóc thú cưng', 'yêu loài động vật', 'giữ gìn biển sạch', 'xây dựng quê hương']
     ];
 
     const LEVELS = Array.from({ length: 200 }, (_, i) => {
@@ -1215,12 +1381,26 @@
         const b = POOL_4_LETTERS[(lv - 30) % POOL_4_LETTERS.length];
         pool = Array.from(new Set([...a, ...b]));
       }
-      else if (lv <= 100) pool = POOL_VIET_WORDS_MED[(lv - 51) % POOL_VIET_WORDS_MED.length];
-      else if (lv <= 150) pool = POOL_VIET_WORDS_HARD[(lv - 101) % POOL_VIET_WORDS_HARD.length];
-      else pool = POOL_PHRASES[(lv - 151) % POOL_PHRASES.length];
+      else if (lv <= 100) {
+        const a = POOL_VIET_WORDS_MED[(lv - 51) % POOL_VIET_WORDS_MED.length];
+        const b = POOL_VIET_WORDS_MED[(lv - 50) % POOL_VIET_WORDS_MED.length];
+        pool = Array.from(new Set([...a, ...b]));
+      }
+      else if (lv <= 150) {
+        const a = POOL_VIET_WORDS_HARD[(lv - 101) % POOL_VIET_WORDS_HARD.length];
+        const b = POOL_VIET_WORDS_HARD[(lv - 100) % POOL_VIET_WORDS_HARD.length];
+        pool = Array.from(new Set([...a, ...b]));
+      }
+      else {
+        const a = POOL_PHRASES[(lv - 151) % POOL_PHRASES.length];
+        const b = POOL_PHRASES[(lv - 150) % POOL_PHRASES.length];
+        pool = Array.from(new Set([...a, ...b]));
+      }
 
-      const count = isBoss ? 6 : Math.min(16, 7 + Math.floor(lv / 20));
-      const speed = Math.min(260, 58 + lv * 0.65 + (isBoss ? 18 : 0));
+      const count = isBoss ? 5 : Math.min(12, 6 + Math.floor(lv / 35));
+      const speed = lv <= 50
+        ? Math.min(115, 52 + lv * 0.6 + (isBoss ? 10 : 0))
+        : Math.min(128, 70 + (lv - 50) * 0.35 + (isBoss ? 8 : 0));
       const bossId = isBoss ? LEGENDARY_BOSSES[(Math.floor(lv / 10) - 1) % LEGENDARY_BOSSES.length] : null;
       return {
         index: i,
@@ -2062,7 +2242,9 @@
       spawnCooldown -= dt;
       if (spawnCooldown <= 0 && spawnedCount < lv.count && obstacles.length < 3) {
         spawnObstacle();
-        spawnCooldown = Math.max(1.1, 2.25 - lv.number * 0.008);
+        spawnCooldown = lv.isVietnamese
+          ? Math.max(2.3, 3.2 - (lv.number - 50) * 0.005)
+          : Math.max(1.5, 2.35 - lv.number * 0.007);
       }
 
       const hitX = 95;
