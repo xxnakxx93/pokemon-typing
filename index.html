@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Hành Trình Pokémon - Tập Gõ 10 Ngón</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=JetBrains+Mono:wght@700;800&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=JetBrains+Mono:wght@700;800&family=Nunito:wght@600;700;800;900&family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet" />
   <style>
     body {
       font-family: 'Times New Roman', Times, serif;
@@ -13,105 +13,97 @@
       overflow-x: hidden;
     }
     .font-display {
-      font-family: 'Times New Roman', Times, serif;
+      font-family: 'VT323', monospace;
+      letter-spacing: 0.03em;
+      line-height: 1.15;
     }
-    .font-display {
-      font-family: 'Baloo 2', 'Nunito', sans-serif;
+    .font-pixel {
+      font-family: 'VT323', monospace;
+      letter-spacing: 0.04em;
     }
 
-    /* Treasure Map Zone Card */
+    /* Treasure Map Zone Card (8-bit RPG Box) */
     .treasure-zone {
       position: relative;
-      border-radius: 1.5rem;
-      border: 4px solid rgba(255, 255, 255, 0.85);
-      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.25), inset 0 2px 0 rgba(255,255,255,0.4);
+      border-radius: 0.25rem;
+      border: 4px solid #0f172a;
+      box-shadow: 0 0 0 4px #ffffff, 0 0 0 8px #0f172a, 10px 10px 0 rgba(15, 23, 42, 0.5);
       overflow: hidden;
     }
     .treasure-deco {
       position: absolute;
-      opacity: 0.45;
+      opacity: 0.38;
       pointer-events: none;
-      filter: drop-shadow(0 2px 2px rgba(0,0,0,0.2));
+      filter: drop-shadow(3px 3px 0 rgba(15,23,42,0.45));
     }
     .treasure-path-line {
       height: 6px;
-      border-top: 5px dashed rgba(255, 255, 255, 0.8);
-      filter: drop-shadow(0 2px 2px rgba(0,0,0,0.35));
+      border-top: 6px dashed rgba(255, 255, 255, 0.9);
+      filter: drop-shadow(0 3px 0 rgba(15,23,42,0.6));
     }
 
-    /* Poké Ball Map Nodes */
+    /* 8-bit Pixel Poké Ball Map Nodes */
     .map-node {
       position: relative;
-      width: 54px;
-      height: 54px;
-      border-radius: 9999px;
-      border: 3px solid #1e293b;
+      width: 68px;
+      height: 68px;
       display: flex;
       align-items: center;
       justify-content: center;
       margin: 0 auto;
-      transition: transform 0.15s ease, box-shadow 0.15s ease;
-      box-shadow: 0 5px 0 #0f172a, 0 8px 14px rgba(0,0,0,0.3);
-      overflow: visible;
+      background: transparent;
+      border: none;
+      padding: 0;
+      transition: transform 0.1s steps(2, end);
+      filter: drop-shadow(0 4px 0 rgba(15,23,42,0.65));
+      cursor: pointer;
     }
     @media (min-width: 640px) {
-      .map-node { width: 62px; height: 62px; }
+      .map-node { width: 76px; height: 76px; }
+    }
+    .map-node svg {
+      width: 100%;
+      height: 100%;
+      display: block;
     }
     .map-node:not(:disabled):hover {
-      transform: translateY(-4px) scale(1.06);
-      box-shadow: 0 8px 0 #0f172a, 0 12px 18px rgba(0,0,0,0.35);
+      transform: translateY(-4px) scale(1.08);
+      filter: drop-shadow(0 7px 0 rgba(15,23,42,0.75));
     }
     .map-node:not(:disabled):active {
       transform: translateY(2px);
-      box-shadow: 0 2px 0 #0f172a;
+      filter: drop-shadow(0 2px 0 rgba(15,23,42,0.75));
     }
-    .map-node::before {
-      content: '';
-      position: absolute;
-      left: 0; right: 0; top: 50%;
-      height: 4px;
-      background: #1e293b;
-      transform: translateY(-50%);
-      z-index: 1;
+    .map-node:disabled {
+      cursor: not-allowed;
+      opacity: 0.9;
     }
     .map-node .node-label {
-      position: relative;
-      z-index: 2;
-      width: 26px;
-      height: 26px;
-      border-radius: 9999px;
-      background: #ffffff;
-      border: 3px solid #1e293b;
+      position: absolute;
+      inset: 0;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-weight: 900;
-      font-size: 0.85rem;
+      z-index: 2;
+      font-family: 'VT323', monospace;
+      font-size: 2.1rem;
+      font-weight: 700;
       color: #0f172a;
-      box-shadow: inset 0 -2px 0 #cbd5e1;
+      text-shadow: 2px 2px 0 #ffffff, -2px -2px 0 #ffffff, 2px -2px 0 #ffffff, -2px 2px 0 #ffffff;
+      pointer-events: none;
+      line-height: 1;
     }
-    .map-node-unlocked {
-      background: linear-gradient(180deg, #ef4444 0%, #dc2626 48%, #ffffff 52%, #f1f5f9 100%);
-    }
-    .map-node-mastered {
-      background: linear-gradient(180deg, #2563eb 0%, #1d4ed8 48%, #ffffff 52%, #e2e8f0 100%);
-      box-shadow: 0 0 0 3px #facc15, 0 5px 0 #0f172a;
-    }
-    .map-node-boss {
-      background: linear-gradient(180deg, #7e22ce 0%, #6b21a8 48%, #ffffff 52%, #f3e8ff 100%);
-      box-shadow: 0 0 0 3px #fbbf24, 0 5px 0 #0f172a;
-    }
-    .map-node-locked {
-      background: linear-gradient(180deg, #64748b 0%, #475569 48%, #cbd5e1 52%, #94a3b8 100%);
-      opacity: 0.8;
-      cursor: not-allowed;
+    .map-node .node-label.is-locked {
+      font-size: 1.65rem;
+      filter: drop-shadow(0 2px 0 #0f172a);
+      text-shadow: none;
     }
     .boss-crown {
       position: absolute;
       top: -16px;
-      font-size: 18px;
+      font-size: 20px;
       z-index: 3;
-      filter: drop-shadow(0 2px 2px rgba(0,0,0,0.4));
+      filter: drop-shadow(2px 2px 0 #0f172a);
     }
 
     /* Scrolling Road & Fence */
@@ -210,12 +202,12 @@
       z-index: 35;
     }
 
-    /* High contrast obstacle word badge */
+    /* High contrast obstacle word badge (kept classic rounded Times New Roman) */
     .obstacle-word-chip {
       font-family: 'Times New Roman', Times, serif;
       background: #020617;
       border: 3px solid #f8fafc;
-      border-radius: 0.85rem;
+      border-radius: 14px;
       padding: 4px 12px;
       box-shadow: 0 5px 14px rgba(0, 0, 0, 0.55);
       letter-spacing: 0.12em;
@@ -226,9 +218,9 @@
     .obstacle-word-chip .char-curr {
       display: inline-block;
       color: #fde047;
-      background: rgba(250, 204, 21, 0.2);
+      background: rgba(250, 204, 21, 0.22);
       border-bottom: 3px solid #fde047;
-      border-radius: 0.25rem;
+      border-radius: 4px;
       padding: 0 2px;
       margin: 0 1px;
     }
@@ -237,14 +229,26 @@
       font-weight: 800;
     }
 
-    /* Virtual Keyboard & Hand Guide */
+    /* 8-bit RPG Box Utility */
+    .box-8bit {
+      border-radius: 2px !important;
+      border: 4px solid #0f172a !important;
+      box-shadow: 4px 4px 0 rgba(15, 23, 42, 0.55) !important;
+    }
+    .pill-8bit {
+      border-radius: 2px !important;
+      border: 3px solid #0f172a !important;
+      box-shadow: 3px 3px 0 rgba(15, 23, 42, 0.45) !important;
+    }
+
+    /* Virtual Keyboard & Hand Guide (kept classic rounded style) */
     .kb-key {
       font-family: 'Times New Roman', Times, serif;
       min-width: 36px;
       height: 42px;
-      border-radius: 0.55rem;
+      border-radius: 10px;
       border: 2.5px solid #1e293b;
-      box-shadow: 0 3px 0 #1e293b;
+      box-shadow: 0 4px 0 #1e293b;
       font-weight: 800;
       font-size: 1.05rem;
       display: flex;
@@ -255,37 +259,26 @@
     @media (min-width: 640px) {
       .kb-key { min-width: 46px; height: 48px; font-size: 1.15rem; }
     }
-
-    /* Virtual Keyboard & Hand Guide */
-    .kb-key {
-      min-width: 34px;
-      height: 40px;
-      border-radius: 0.55rem;
-      border: 2px solid #1e293b;
-      box-shadow: 0 3px 0 #1e293b;
-      font-weight: 800;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      transition: transform 0.08s ease, box-shadow 0.08s ease;
-    }
-    @media (min-width: 640px) {
-      .kb-key { min-width: 44px; height: 46px; }
-    }
     .kb-active {
-      transform: scale(1.12) translateY(-2px);
+      transform: scale(1.1) translateY(-2px);
       box-shadow: 0 0 0 3px #facc15, 0 5px 0 #1e293b;
       background: #fef08a !important;
       color: #0f172a !important;
     }
     .finger-pad {
-      transition: fill 0.12s ease, stroke 0.12s ease, transform 0.12s ease;
+      transition: filter 0.12s ease, transform 0.12s ease;
     }
     .finger-active {
+      filter: drop-shadow(0 0 6px rgba(250, 204, 21, 1)) brightness(1.08);
+    }
+    .finger-active rect.fp-fill {
       fill: #facc15 !important;
-      stroke: #dc2626 !important;
-      stroke-width: 3 !important;
-      filter: drop-shadow(0 0 8px rgba(250, 204, 21, 0.95));
+    }
+    .finger-active rect.fp-shade {
+      fill: #eab308 !important;
+    }
+    .finger-active rect.fp-outline {
+      fill: #dc2626 !important;
     }
   </style>
 </head>
@@ -296,15 +289,38 @@
     <!-- Top Header -->
     <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b-4 border-slate-800 px-3 sm:px-6 py-3 shadow-md">
       <div class="max-w-5xl mx-auto flex flex-wrap items-center justify-between gap-2">
-        <div class="flex items-center gap-2">
-          <div class="w-10 h-10 rounded-full border-4 border-slate-800 bg-gradient-to-b from-red-500 from-50% to-white to-50% flex items-center justify-center shadow">
-            <div class="w-3.5 h-3.5 rounded-full bg-white border-2 border-slate-800"></div>
-          </div>
+        <div class="flex items-center gap-2.5">
+          <svg width="46" height="46" viewBox="0 0 16 16" shape-rendering="crispEdges" class="shrink-0 drop-shadow-[0_2px_0_#0f172a]">
+            <rect x="5" y="1" width="6" height="1" fill="#0f172a"/>
+            <rect x="3" y="2" width="2" height="1" fill="#0f172a"/>
+            <rect x="11" y="2" width="2" height="1" fill="#0f172a"/>
+            <rect x="2" y="3" width="1" height="2" fill="#0f172a"/>
+            <rect x="13" y="3" width="1" height="2" fill="#0f172a"/>
+            <rect x="1" y="5" width="1" height="6" fill="#0f172a"/>
+            <rect x="14" y="5" width="1" height="6" fill="#0f172a"/>
+            <rect x="2" y="11" width="1" height="2" fill="#0f172a"/>
+            <rect x="13" y="11" width="1" height="2" fill="#0f172a"/>
+            <rect x="3" y="13" width="2" height="1" fill="#0f172a"/>
+            <rect x="11" y="13" width="2" height="1" fill="#0f172a"/>
+            <rect x="5" y="14" width="6" height="1" fill="#0f172a"/>
+            <rect x="5" y="2" width="6" height="1" fill="#ef4444"/>
+            <rect x="3" y="3" width="10" height="2" fill="#ef4444"/>
+            <rect x="2" y="5" width="12" height="2" fill="#ef4444"/>
+            <rect x="2" y="6" width="12" height="1" fill="#b91c1c"/>
+            <rect x="4" y="3" width="2" height="1" fill="rgba(255,255,255,0.65)"/>
+            <rect x="3" y="4" width="1" height="1" fill="rgba(255,255,255,0.65)"/>
+            <rect x="2" y="9" width="12" height="2" fill="#f8fafc"/>
+            <rect x="3" y="11" width="10" height="2" fill="#e2e8f0"/>
+            <rect x="5" y="13" width="6" height="1" fill="#cbd5e1"/>
+            <rect x="2" y="7" width="12" height="2" fill="#0f172a"/>
+            <rect x="6" y="6" width="4" height="4" fill="#0f172a"/>
+            <rect x="7" y="7" width="2" height="2" fill="#ffffff"/>
+          </svg>
           <div>
-            <h1 class="font-display font-extrabold text-lg sm:text-2xl text-slate-900 leading-none">
+            <h1 class="font-display font-bold text-3xl sm:text-4xl text-slate-900 leading-none">
               Hành Trình Pokémon
             </h1>
-            <p class="text-[11px] sm:text-xs font-bold text-slate-600">
+            <p class="font-pixel text-base sm:text-lg font-bold text-slate-700 leading-tight mt-0.5">
               Đạt ít nhất 1★ để mở khóa màn tiếp theo • Mỗi 10 màn được Tiến hóa!
             </p>
           </div>
@@ -336,58 +352,54 @@
   <!-- ===================== MÀN HÌNH CHƠI GAME ===================== -->
   <div id="gameContainer" class="hidden flex-col min-h-screen w-full bg-sky-500">
     <!-- HUD Top -->
-    <div class="bg-white/95 border-b-4 border-slate-800 px-3 sm:px-5 py-2.5 flex items-center justify-between gap-2 shadow">
+    <div class="bg-white/95 border-b-4 border-slate-900 px-3 sm:px-5 py-2.5 flex items-center justify-between gap-2 shadow">
       <div class="flex items-center gap-2">
-        <button id="pauseBtn" class="w-10 h-10 rounded-full bg-slate-100 hover:bg-slate-200 border-2 border-slate-800 font-extrabold text-lg shadow flex items-center justify-center">
+        <button id="pauseBtn" class="pill-8bit w-10 h-10 bg-slate-100 hover:bg-slate-200 font-extrabold text-lg flex items-center justify-center">
           ⏸
         </button>
-        <div id="hudHearts" class="text-lg sm:text-xl tracking-wide">❤️❤️❤️</div>
+        <div id="hudHearts" class="text-lg sm:text-xl tracking-wide drop-shadow-[2px_2px_0_rgba(15,23,42,0.25)]">❤️❤️❤️</div>
       </div>
 
-      <div class="flex-1 max-w-md bg-slate-100 border-2 border-slate-800 rounded-full px-3 py-1 flex items-center justify-between gap-2 shadow-inner">
-        <span id="hudLevelBadge" class="bg-red-500 text-white text-xs font-extrabold px-2.5 py-0.5 rounded-full whitespace-nowrap">Màn 1</span>
-        <span id="hudLevelTitle" class="font-display font-extrabold text-sm sm:text-base text-slate-900 truncate">Rừng Viridian</span>
+      <div class="pill-8bit flex-1 max-w-md bg-slate-100 px-3 py-1 flex items-center justify-between gap-2">
+        <span id="hudLevelBadge" class="bg-red-500 text-white font-pixel text-base sm:text-lg font-bold px-2.5 py-0.5 border-2 border-slate-900 whitespace-nowrap leading-none">Màn 1</span>
+        <span id="hudLevelTitle" class="font-display font-bold text-xl sm:text-2xl text-slate-900 truncate leading-none">Rừng Viridian</span>
         <button id="gameMuteBtn" class="text-base px-1" title="Âm thanh">🔊</button>
       </div>
 
-      <div class="flex items-center gap-1.5 text-xs sm:text-sm font-extrabold">
-        <div class="bg-indigo-950 text-yellow-300 px-2.5 py-1 rounded-full border-2 border-slate-800">⭐ <span id="hudStars">0</span></div>
-        <div class="bg-amber-950 text-amber-300 px-2.5 py-1 rounded-full border-2 border-slate-800">🪙 <span id="hudCoins">0</span></div>
+      <div class="flex items-center gap-1.5 font-pixel text-base sm:text-lg font-bold">
+        <div class="pill-8bit bg-indigo-950 text-yellow-300 px-2.5 py-0.5 leading-tight">⭐ <span id="hudStars">0</span></div>
+        <div class="pill-8bit bg-amber-950 text-amber-300 px-2.5 py-0.5 leading-tight">🪙 <span id="hudCoins">0</span></div>
       </div>
     </div>
 
     <!-- Stats Pill Bar -->
-    <div class="max-w-5xl w-full mx-auto px-3 pt-2 flex flex-wrap items-center justify-between gap-2">
-      <div id="gameMessage" class="bg-white/95 border-2 border-slate-800 text-slate-800 font-extrabold text-xs sm:text-sm px-3 py-1 rounded-full shadow">
+    <div class="max-w-5xl w-full mx-auto px-3 pt-2.5 flex flex-wrap items-center justify-between gap-2">
+      <div id="gameMessage" class="pill-8bit bg-white/95 text-slate-900 font-pixel text-base sm:text-lg font-bold px-3 py-1 leading-tight">
         Gõ đúng chữ trên quả Poké Ball để Ash đâm vỡ nó!
       </div>
-      <div class="flex items-center gap-2 text-xs sm:text-sm font-extrabold">
-        <span class="bg-white border-2 border-slate-800 px-3 py-1 rounded-full shadow">💥 <span id="hudProgress">0/8</span></span>
-        <span class="bg-white border-2 border-slate-800 px-3 py-1 rounded-full shadow text-amber-600">🔥 x<span id="hudCombo">1</span></span>
-        <span class="bg-white border-2 border-slate-800 px-3 py-1 rounded-full shadow text-indigo-700">⚡ <span id="hudWpm">0</span> WPM</span>
-        <span class="bg-white border-2 border-slate-800 px-3 py-1 rounded-full shadow text-emerald-700">🎯 <span id="hudAcc">100</span>%</span>
+      <div class="flex items-center gap-2 font-pixel text-base sm:text-lg font-bold">
+        <span class="pill-8bit bg-white px-3 py-0.5 leading-tight">💥 <span id="hudProgress">0/8</span></span>
+        <span class="pill-8bit bg-white px-3 py-0.5 leading-tight text-amber-600">🔥 x<span id="hudCombo">1</span></span>
+        <span class="pill-8bit bg-white px-3 py-0.5 leading-tight text-indigo-700">⚡ <span id="hudWpm">0</span> WPM</span>
+        <span class="pill-8bit bg-white px-3 py-0.5 leading-tight text-emerald-700">🎯 <span id="hudAcc">100</span>%</span>
       </div>
     </div>
 
     <!-- Track Scene (Extended 8-bit style) -->
-    <div id="trackScene" class="relative w-full max-w-5xl mx-auto mt-2 rounded-2xl border-4 border-slate-800 overflow-hidden shadow-xl" style="height: 270px; background: linear-gradient(180deg, #38bdf8 0%, #7dd3fc 52%, #4ade80 52%, #22c55e 100%);">
-      <!-- Biome Sky/Sea Deco -->
+    <div id="trackScene" class="box-8bit relative w-full max-w-5xl mx-auto mt-2.5 overflow-hidden" style="height: 270px; background: linear-gradient(180deg, #38bdf8 0%, #7dd3fc 52%, #4ade80 52%, #22c55e 100%);">
       <div id="sceneDecoLayer" class="absolute inset-x-0 top-0 h-[52%] pointer-events-none overflow-hidden"></div>
-      <!-- Sun/Moon -->
-      <div class="absolute top-5 right-10 w-14 h-14 rounded-full bg-yellow-200/90 shadow-[0_0_25px_rgba(254,240,138,0.9)]"></div>
-      <!-- Active Team Companion Row -->
-      <div id="companionStrip" class="absolute top-3 left-3 flex items-center gap-1.5 bg-white/80 px-2.5 py-1 rounded-full border-2 border-slate-800 text-xs font-extrabold z-20"></div>
-
-      <!-- Fence -->
-      <div id="sceneFence" class="scrolling-fence absolute inset-x-0 bottom-[82px] h-5 border-b-2 border-slate-700 z-10"></div>
-
-      <!-- Road -->
+      <!-- 8-bit Pixel Sun -->
+      <svg class="absolute top-4 right-8 pointer-events-none" width="60" height="60" viewBox="0 0 12 12" shape-rendering="crispEdges">
+        <rect x="3" y="1" width="6" height="10" fill="#fde047"/>
+        <rect x="1" y="3" width="10" height="6" fill="#fde047"/>
+        <rect x="2" y="2" width="8" height="8" fill="#fef08a"/>
+        <rect x="4" y="3" width="4" height="2" fill="#ffffff"/>
+      </svg>
+      <div id="companionStrip" class="pill-8bit absolute top-3 left-3 flex items-center gap-1.5 bg-white/90 px-2.5 py-1 font-pixel text-base font-bold z-20 leading-none"></div>
+      <div id="sceneFence" class="scrolling-fence absolute inset-x-0 bottom-[82px] h-5 border-b-4 border-slate-900 z-10"></div>
       <div id="sceneRoad" class="scrolling-road absolute inset-x-0 bottom-0 h-[82px] bg-[#fde68a] border-t-4 border-[#92400e]"></div>
-
-      <!-- Ash & Pikachu 8-bit SVG -->
       <div id="ashWrapper" class="absolute left-6 sm:left-10 bottom-[26px] z-20 ash-bike">
         <svg width="88" height="84" viewBox="0 0 24 24" shape-rendering="crispEdges" xmlns="http://www.w3.org/2000/svg">
-          <!-- Pikachu on shoulder -->
           <rect x="2" y="5" width="1" height="3" fill="#1e293b"/>
           <rect x="3" y="6" width="1" height="2" fill="#facc15"/>
           <rect x="5" y="5" width="1" height="3" fill="#1e293b"/>
@@ -395,67 +407,133 @@
           <rect x="2" y="8" width="4" height="4" fill="#facc15"/>
           <rect x="2" y="10" width="1" height="1" fill="#ef4444"/>
           <rect x="4" y="9" width="1" height="1" fill="#0f172a"/>
-          <!-- Ash Hat -->
           <rect x="8" y="3" width="6" height="2" fill="#ef4444"/>
           <rect x="8" y="5" width="7" height="1" fill="#ef4444"/>
           <rect x="11" y="4" width="2" height="1" fill="#ffffff"/>
           <rect x="7" y="6" width="8" height="1" fill="#1e293b"/>
-          <!-- Face -->
           <rect x="8" y="7" width="6" height="4" fill="#fed7aa"/>
           <rect x="12" y="8" width="1" height="2" fill="#0f172a"/>
-          <!-- Backpack -->
           <rect x="5" y="10" width="3" height="5" fill="#eab308"/>
           <rect x="5" y="10" width="1" height="5" fill="#a16207"/>
-          <!-- Shirt / Body -->
           <rect x="8" y="11" width="5" height="4" fill="#2563eb"/>
           <rect x="13" y="12" width="2" height="2" fill="#fed7aa"/>
-          <!-- Bike Frame -->
           <rect x="7" y="15" width="9" height="2" fill="#dc2626"/>
           <rect x="14" y="12" width="2" height="6" fill="#dc2626"/>
           <rect x="13" y="11" width="3" height="1" fill="#1e293b"/>
-          <!-- Back Wheel -->
           <rect x="5" y="17" width="5" height="5" fill="#1e293b"/>
           <rect x="6" y="18" width="3" height="3" fill="#e2e8f0"/>
           <rect x="7" y="19" width="1" height="1" fill="#475569"/>
-          <!-- Front Wheel -->
           <rect x="14" y="17" width="5" height="5" fill="#1e293b"/>
           <rect x="15" y="18" width="3" height="3" fill="#e2e8f0"/>
           <rect x="16" y="19" width="1" height="1" fill="#475569"/>
         </svg>
       </div>
-
-      <!-- Obstacles & Particles Layer -->
       <div id="obstaclesLayer" class="absolute inset-0 z-20 pointer-events-none"></div>
       <div id="particlesLayer" class="absolute inset-0 z-30 pointer-events-none"></div>
     </div>
 
-    <!-- Virtual Keyboard -->
-    <div class="max-w-4xl w-full mx-auto px-2 py-2.5 flex-1 flex flex-col justify-center gap-2">
-      <div id="virtualKeyboard" class="bg-white/95 border-4 border-slate-800 rounded-2xl p-2 sm:p-3 shadow-lg flex flex-col gap-1.5 items-center"></div>
+    <!-- Virtual Keyboard & 8-bit Hand Guide -->
+    <div class="max-w-4xl w-full mx-auto px-2 py-2.5 flex-1 flex flex-col justify-center gap-2.5">
+      <div id="virtualKeyboard" class="bg-white/95 rounded-2xl border-4 border-slate-800 p-2 sm:p-3 shadow-xl flex flex-col gap-1.5 items-center"></div>
 
-      <!-- Hand Guide SVG -->
-      <div class="bg-white/90 border-4 border-slate-800 rounded-2xl px-3 py-2 shadow-lg flex flex-col items-center">
-        <div id="fingerHintText" class="text-xs sm:text-sm font-extrabold text-indigo-950 mb-1">
+      <!-- Hand Guide SVG (8-bit Pixel Art) -->
+      <div class="box-8bit bg-white/95 px-3 py-2.5 flex flex-col items-center">
+        <div id="fingerHintText" class="font-pixel text-base sm:text-xl font-bold text-indigo-950 mb-1.5 leading-tight">
           Ngón tay gợi ý: sẵn sàng!
         </div>
         <div class="flex items-end justify-center gap-6 sm:gap-14">
-          <!-- Left Hand -->
-          <svg id="leftHandSvg" viewBox="0 0 140 95" class="w-28 sm:w-36 h-auto">
-            <rect id="finger-LP" class="finger-pad" x="10" y="34" width="18" height="36" rx="9" fill="#fecaca" stroke="#1e293b" stroke-width="2.5"/>
-            <rect id="finger-LR" class="finger-pad" x="34" y="18" width="18" height="50" rx="9" fill="#fed7aa" stroke="#1e293b" stroke-width="2.5"/>
-            <rect id="finger-LM" class="finger-pad" x="58" y="8" width="19" height="58" rx="9" fill="#fef08a" stroke="#1e293b" stroke-width="2.5"/>
-            <rect id="finger-LI" class="finger-pad" x="83" y="16" width="19" height="52" rx="9" fill="#bbf7d0" stroke="#1e293b" stroke-width="2.5"/>
-            <rect id="finger-LT" class="finger-pad" x="108" y="42" width="22" height="34" rx="11" fill="#e2e8f0" stroke="#1e293b" stroke-width="2.5"/>
-            <path d="M12 62 Q12 88 70 88 Q112 88 112 62 Z" fill="#fde68a" stroke="#1e293b" stroke-width="2.5"/>
+          <!-- Left Hand (8-bit) -->
+          <svg id="leftHandSvg" viewBox="0 0 28 20" shape-rendering="crispEdges" class="w-32 sm:w-44 h-auto">
+            <!-- Pinky (LP) -->
+            <g id="finger-LP" class="finger-pad">
+              <rect class="fp-outline" x="1" y="6" width="4" height="7" fill="#1e293b"/>
+              <rect class="fp-fill" x="2" y="7" width="2" height="5" fill="#fecaca"/>
+              <rect class="fp-shade" x="3" y="8" width="1" height="4" fill="#fca5a5"/>
+              <rect x="2" y="7" width="1" height="1" fill="#ffffff"/>
+            </g>
+            <!-- Ring (LR) -->
+            <g id="finger-LR" class="finger-pad">
+              <rect class="fp-outline" x="5" y="3" width="4" height="10" fill="#1e293b"/>
+              <rect class="fp-fill" x="6" y="4" width="2" height="8" fill="#fed7aa"/>
+              <rect class="fp-shade" x="7" y="5" width="1" height="7" fill="#fdba74"/>
+              <rect x="6" y="4" width="1" height="1" fill="#ffffff"/>
+            </g>
+            <!-- Middle (LM) -->
+            <g id="finger-LM" class="finger-pad">
+              <rect class="fp-outline" x="9" y="1" width="5" height="12" fill="#1e293b"/>
+              <rect class="fp-fill" x="10" y="2" width="3" height="10" fill="#fef08a"/>
+              <rect class="fp-shade" x="12" y="3" width="1" height="9" fill="#fde047"/>
+              <rect x="10" y="2" width="2" height="1" fill="#ffffff"/>
+            </g>
+            <!-- Index (LI) -->
+            <g id="finger-LI" class="finger-pad">
+              <rect class="fp-outline" x="14" y="3" width="4" height="10" fill="#1e293b"/>
+              <rect class="fp-fill" x="15" y="4" width="2" height="8" fill="#bbf7d0"/>
+              <rect class="fp-shade" x="16" y="5" width="1" height="7" fill="#86efac"/>
+              <rect x="15" y="4" width="1" height="1" fill="#ffffff"/>
+            </g>
+            <!-- Thumb (LT) -->
+            <g id="finger-LT" class="finger-pad">
+              <rect class="fp-outline" x="19" y="8" width="6" height="5" fill="#1e293b"/>
+              <rect class="fp-fill" x="20" y="9" width="4" height="3" fill="#e2e8f0"/>
+              <rect class="fp-shade" x="20" y="11" width="4" height="1" fill="#cbd5e1"/>
+              <rect x="23" y="9" width="1" height="1" fill="#ffffff"/>
+            </g>
+            <!-- Palm (8-bit) -->
+            <rect x="2" y="11" width="17" height="6" fill="#1e293b"/>
+            <rect x="3" y="12" width="15" height="4" fill="#fde68a"/>
+            <rect x="3" y="15" width="15" height="1" fill="#f59e0b"/>
+            <!-- Cuff / Wristband -->
+            <rect x="5" y="16" width="11" height="4" fill="#1e293b"/>
+            <rect x="6" y="17" width="9" height="2" fill="#2563eb"/>
+            <rect x="6" y="17" width="9" height="1" fill="#60a5fa"/>
           </svg>
-          <!-- Right Hand -->
-          <svg id="rightHandSvg" viewBox="0 0 140 95" class="w-28 sm:w-36 h-auto">
-            <rect id="finger-RT" class="finger-pad" x="10" y="42" width="22" height="34" rx="11" fill="#e2e8f0" stroke="#1e293b" stroke-width="2.5"/>
-            <rect id="finger-RI" class="finger-pad" x="38" y="16" width="19" height="52" rx="9" fill="#bae6fd" stroke="#1e293b" stroke-width="2.5"/>
-            <rect id="finger-RM" class="finger-pad" x="63" y="8" width="19" height="58" rx="9" fill="#fef08a" stroke="#1e293b" stroke-width="2.5"/>
-            <rect id="finger-RR" class="finger-pad" x="88" y="18" width="18" height="50" rx="9" fill="#fed7aa" stroke="#1e293b" stroke-width="2.5"/>
-            <rect id="finger-RP" class="finger-pad" x="112" y="34" width="18" height="36" rx="9" fill="#fecaca" stroke="#1e293b" stroke-width="2.5"/>
-            <path d="M28 62 Q28 88 70 88 Q128 88 128 62 Z" fill="#fde68a" stroke="#1e293b" stroke-width="2.5"/>
+
+          <!-- Right Hand (8-bit) -->
+          <svg id="rightHandSvg" viewBox="0 0 28 20" shape-rendering="crispEdges" class="w-32 sm:w-44 h-auto">
+            <!-- Thumb (RT) -->
+            <g id="finger-RT" class="finger-pad">
+              <rect class="fp-outline" x="3" y="8" width="6" height="5" fill="#1e293b"/>
+              <rect class="fp-fill" x="4" y="9" width="4" height="3" fill="#e2e8f0"/>
+              <rect class="fp-shade" x="4" y="11" width="4" height="1" fill="#cbd5e1"/>
+              <rect x="4" y="9" width="1" height="1" fill="#ffffff"/>
+            </g>
+            <!-- Index (RI) -->
+            <g id="finger-RI" class="finger-pad">
+              <rect class="fp-outline" x="10" y="3" width="4" height="10" fill="#1e293b"/>
+              <rect class="fp-fill" x="11" y="4" width="2" height="8" fill="#bae6fd"/>
+              <rect class="fp-shade" x="12" y="5" width="1" height="7" fill="#7dd3fc"/>
+              <rect x="11" y="4" width="1" height="1" fill="#ffffff"/>
+            </g>
+            <!-- Middle (RM) -->
+            <g id="finger-RM" class="finger-pad">
+              <rect class="fp-outline" x="14" y="1" width="5" height="12" fill="#1e293b"/>
+              <rect class="fp-fill" x="15" y="2" width="3" height="10" fill="#fef08a"/>
+              <rect class="fp-shade" x="17" y="3" width="1" height="9" fill="#fde047"/>
+              <rect x="15" y="2" width="2" height="1" fill="#ffffff"/>
+            </g>
+            <!-- Ring (RR) -->
+            <g id="finger-RR" class="finger-pad">
+              <rect class="fp-outline" x="19" y="3" width="4" height="10" fill="#1e293b"/>
+              <rect class="fp-fill" x="20" y="4" width="2" height="8" fill="#fed7aa"/>
+              <rect class="fp-shade" x="21" y="5" width="1" height="7" fill="#fdba74"/>
+              <rect x="20" y="4" width="1" height="1" fill="#ffffff"/>
+            </g>
+            <!-- Pinky (RP) -->
+            <g id="finger-RP" class="finger-pad">
+              <rect class="fp-outline" x="23" y="6" width="4" height="7" fill="#1e293b"/>
+              <rect class="fp-fill" x="24" y="7" width="2" height="5" fill="#fecaca"/>
+              <rect class="fp-shade" x="25" y="8" width="1" height="4" fill="#fca5a5"/>
+              <rect x="24" y="7" width="1" height="1" fill="#ffffff"/>
+            </g>
+            <!-- Palm (8-bit) -->
+            <rect x="9" y="11" width="17" height="6" fill="#1e293b"/>
+            <rect x="10" y="12" width="15" height="4" fill="#fde68a"/>
+            <rect x="10" y="15" width="15" height="1" fill="#f59e0b"/>
+            <!-- Cuff / Wristband -->
+            <rect x="12" y="16" width="11" height="4" fill="#1e293b"/>
+            <rect x="13" y="17" width="9" height="2" fill="#2563eb"/>
+            <rect x="13" y="17" width="9" height="1" fill="#60a5fa"/>
           </svg>
         </div>
       </div>
@@ -711,8 +789,10 @@
 
     function startBgm() {
       if (bgmTimer || isMuted) return;
+      try { ensureAudio(); } catch (_) {}
       bgmTimer = setInterval(() => {
         if (isPaused || isInMenu || isMuted) return;
+        if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
         playTone(BGM_NOTES[bgmStep % BGM_NOTES.length], 0.12, 'square', 0.02);
         bgmStep++;
       }, 220);
@@ -720,6 +800,53 @@
 
     function stopBgm() {
       if (bgmTimer) { clearInterval(bgmTimer); bgmTimer = null; }
+    }
+
+    // Nhạc chiến thắng 8-bit kiểu Final Fantasy Victory Fanfare
+    function playVictoryFanfare() {
+      if (isMuted) return;
+      try {
+        ensureAudio();
+        const melody = [
+          // [tần số Hz, thời điểm bắt đầu (ms), độ dài (s), âm lượng]
+          [523.25,   0, 0.11, 0.07], // C5
+          [523.25, 130, 0.11, 0.07], // C5
+          [523.25, 260, 0.11, 0.07], // C5
+          [523.25, 390, 0.30, 0.08], // C5 (kéo dài)
+          [415.30, 740, 0.30, 0.08], // Ab4
+          [466.16,1090, 0.30, 0.08], // Bb4
+          [523.25,1440, 0.14, 0.08], // C5
+          [466.16,1620, 0.11, 0.07], // Bb4
+          [523.25,1760, 0.65, 0.09]  // C5 (kết thúc ngân dài)
+        ];
+        melody.forEach(([freq, delay, dur, vol]) => {
+          setTimeout(() => {
+            if (!isMuted) {
+              playTone(freq, dur, 'square', vol);
+              playTone(freq / 2, dur, 'triangle', vol * 0.45);
+            }
+          }, delay);
+        });
+      } catch (_) {}
+    }
+
+    // Nhạc nhẹ khi thua / hết tim
+    function playDefeatJingle() {
+      if (isMuted) return;
+      try {
+        ensureAudio();
+        const notes = [
+          [392.00,   0, 0.22], // G4
+          [349.23, 240, 0.22], // F4
+          [329.63, 480, 0.22], // E4
+          [261.63, 720, 0.55]  // C4
+        ];
+        notes.forEach(([freq, delay, dur]) => {
+          setTimeout(() => {
+            if (!isMuted) playTone(freq, dur, 'triangle', 0.06);
+          }, delay);
+        });
+      } catch (_) {}
     }
 
     function toggleMute() {
@@ -1041,6 +1168,58 @@
       `;
     }
 
+    // Quả bóng Poké Ball 8-bit Pixel Art cho Menu Bản Đồ
+    function createPixelBallSvg(type = 'poke', size = 62) {
+      let topMain = '#ef4444', topShade = '#b91c1c', accent = '';
+      if (type === 'great') {
+        topMain = '#2563eb'; topShade = '#1d4ed8';
+        accent = `<rect x="3" y="4" width="2" height="2" fill="#ef4444"/><rect x="11" y="4" width="2" height="2" fill="#ef4444"/>`;
+      } else if (type === 'master') {
+        topMain = '#7e22ce'; topShade = '#581c87';
+        accent = `<rect x="3" y="3" width="2" height="2" fill="#ec4899"/><rect x="11" y="3" width="2" height="2" fill="#ec4899"/><rect x="7" y="2" width="2" height="1" fill="#facc15"/>`;
+      } else if (type === 'locked') {
+        topMain = '#64748b'; topShade = '#475569';
+      }
+      return `
+        <svg width="${size}" height="${size}" viewBox="0 0 16 16" shape-rendering="crispEdges">
+          <!-- Outer black pixel border -->
+          <rect x="5" y="1" width="6" height="1" fill="#0f172a"/>
+          <rect x="3" y="2" width="2" height="1" fill="#0f172a"/>
+          <rect x="11" y="2" width="2" height="1" fill="#0f172a"/>
+          <rect x="2" y="3" width="1" height="2" fill="#0f172a"/>
+          <rect x="13" y="3" width="1" height="2" fill="#0f172a"/>
+          <rect x="1" y="5" width="1" height="6" fill="#0f172a"/>
+          <rect x="14" y="5" width="1" height="6" fill="#0f172a"/>
+          <rect x="2" y="11" width="1" height="2" fill="#0f172a"/>
+          <rect x="13" y="11" width="1" height="2" fill="#0f172a"/>
+          <rect x="3" y="13" width="2" height="1" fill="#0f172a"/>
+          <rect x="11" y="13" width="2" height="1" fill="#0f172a"/>
+          <rect x="5" y="14" width="6" height="1" fill="#0f172a"/>
+
+          <!-- Top half -->
+          <rect x="5" y="2" width="6" height="1" fill="${topMain}"/>
+          <rect x="3" y="3" width="10" height="2" fill="${topMain}"/>
+          <rect x="2" y="5" width="12" height="2" fill="${topMain}"/>
+          <rect x="2" y="6" width="12" height="1" fill="${topShade}"/>
+          ${accent}
+          <!-- Shine -->
+          <rect x="4" y="3" width="2" height="1" fill="rgba(255,255,255,0.65)"/>
+          <rect x="3" y="4" width="1" height="1" fill="rgba(255,255,255,0.65)"/>
+
+          <!-- Bottom half -->
+          <rect x="2" y="9" width="12" height="2" fill="${type === 'locked' ? '#cbd5e1' : '#f8fafc'}"/>
+          <rect x="3" y="11" width="10" height="2" fill="${type === 'locked' ? '#94a3b8' : '#e2e8f0'}"/>
+          <rect x="5" y="13" width="6" height="1" fill="${type === 'locked' ? '#64748b' : '#cbd5e1'}"/>
+
+          <!-- Center band -->
+          <rect x="2" y="7" width="12" height="2" fill="#0f172a"/>
+          <!-- Center button -->
+          <rect x="6" y="6" width="4" height="4" fill="#0f172a"/>
+          <rect x="7" y="7" width="2" height="2" fill="#ffffff"/>
+        </svg>
+      `;
+    }
+
     // ===================== CÁC HÀM HỖ TRỢ & BẢN ĐỒ MENU =====================
     function setScenePaused(paused) {
       const toggle = (el) => {
@@ -1084,10 +1263,10 @@
         const header = document.createElement('div');
         header.className = 'relative z-10 flex items-center justify-between gap-2 mb-4';
         header.innerHTML = `
-          <div class="bg-white/95 border-2 border-slate-900 px-3 py-1 rounded-full font-display font-extrabold text-sm sm:text-base text-slate-900 shadow">
+          <div class="bg-white/95 border-2 border-slate-900 px-3.5 py-1 rounded-full font-display font-bold text-2xl sm:text-3xl text-slate-900 shadow leading-none">
             ${zone.icon} Vùng ${zIdx + 1}: ${zone.name}
           </div>
-          <div class="bg-slate-900/75 text-white text-xs font-extrabold px-2.5 py-1 rounded-full">
+          <div class="bg-slate-900/80 text-white text-xs sm:text-sm font-extrabold px-3 py-1 rounded-full">
             Màn ${startIdx + 1} - ${endIdx}
           </div>
         `;
@@ -1111,16 +1290,17 @@
 
           const btn = document.createElement('button');
           btn.disabled = !unlocked;
-          let stateClass = 'map-node-locked';
+          let ballType = 'locked';
           if (unlocked) {
-            if (lv.isBoss) stateClass = 'map-node-boss';
-            else if (stars >= 3) stateClass = 'map-node-mastered';
-            else stateClass = 'map-node-unlocked';
+            if (lv.isBoss) ballType = 'master';
+            else if (stars >= 3) ballType = 'great';
+            else ballType = 'poke';
           }
-          btn.className = `map-node ${stateClass}`;
+          btn.className = 'map-node';
           btn.innerHTML = `
             ${lv.isBoss ? '<span class="boss-crown">👑</span>' : ''}
-            <span class="node-label">${unlocked ? lv.number : '🔒'}</span>
+            ${createPixelBallSvg(ballType, 76)}
+            <span class="node-label ${unlocked ? '' : 'is-locked'}">${unlocked ? lv.number : '🔒'}</span>
           `;
           if (unlocked) btn.onclick = () => startLevel(lv.index);
 
@@ -1264,15 +1444,11 @@
       const startX = trackScene.clientWidth + 20;
       el.style.left = `${startX}px`;
 
-      const ballBg = lv.isBoss
-        ? 'bg-gradient-to-b from-purple-700 from-48% via-slate-900 via-50% to-white to-52%'
-        : 'bg-gradient-to-b from-red-500 from-48% via-slate-900 via-50% to-white to-52%';
-
       const obs = { word, typed: 0, x: startX, el };
       const ballType = lv.isBoss ? 'master' : (lv.number > 40 ? 'great' : 'poke');
       el.innerHTML = `
         <div class="obstacle-word-chip font-black whitespace-nowrap"></div>
-        ${createPokeBallSvg(ballType, 52)}
+        ${createPixelBallSvg(ballType, 56)}
       `;
       obstaclesLayer.appendChild(el);
       obstacles.push(obs);
@@ -1385,6 +1561,9 @@
       stopBgm();
       if (animFrameId) cancelAnimationFrame(animFrameId);
       if (wpmTimer) clearInterval(wpmTimer);
+
+      if (won) playVictoryFanfare();
+      else playDefeatJingle();
 
       const lv = LEVELS[currentLevelIdx];
       const mins = Math.max(0.01, (Date.now() - startTime) / 60000);
