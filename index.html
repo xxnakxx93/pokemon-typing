@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Hành Trình Pokémon - Tập Gõ 10 Ngón</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&family=VT323&display=swap" rel="stylesheet" />
+  <style type="text/css">@font-face {font-family:'Nunito';font-style:normal;font-weight:600;src:url(/cf-fonts/v/nunito/5.2.7/cyrillic-ext/wght/normal.woff2);unicode-range:U+0460-052F,U+1C80-1C8A,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F;font-display:swap;}@font-face {font-family:'Nunito';font-style:normal;font-weight:600;src:url(/cf-fonts/v/nunito/5.2.7/cyrillic/wght/normal.woff2);unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116;font-display:swap;}@font-face {font-family:'Nunito';font-style:normal;font-weight:600;src:url(/cf-fonts/v/nunito/5.2.7/latin/wght/normal.woff2);unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;font-display:swap;}@font-face {font-family:'Nunito';font-style:normal;font-weight:600;src:url(/cf-fonts/v/nunito/5.2.7/latin-ext/wght/normal.woff2);unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;font-display:swap;}@font-face {font-family:'Nunito';font-style:normal;font-weight:600;src:url(/cf-fonts/v/nunito/5.2.7/vietnamese/wght/normal.woff2);unicode-range:U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB;font-display:swap;}@font-face {font-family:'Nunito';font-style:normal;font-weight:700;src:url(/cf-fonts/v/nunito/5.2.7/latin-ext/wght/normal.woff2);unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;font-display:swap;}@font-face {font-family:'Nunito';font-style:normal;font-weight:700;src:url(/cf-fonts/v/nunito/5.2.7/vietnamese/wght/normal.woff2);unicode-range:U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB;font-display:swap;}@font-face {font-family:'Nunito';font-style:normal;font-weight:700;src:url(/cf-fonts/v/nunito/5.2.7/cyrillic/wght/normal.woff2);unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116;font-display:swap;}@font-face {font-family:'Nunito';font-style:normal;font-weight:700;src:url(/cf-fonts/v/nunito/5.2.7/latin/wght/normal.woff2);unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;font-display:swap;}@font-face {font-family:'Nunito';font-style:normal;font-weight:700;src:url(/cf-fonts/v/nunito/5.2.7/cyrillic-ext/wght/normal.woff2);unicode-range:U+0460-052F,U+1C80-1C8A,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F;font-display:swap;}@font-face {font-family:'Nunito';font-style:normal;font-weight:800;src:url(/cf-fonts/v/nunito/5.2.7/vietnamese/wght/normal.woff2);unicode-range:U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB;font-display:swap;}@font-face {font-family:'Nunito';font-style:normal;font-weight:800;src:url(/cf-fonts/v/nunito/5.2.7/latin-ext/wght/normal.woff2);unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;font-display:swap;}@font-face {font-family:'Nunito';font-style:normal;font-weight:800;src:url(/cf-fonts/v/nunito/5.2.7/cyrillic/wght/normal.woff2);unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116;font-display:swap;}@font-face {font-family:'Nunito';font-style:normal;font-weight:800;src:url(/cf-fonts/v/nunito/5.2.7/cyrillic-ext/wght/normal.woff2);unicode-range:U+0460-052F,U+1C80-1C8A,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F;font-display:swap;}@font-face {font-family:'Nunito';font-style:normal;font-weight:800;src:url(/cf-fonts/v/nunito/5.2.7/latin/wght/normal.woff2);unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;font-display:swap;}@font-face {font-family:'Nunito';font-style:normal;font-weight:900;src:url(/cf-fonts/v/nunito/5.2.7/cyrillic/wght/normal.woff2);unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116;font-display:swap;}@font-face {font-family:'Nunito';font-style:normal;font-weight:900;src:url(/cf-fonts/v/nunito/5.2.7/latin/wght/normal.woff2);unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;font-display:swap;}@font-face {font-family:'Nunito';font-style:normal;font-weight:900;src:url(/cf-fonts/v/nunito/5.2.7/latin-ext/wght/normal.woff2);unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;font-display:swap;}@font-face {font-family:'Nunito';font-style:normal;font-weight:900;src:url(/cf-fonts/v/nunito/5.2.7/cyrillic-ext/wght/normal.woff2);unicode-range:U+0460-052F,U+1C80-1C8A,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F;font-display:swap;}@font-face {font-family:'Nunito';font-style:normal;font-weight:900;src:url(/cf-fonts/v/nunito/5.2.7/vietnamese/wght/normal.woff2);unicode-range:U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB;font-display:swap;}@font-face {font-family:'VT323';font-style:normal;font-weight:400;src:url(/cf-fonts/s/vt323/5.2.7/latin-ext/400/normal.woff2);unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;font-display:swap;}@font-face {font-family:'VT323';font-style:normal;font-weight:400;src:url(/cf-fonts/s/vt323/5.2.7/vietnamese/400/normal.woff2);unicode-range:U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB;font-display:swap;}@font-face {font-family:'VT323';font-style:normal;font-weight:400;src:url(/cf-fonts/s/vt323/5.2.7/latin/400/normal.woff2);unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;font-display:swap;}</style>
   <style>
     * { box-sizing: border-box; }
     body {
@@ -382,7 +382,114 @@
     .finger-active rect.fp-shade { fill: #eab308 !important; }
     .finger-active rect.fp-outline { fill: #dc2626 !important; }
   </style>
-</head>
+<style id="retro-theme">
+/* Khung máy chơi game cầm tay: cạnh vuông, mép nổi và bảng màu mực. */
+:root{--retro-ink:#182d3a;--retro-paper:#fff4cf;--retro-shadow:#284b50}
+body{font-family:Nunito,system-ui,sans-serif;background:#d9e9c6}
+#homeScreen,#mapScreen,#trackScene{isolation:isolate}
+#mapScreen{position:relative}
+.retro-landscape{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated;pointer-events:none;z-index:0}
+#homeScreen>.pointer-events-none>svg,#trackScene>svg,#sceneDecoLayer{display:none}
+#mapScreen>.retro-landscape{position:fixed}
+#mapScreen>div{position:relative;z-index:1}
+#mapScreen>header{z-index:2}
+#homeScreen header{padding:clamp(12px,3vw,28px);background:#182d3a;border:3px solid #fff4cf;box-shadow:0 6px 0 #182d3a;border-radius:6px}
+.home-title-stroke{color:#ffe29b;text-shadow:3px 4px 0 #874e43;-webkit-text-stroke:0;font-size:clamp(2.2rem,7vw,5rem)!important}
+.game-card-pro,.box-8bit,.pill-8bit{border-color:var(--retro-ink);border-radius:5px;box-shadow:0 4px 0 var(--retro-shadow)}
+button:focus-visible{outline:3px solid #bd531c;outline-offset:3px}
+#homeQuickPlayBtn{background:#ffce62;color:#302218}
+#gameContainer{background:repeating-linear-gradient(0deg,#dbe9cd 0 3px,#d5e4c7 3px 6px);padding-bottom:18px}
+#trackScene{width:calc(100% - 20px);border:4px solid var(--retro-ink);box-shadow:0 5px 0 var(--retro-shadow),0 9px 0 #aec3a6}
+#sceneRoad{background-image:linear-gradient(#fff5 0 4px,transparent 4px),repeating-linear-gradient(90deg,#26384416 0 6px,transparent 6px 40px);box-shadow:inset 0 -8px 0 #26384423}
+#ashWrapper img,#bossSpriteEl img{image-rendering:pixelated;filter:drop-shadow(2px 4px 0 #182d3a55)}
+#gameMessage{border-color:#213442;background:#fff4cf;color:#182d3a}
+.retro-progress{width:calc(100% - 20px);max-width:64rem;margin:13px auto 4px;display:flex;align-items:center;gap:10px;font:700 .82rem Nunito,system-ui,sans-serif;color:#182d3a}
+.retro-progress progress{appearance:none;flex:1;min-width:0;height:16px;border:2px solid #182d3a;border-radius:3px;background:#adc1aa;overflow:hidden}
+.retro-progress progress::-webkit-progress-bar{background:#adc1aa}
+.retro-progress progress::-webkit-progress-value{background:repeating-linear-gradient(90deg,#357b52 0 12px,#4d9a62 12px 15px)}
+.retro-progress progress::-moz-progress-bar{background:#357b52}
+#virtualKeyboard{background:#e8e4c7;border-color:#182d3a;box-shadow:0 5px 0 #284b50,inset 0 3px 0 #fff9e4;border-radius:8px;gap:9px;padding-bottom:14px}
+#virtualKeyboard>div{width:100%;flex-wrap:nowrap;gap:clamp(2px,.7vw,7px)}
+#virtualKeyboard .kb-key{flex:0 1 49px;min-width:0;height:clamp(28px,6vw,45px);border-radius:4px;border:2px solid #263f47;box-shadow:0 4px 0 #263f47,inset 0 2px 0 #fff9;font-size:clamp(12px,3vw,20px);transition:transform .08s}
+#virtualKeyboard .kb-key[data-key=" "]{flex-basis:min(56%,250px);font-size:clamp(10px,2.4vw,15px)}
+#virtualKeyboard .kb-active{background:#ffd269!important;color:#29261d;outline:2px solid #85461e;outline-offset:1px;animation:none;transform:translateY(-2px)}
+#virtualKeyboard .retro-hit{background:#80df93!important;color:#162b1c;box-shadow:0 1px 0 #263f47;transform:translateY(3px)}
+#virtualKeyboard .retro-miss{background:#b43046!important;color:#fff;box-shadow:0 1px 0 #263f47;transform:translateY(3px)}
+@media(prefers-reduced-motion:reduce){#sceneRoad,#sceneFence,#ashWrapper,#bossSpriteEl{animation:none!important}#virtualKeyboard .kb-key{transition:none}}
+</style>
+<style>/* Giữ toàn bộ bản đồ trong một lớp thấp hơn thanh điều hướng sticky. */
+#mapScreen > header.sticky{position:sticky;top:0;z-index:40;background:#f9f7eb;backdrop-filter:none;isolation:isolate}
+#mapScreen > div{z-index:1;isolation:isolate}
+#mapScreen > canvas{z-index:0}
+.class-actions{display:flex;gap:8px;flex-wrap:wrap}
+.class-actions button,#classroomPanel button{background:#ffe29b;color:#182d3a;border:2px solid #182d3a;border-radius:5px;padding:5px 10px;font-weight:900;box-shadow:0 3px #284b50}
+#classroomPanel{box-sizing:border-box;width:min(730px,calc(100% - 24px));max-height:85vh;overflow:auto;margin:auto;background:#fff4cf;color:#182d3a;border:4px solid #182d3a;border-radius:8px;padding:clamp(12px,3vw,24px);box-shadow:0 7px #284b50}
+#classroomPanel::backdrop{background:#182d3abf}
+#classroomPanel header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+#classroomPanel h2{font-weight:900;font-size:1.35rem}
+#classroomPanel ul{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:8px;margin-top:10px}
+#classroomPanel li{border:1px solid #9c936c;background:#fff9e7;padding:5px 8px}
+#classroomPanel input{border:2px solid #182d3a;background:white;padding:5px;max-width:100%}
+#classroomPanel [data-box]{display:none}
+#classroomPanel[data-mode="badges"] [data-box="badges"],#classroomPanel[data-mode="teacher"] [data-box="teacher"]{display:block}
+#classroomPanel th,#classroomPanel td{padding:5px 8px;border-bottom:1px solid #978f70;text-align:left}
+#classroomPanel p{margin:8px 0}
+#bossHud{width:calc(100% - 20px);max-width:64rem;margin:8px auto 0;padding:5px 10px;background:#302445;color:#fff4cf;border:2px solid #182d3a;line-height:1.15}
+#bossHud[hidden]{display:none}
+#bossHud progress{width:100%;height:12px;accent-color:#f66a77}
+#bossHud small{display:block}
+.obstacle-word-chip.boss-rush{outline:3px solid #ffb047}.obstacle-word-chip.boss-heal{outline:3px solid #65d78e}.obstacle-word-chip.boss-guard{outline:3px solid #bb9dff}
+.retro-rider{width:clamp(66px,10vw,100px);height:auto;overflow:visible;filter:drop-shadow(2px 4px #182d3a66)}
+.retro-rider .retro-spoke{transform-box:fill-box;transform-origin:center;animation:retro-wheel .36s steps(4) infinite}
+.retro-rider .retro-leg-a{animation:retro-pedal .36s steps(1) infinite}.retro-rider .retro-leg-b{animation:retro-pedal .36s steps(1) -.18s infinite}
+.paused-anim .retro-rider *,.paused-anim .poke-follow-run{animation-play-state:paused!important}
+@keyframes retro-wheel{to{transform:rotate(360deg)}}@keyframes retro-pedal{50%{opacity:0}}
+@media(prefers-reduced-motion:reduce){.retro-rider *{animation:none!important}.retro-rider .retro-leg-b{display:none}}
+</style>
+<style>
+/* Đường chạy sang trái; nhân vật giữ vị trí để dễ nhìn chữ. */
+#sceneRoad::after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(90deg,transparent 0 19px,#24394b45 19px 33px,transparent 33px 64px) left 52px/64px 4px repeat-x,repeating-linear-gradient(90deg,transparent 0 38px,#fff8 38px 46px,transparent 46px 64px) left 20px/64px 3px repeat-x;animation:retro-road-travel .42s linear infinite}
+@keyframes retro-road-travel{from{background-position:0 52px,0 20px}to{background-position:-64px 52px,-64px 20px}}
+.retro-rider .retro-spoke{transform-box:view-box;transform-origin:6px 6px;animation:retro-wheel .48s steps(8) infinite}
+@keyframes retro-wheel{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+#sceneRoad.paused-anim::after{animation-play-state:paused}
+@media(prefers-reduced-motion:reduce){#sceneRoad::after,.retro-rider .retro-spoke{animation:none!important}}
+</style>
+<style>
+/* Dịch chuyển cả xe, người và Pokémon; không đổi vị trí va chạm của trò chơi. */
+#ashWrapper.ash-ride{animation:ride-advance 2.15s steps(24,end) infinite}
+@keyframes ride-advance{0%,100%{transform:translate(0,0)}25%{transform:translate(14px,-3px)}55%{transform:translate(28px,-1px)}80%{transform:translate(12px,-2px)}}
+.retro-rider .retro-leg-a,.retro-rider .retro-leg-b{display:none}
+.retro-rider .ride-pedal{transform-box:view-box;transform-origin:17px 22px;animation:ride-crank .52s steps(8,end) infinite}
+@keyframes ride-crank{to{transform:rotate(360deg)}}
+#ashWrapper.paused-anim .ride-pedal{animation-play-state:paused}
+#sceneRoad::after{background:repeating-linear-gradient(90deg,transparent 0 19px,#263e5b70 19px 42px,transparent 42px 96px) left 58px/96px 5px repeat-x,repeating-linear-gradient(90deg,transparent 0 40px,#fff9 40px 53px,transparent 53px 144px) left 18px/144px 3px repeat-x;animation:ride-ground .68s linear infinite}
+@keyframes ride-ground{from{background-position:0 58px,0 18px}to{background-position:-192px 58px,-144px 18px}}
+@media(prefers-reduced-motion:reduce){#ashWrapper.ash-ride,.retro-rider .ride-pedal,#sceneRoad::after{animation:none!important}}
+</style>
+<style>
+#ashWrapper.ash-ride{animation:none!important;transform:translate3d(var(--ride-x,0px),var(--ride-y,0px),0)}
+#homeScreen .game-card-pro,#homeScreen header,#homeScreen button,#mapScreen header button,#classroomPanel,#studentGate{border-radius:0;border:3px solid #192b39;box-shadow:4px 0 #192b39,-4px 0 #192b39,0 4px #192b39,4px 7px #294a50}
+#homeScreen header{border-color:#e8d6a1;padding:20px}
+#homeScreen button,#mapScreen header button{margin:3px}
+#homeScreen .game-card-pro:hover{transform:translate(-2px,-3px)}
+#studentGate{margin:auto;width:min(440px,calc(100% - 32px));padding:22px;background:#fff2c7;color:#192b39;font-family:monospace}
+#studentGate::backdrop{background:#172937bd}
+#studentGate form,#studentGate label{display:grid;gap:7px}#studentGate form{gap:14px}
+#studentGate h2{font-weight:900;font-size:1.55rem}#studentGate input,#studentGate button{border:3px solid #192b39;padding:8px;color:#192b39;background:#fffdf0;min-width:0}#studentGate button{background:#faca65;box-shadow:4px 4px #294a50;font-weight:900}
+</style><style>
+/* Một hệ chữ pixel và cùng một kiểu viền cho toàn bộ giao diện. */
+body,body :is(button,input,select,textarea,dialog,.font-ui,.font-display,.font-pixel,.kb-key,.obstacle-word-chip,.retro-progress,#studentGate){font-family:VT323,monospace!important}
+body :is(button,input,select,textarea,dialog,.box-8bit,.pill-8bit,.game-card-pro,.treasure-zone,.obstacle-word-chip,#virtualKeyboard,#virtualKeyboard .kb-key,#classroomPanel li,#mapPathContainer .rounded-full,:is(#pauseModal,#resultModal,#teamModal,#trainerModal)>div){border-radius:0!important}
+body :is(button,input,select,textarea){letter-spacing:normal;font-size:max(1.05em,17px)}
+body :is(#studentGate,#classroomPanel,#pauseModal,#resultModal,#teamModal,#trainerModal){backdrop-filter:none}
+#gameMessage,#bossHud,.obstacle-word-chip{box-shadow:3px 3px #182d3a}
+#sceneRoad,#sceneFence,#sceneRoad::after,.retro-rider .ride-pedal,.retro-rider .retro-spoke{animation:none!important}
+.retro-rider .retro-spoke,.retro-rider .ride-pedal{transform-origin:0 0;transform-box:view-box}
+#sceneRoad{background-position:var(--travel,0px) 0}
+#sceneFence{background-position:var(--fence-travel,0px) 0}
+#sceneRoad::after{background-position:var(--travel,0px) 58px,var(--travel,0px) 18px}
+</style></head>
 <body class="bg-sky-400 min-h-screen flex flex-col">
 
   <!-- ===================== MÀN HÌNH TRANG CHỦ: GÓC ĐẬU BẮP ===================== -->
@@ -494,7 +601,7 @@
           <div class="pill-8bit bg-amber-950 text-amber-300 font-bold text-lg px-3.5 py-1 flex items-center gap-1.5">
             <span>🪙</span><span id="homeCoins">0</span>
           </div>
-          <button id="homeTrainerBtn" class="pill-8bit bg-white hover:bg-slate-100 text-slate-900 font-bold text-lg px-4 py-1 transition">
+          <div class="class-actions"><button type="button" data-classroom="badges">★ Thành tích</button><button type="button" data-classroom="teacher">Giáo viên</button></div><button type="button" id="changeStudent" class="pill-8bit bg-amber-200 text-slate-900 px-3 py-1">Đổi học viên</button><button id="homeTrainerBtn" class="pill-8bit bg-white hover:bg-slate-100 text-slate-900 font-bold text-lg px-4 py-1 transition">
             Cài đặt
           </button>
           <button id="homeMuteBtn" class="pill-8bit bg-white hover:bg-slate-100 text-slate-900 w-10 h-10 flex items-center justify-center text-lg transition" title="Bật/Tắt âm thanh">
@@ -710,7 +817,7 @@
           </div>
         </div>
         <div class="flex flex-wrap items-center gap-2">
-          <button id="openTrainerBtn" class="bg-amber-300 hover:bg-amber-200 text-slate-900 font-extrabold text-xs sm:text-sm px-2.5 py-1 rounded-full border-2 border-slate-900 shadow flex items-center gap-1.5">
+          <div class="class-actions"><button type="button" data-classroom="badges">★ Thành tích</button><button type="button" data-classroom="teacher">Giáo viên</button></div><button id="openTrainerBtn" class="bg-amber-300 hover:bg-amber-200 text-slate-900 font-extrabold text-xs sm:text-sm px-2.5 py-1 rounded-full border-2 border-slate-900 shadow flex items-center gap-1.5">
             <img id="headerTrainerImg" src="" alt="Trainer" class="w-7 h-7 object-contain pixel-img rounded-full bg-white border border-slate-900" />
             <span id="headerTrainerName">Red</span>
           </button>
@@ -766,6 +873,7 @@
       </div>
     </div>
 
+    <div id="bossHud" hidden><b></b><progress aria-label="HP Boss"></progress><small></small></div>
     <!-- Track Scene -->
     <div id="trackScene" class="box-8bit relative w-full max-w-5xl mx-auto mt-2.5 overflow-hidden" style="height: 270px; background: linear-gradient(180deg, #38bdf8 0%, #7dd3fc 52%, #4ade80 52%, #22c55e 100%);">
       <div id="sceneDecoLayer" class="absolute inset-x-0 top-0 h-[52%] pointer-events-none overflow-hidden"></div>
@@ -785,6 +893,7 @@
       <div id="particlesLayer" class="absolute inset-0 z-30 pointer-events-none"></div>
     </div>
 
+    <label class="retro-progress">Tiến độ <progress id="retroProgress" value="0" max="1"></progress></label>
     <!-- Virtual Keyboard & 8-bit Hand Guide -->
     <div class="max-w-4xl w-full mx-auto px-2 py-2.5 flex-1 flex flex-col justify-center gap-2.5">
       <div id="virtualKeyboard" class="bg-white/95 rounded-2xl border-4 border-slate-800 p-2 sm:p-3 shadow-xl flex flex-col gap-1.5 items-center"></div>
@@ -850,6 +959,7 @@
       <div class="bg-slate-900 text-amber-300 font-display text-3xl sm:text-4xl font-bold py-1.5 px-4 mb-3 border-2 border-slate-900">
         <span id="resultTitle">Hoàn Thành!</span>
       </div>
+      <p id="lessonResult" role="status"></p>
       <div id="resultStars" class="text-4xl my-2 drop-shadow">⭐⭐⭐</div>
       <div class="flex flex-wrap justify-center gap-2 text-base font-pixel font-bold mb-4">
         <span class="pill-8bit bg-indigo-100 text-indigo-900 px-3 py-1">⚡ <span id="resWpm">0</span> WPM</span>
@@ -913,6 +1023,17 @@
     </div>
   </div>
 
+<dialog id="studentGate" aria-labelledby="studentTitle"><form id="studentForm">
+<h2 id="studentTitle">Hồ sơ học viên</h2><p>Nhập tên và mã giáo viên đã cấp trước khi chơi.</p>
+<label>Tên học viên<input id="studentName" required maxlength="64" autocomplete="off" autofocus></label>
+<label>Mã học viên<input id="studentCode" required maxlength="32" autocomplete="off"></label>
+<button type="submit">▶ Vào trò chơi</button></form></dialog>
+<dialog id="classroomPanel" aria-label="Thành tích và báo cáo luyện gõ">
+<header><h2>Sổ tay luyện gõ</h2><form method="dialog"><button>Đóng</button></form></header>
+<section data-box="badges"><h3>Huy hiệu trên thiết bị này</h3><ul id="badgeList"></ul><p>Huy hiệu tốc độ và độ chính xác cần ít nhất 20 lần gõ trong một lượt.</p></section>
+<section data-box="teacher"><label>Mã học sinh <input id="pupilCode" maxlength="32" autocomplete="off"></label><p>Nhập mã để lọc báo cáo. Xóa ô để xem toàn bộ dữ liệu trên trình duyệt này.</p>
+<p id="classSummary"></p><p>Phím gõ sai nhiều: <span id="classErrors"></span></p><button id="classExport" type="button">Xuất CSV</button>
+<div style="overflow:auto"><table><caption>15 lượt gần nhất trong bộ lọc</caption><thead><tr><th>Ngày giờ</th><th>Mã</th><th>Tên học viên</th><th>Màn</th><th>WPM</th><th>Chính xác</th><th>Kết quả</th></tr></thead><tbody id="classRows"></tbody></table></div></section></dialog>
   <script>
     // ===================== DANH SÁCH 8 HUẤN LUYỆN VIÊN =====================
     const TRAINERS = [
@@ -1719,56 +1840,23 @@
 
       ashWrapper.innerHTML = `
         <div class="relative flex items-end gap-0">
-          <!-- Huấn luyện viên chibi 8-bit ngồi xe theo mẫu -->
-          <svg width="88" height="88" viewBox="0 0 18 18" shape-rendering="crispEdges" class="drop-shadow-[3px_4px_0_rgba(15,23,42,0.45)] shrink-0">
-            <!-- Mũ -->
-            <rect x="6" y="1" width="7" height="1" fill="#0f172a"/>
-            <rect x="5" y="2" width="1" height="2" fill="#0f172a"/>
-            <rect x="13" y="2" width="1" height="3" fill="#0f172a"/>
-            <rect x="4" y="4" width="1" height="2" fill="#0f172a"/>
-            <rect x="6" y="2" width="7" height="3" fill="${p.cap}"/>
-            <rect x="5" y="4" width="9" height="1" fill="${p.capDark}"/>
-            <rect x="10" y="2" width="2" height="2" fill="#ffffff"/>
-            <rect x="10" y="3" width="1" height="1" fill="${p.accent}"/>
-            <rect x="10" y="4" width="5" height="1" fill="#f8fafc"/>
-            <rect x="5" y="5" width="9" height="1" fill="#0f172a"/>
-            <!-- Tóc & Khuôn mặt -->
-            <rect x="5" y="6" width="2" height="3" fill="${p.hair}"/>
-            <rect x="7" y="6" width="5" height="3" fill="#fed7aa"/>
-            <rect x="10" y="7" width="1" height="2" fill="#0f172a"/>
-            <rect x="12" y="6" width="1" height="3" fill="#f59e0b"/>
-            <rect x="7" y="9" width="6" height="1" fill="#0f172a"/>
-            <!-- Balo vàng -->
-            <rect x="2" y="8" width="4" height="5" fill="#0f172a"/>
-            <rect x="3" y="9" width="2" height="3" fill="${p.bag}"/>
-            <rect x="3" y="9" width="2" height="1" fill="#fef08a"/>
-            <!-- Áo xanh & Tay -->
-            <rect x="6" y="10" width="5" height="2" fill="${p.shirt}"/>
-            <rect x="10" y="10" width="2" height="2" fill="#fed7aa"/>
-            <rect x="12" y="9" width="1" height="4" fill="#94a3b8"/>
-            <rect x="13" y="9" width="1" height="4" fill="#0f172a"/>
-            <!-- Khung xe đỏ -->
-            <rect x="5" y="12" width="8" height="1" fill="${p.bike}"/>
-            <rect x="7" y="13" width="3" height="1" fill="#38bdf8"/>
-            <rect x="6" y="13" width="1" height="1" fill="#0f172a"/>
-            <rect x="10" y="13" width="1" height="1" fill="#0f172a"/>
-            <!-- Bánh sau (hình tròn) -->
-            <g class="bike-wheel-spin">
-              <circle cx="4.5" cy="14.5" r="2.4" fill="#cbd5e1" stroke="#0f172a" stroke-width="0.9"/>
-              <line x1="4.5" y1="12.5" x2="4.5" y2="16.5" stroke="${p.accent}" stroke-width="0.8"/>
-              <line x1="2.5" y1="14.5" x2="6.5" y2="14.5" stroke="#94a3b8" stroke-width="0.6"/>
-              <circle cx="4.5" cy="14.5" r="0.6" fill="#0f172a"/>
-            </g>
-            <!-- Bánh trước (hình tròn) -->
-            <g class="bike-wheel-spin">
-              <circle cx="12.5" cy="14.5" r="2.4" fill="#cbd5e1" stroke="#0f172a" stroke-width="0.9"/>
-              <line x1="12.5" y1="12.5" x2="12.5" y2="16.5" stroke="${p.accent}" stroke-width="0.8"/>
-              <line x1="10.5" y1="14.5" x2="14.5" y2="14.5" stroke="#94a3b8" stroke-width="0.6"/>
-              <circle cx="12.5" cy="14.5" r="0.6" fill="#0f172a"/>
-            </g>
+          <svg class="retro-rider shrink-0" viewBox="0 0 34 32" shape-rendering="crispEdges" role="img" aria-label="Huấn luyện viên đạp xe">
+            <svg x="0" y="19" width="12" height="12" viewBox="0 0 12 12"><path fill="#182434" d="M3 0h6v1h2v2h1v6h-1v2H9v1H3v-1H1V9H0V3h1V1h2z"/><path fill="#638399" d="M3 2h6v1h1v6H9v1H3V9H2V3h1z"/><path fill="#ccdce5" d="M4 3h4v1h1v4H8v1H4V8H3V4h1z"/><g class="retro-spoke"><path fill="#33485d" d="M5 2h2v8H5zM2 5h8v2H2z"/><path fill="#ffd460" d="M5 1h2v3H5z"/></g></svg>
+            <svg x="22" y="19" width="12" height="12" viewBox="0 0 12 12"><path fill="#182434" d="M3 0h6v1h2v2h1v6h-1v2H9v1H3v-1H1V9H0V3h1V1h2z"/><path fill="#638399" d="M3 2h6v1h1v6H9v1H3V9H2V3h1z"/><path fill="#ccdce5" d="M4 3h4v1h1v4H8v1H4V8H3V4h1z"/><g class="retro-spoke"><path fill="#33485d" d="M5 2h2v8H5zM2 5h8v2H2z"/><path fill="#ffd460" d="M5 1h2v3H5z"/></g></svg>
+            <path fill="#182434" d="M5 23h3v-2h3v-4h7v2h6v-6h4v12h2v2h-4v-5h-6v4h-7v-4H9v4H5z"/>
+            <path fill="${p.bike}" d="M6 23h3v-2h4v-3h4v2h8v-4h2v9h-2v-4h-6v4h-5v-5h-3v3H8v2H6z"/>
+            <path fill="${p.hair}" d="M13 6h9v5h-2v4h-6v-2h-2V7z"/>
+            <path fill="#ffd096" d="M17 7h6v4h-2v3h-5v-4h1z"/><path fill="#182434" d="M21 8h1v2h-1z"/>
+            <path fill="#182434" d="M12 2h3V1h7v1h2v3h3v3H12V7h-1V4h1z"/>
+            <path fill="${p.cap}" d="M13 3h3V2h6v1h1v3H12V4h1z"/><path fill="#fff4dc" d="M20 3h2v3h4v1h-7V4h1z"/>
+            <path fill="${p.bag}" d="M9 13h5v7H8v-5h1z"/>
+            <path fill="${p.shirt}" d="M14 12h5v2h2v3h-3v4h-7v-4h1v-3h2z"/>
+            <path fill="#ffd096" d="M18 14h3v2h5v2h-7v-2h-1z"/>
+            <g class="ride-pedal"><path fill="#20344e" d="M16 18h2v8h-2z"/><path fill="#182434" d="M14 25h5v2h-5z"/><path fill="#f6c561" d="M16 21h2v2h-2z"/></g>
+            <path class="retro-leg-a" fill="#20344e" d="M15 18h4v4h-2v4h-5v-2h3z"/><path class="retro-leg-b" fill="#20344e" d="M15 18h5v2h2v3h-5v-2h-2z"/>
           </svg>
           <!-- Pokémon đồng hành cỡ lớn chạy phía trước -->
-          ${getPokeSprite(leadId, 92, 'poke-follow-run -ml-2 drop-shadow-[3px_4px_0_rgba(15,23,42,0.45)]')}
+          ${getPokeSprite(leadId, 64, 'poke-follow-run -ml-2 drop-shadow-[3px_4px_0_rgba(15,23,42,0.45)]')}
         </div>
       `;
     }
@@ -1996,6 +2084,7 @@
 
     // ===================== BẢN ĐỒ 200 MÀN CHƠI =====================
     function setScenePaused(paused) {
+      retroWorld.pause(paused);
       [sceneFence, sceneRoad, ashWrapper].forEach(el => {
         if (!el) return;
         el.classList.toggle('paused-anim', paused);
@@ -2139,7 +2228,9 @@
     // ===================== KHỞI ĐỘNG MÀN CHƠI =====================
     function startLevel(idx) {
       currentLevelIdx = idx;
+      rideTime=0; poseRider(rideTime,trackScene.clientWidth);
       const lv = LEVELS[idx];
+      bossHp = lv.count; keyErrors = {}; keyStreak = 0; bestStreak = 0;
       const zone = MAP_ZONES[Math.floor(idx / 10) % MAP_ZONES.length];
 
       isInMenu = false;
@@ -2165,15 +2256,7 @@
 
       trackScene.style.background = zone.sky;
       sceneRoad.style.backgroundColor = zone.road;
-      sceneDecoLayer.innerHTML = '';
-      for (let i = 0; i < 6; i++) {
-        const d = document.createElement('span');
-        d.className = 'absolute text-3xl opacity-55';
-        d.style.left = `${i * 18 + 4}%`;
-        d.style.bottom = `${10 + (i % 2) * 18}px`;
-        d.textContent = zone.decos[i % zone.decos.length];
-        sceneDecoLayer.appendChild(d);
-      }
+      retroWorld.setZone(Math.floor(idx / 10) % MAP_ZONES.length);
 
       if (lv.isBoss && lv.bossId) {
         bossSpriteEl.classList.remove('hidden');
@@ -2215,6 +2298,10 @@
       const lv = LEVELS[currentLevelIdx];
       hudHearts.textContent = '❤️'.repeat(hearts) + '🖤'.repeat(Math.max(0, 3 - hearts));
       hudProgress.textContent = `${destroyedCount}/${lv.count}`;
+      const meter = document.getElementById("retroProgress");
+      meter.max = lv.count;
+      meter.value = destroyedCount;
+      renderBossHud(lv);
       hudCombo.textContent = Math.max(1, combo);
       hudAcc.textContent = totalKeys === 0 ? 100 : Math.round((correctKeys / totalKeys) * 100);
     }
@@ -2242,15 +2329,21 @@
       const lv = LEVELS[currentLevelIdx];
       if (spawnedCount >= lv.count) return;
       spawnedCount++;
-      const word = pickWord(lv.pool);
+      const phase = lv.isBoss ? bossPhase(lv) : 0;
+      const special = phase === 1 && spawnedCount % 2 === 0 ? bossStyle(lv) : '';
+      const guard = special === 'Khiên kép', heal = special === 'Hồi phục';
+      const rush = special === 'Xung kích' || phase === 2;
+      const baseWord = pickWord(lv.pool);
+      const word = guard ? baseWord + ' ' + baseWord : baseWord;
       const el = document.createElement('div');
       el.className = 'absolute bottom-[30px] flex flex-col items-center gap-1';
       const startX = trackScene.clientWidth + 20;
       el.style.left = `${startX}px`;
 
-      const obs = { word, typed: 0, x: startX, el };
+      const obs = { word, typed: 0, x: startX, el, guard, heal, rush };
       const ballType = lv.isBoss ? 'master' : (lv.number > 40 ? 'great' : 'poke');
       el.innerHTML = `<div class="obstacle-word-chip font-black whitespace-nowrap"></div>${createPixelBallSvg(ballType, 56)}`;
+      if(guard || heal || rush) el.firstElementChild.classList.add(guard?"boss-guard":heal?"boss-heal":"boss-rush");
       obstaclesLayer.appendChild(el);
       obstacles.push(obs);
       renderObstacleWord(obs);
@@ -2272,10 +2365,32 @@
       chip.innerHTML = `<span class="text-emerald-400">${[...done].map(c => fmt(c)).join('')}</span>${fmt(curr, true)}<span class="text-white">${[...rest].map(c => fmt(c)).join('')}</span>`;
     }
 
+    let rideTime=0;
+    function riderOffset(seconds,width){
+      const span=Math.min(86, Math.max(24,width*0.095));
+      return [Math.round(span*(0.5-0.5*Math.cos(seconds*2.4))),-Math.round(4*Math.abs(Math.sin(seconds*12)))];
+    }
+    function poseRider(seconds,width){
+      const [x,y]=riderOffset(seconds,width);
+      ashWrapper.style.setProperty('--ride-x',x+'px');ashWrapper.style.setProperty('--ride-y',y+'px');
+    }
+    function travelScene(seconds){
+      const ms = seconds * 1000;
+      const travel = -Math.floor(ms / 4);
+      sceneRoad.style.setProperty('--travel',travel+'px');
+      sceneFence.style.setProperty('--fence-travel',Math.round(travel*0.8)+'px');
+      const angle = Math.floor(ms / 56) % 8 * 45;
+      for(const wheel of ashWrapper.querySelectorAll('.retro-spoke')) wheel.setAttribute('transform',`rotate(${angle} 6 6)`);
+      const pedal=ashWrapper.querySelector('.ride-pedal');
+      if(pedal) pedal.setAttribute('transform',`rotate(${angle} 17 22)`);
+      retroWorld.playFrame(ms);
+    }
     function gameLoop(now) {
       if (isPaused || isInMenu) return;
       const dt = Math.min(0.05, (now - lastFrameTime) / 1000);
       lastFrameTime = now;
+      rideTime+=dt; poseRider(rideTime,trackScene.clientWidth);
+      travelScene(rideTime);
       const lv = LEVELS[currentLevelIdx];
 
       spawnCooldown -= dt;
@@ -2289,12 +2404,14 @@
       const hitX = 95;
       for (let i = obstacles.length - 1; i >= 0; i--) {
         const obs = obstacles[i];
-        obs.x -= lv.speed * dt;
+        obs.x -= lv.speed * (obs.rush ? 1.35 : 1) * dt;
         obs.el.style.left = `${obs.x}px`;
         if (obs.x <= hitX) {
           obs.el.remove();
           obstacles.splice(i, 1);
           hearts--;
+          keyStreak = 0;
+          if(obs.heal) bossHp=Math.min(lv.count,bossHp+1);
           combo = 0;
           playTone(150, 0.2, 'sawtooth', 0.06);
           trackScene.classList.remove('shake-hit');
@@ -2310,8 +2427,9 @@
         }
       }
 
-      if (destroyedCount >= lv.count || (spawnedCount >= lv.count && obstacles.length === 0)) {
-        finishLevel(true);
+      const cleared = spawnedCount >= lv.count && obstacles.length === 0;
+      if ((lv.isBoss && bossHp === 0) || cleared) {
+        finishLevel(!lv.isBoss || bossHp === 0);
         return;
       }
       animFrameId = requestAnimationFrame(gameLoop);
@@ -2328,14 +2446,20 @@
       if (obstacles.length === 0) return;
       const target = obstacles[0];
       totalKeys++;
+      const correct = ch === target.word[target.typed];
+      retroKeyFeedback(ch, correct);
+      if(correct) bestStreak=Math.max(bestStreak,++keyStreak);
+      else {keyStreak=0; keyErrors[ch]=(keyErrors[ch]||0)+1;}
 
-      if (ch === target.word[target.typed]) {
+      if (correct) {
         correctKeys++;
         target.typed++;
         playTone(520 + target.typed * 40, 0.06, 'triangle', 0.05);
         if (target.typed >= target.word.length) {
           combo++;
           destroyedCount++;
+          const activeLevel=LEVELS[currentLevelIdx];
+          if(activeLevel.isBoss) bossHit(activeLevel,target);
           const atk = spawnPokemonAttack(target.x + 24, 210);
           playTone(740, 0.1, 'square', 0.05);
           target.el.remove();
@@ -2380,7 +2504,8 @@
         persistSave();
       }
 
-      document.getElementById('resultTitle').textContent = won ? `Hoàn Thành Màn ${lv.number}!` : 'Hết Tim Rồi!';
+      recordLesson(lv,won,wpm,acc);
+      document.getElementById('resultTitle').textContent = won ? `Hoàn Thành Màn ${lv.number}!` : hearts<=0?'Hết Tim Rồi!':'Boss vẫn còn HP!';
       document.getElementById('resultStars').textContent = '⭐'.repeat(stars) + '☆'.repeat(3 - stars);
       document.getElementById('resWpm').textContent = wpm;
       document.getElementById('resAcc').textContent = acc;
@@ -2509,9 +2634,209 @@
     document.getElementById('resRetryBtn').onclick = () => startLevel(currentLevelIdx);
     document.getElementById('resNextBtn').onclick = () => startLevel(Math.min(LEVELS.length - 1, currentLevelIdx + 1));
 
+// Nền pixel độc lập với vòng lặp và cơ chế tính điểm của game.
+const retroWorld = (() => {
+  const palettes = [
+    ['#69bbdf','#c2edda','#f8efb2','#87b9a0','#4d917f','#497753','#9bc36b','pine'],
+    ['#de926f','#ffe0a2','#fff2ba','#db946e','#bd7757','#9f634c','#e5b071','cactus'],
+    ['#53a9c5','#b5e9df','#fff0b1','#84b8ab','#559d9a','#287f8b','#62c3b9','palm'],
+    ['#262646','#65527c','#f2d9b8','#514568','#423a59','#302f49','#696080','tower'],
+    ['#79aecb','#d6eef0','#fff5d9','#b2cfdd','#7d9ab8','#789bb4','#dae9ef','snow'],
+    ['#183a46','#4e8790','#b8f7d9','#416c78','#305561','#233c53','#4b8793','gem'],
+    ['#713e52','#e58f68','#ffe1a5','#9b5d61','#754758','#533a4d','#a9655b','fire'],
+    ['#344167','#93a4c5','#ffdf9e','#747caa','#535e8b','#374967','#6883a7','tower'],
+    ['#775171','#e7a2aa','#fff1ba','#be7d91','#925976','#653d60','#bc7b92','tower'],
+    ['#526785','#c3cfdb','#fff1bb','#9dadbd','#778aa7','#536785','#899fb1','tower'],
+    ['#bb7e65','#f6cc9f','#ffeab2','#c68d70','#9c675e','#764d4e','#c69263','pine'],
+    ['#638b80','#c9d8aa','#fff3be','#91ad91','#607e73','#456d62','#7a9b77','pine'],
+    ['#5ab1d5','#c2efea','#fff3bb','#8ebfba','#5ba3af','#258497','#79cccc','palm'],
+    ['#797260','#e6c883','#fff2b7','#b3a370','#8e855f','#605c56','#a39368','tower'],
+    ['#be91b2','#ffe0d3','#fff4b5','#bbafab','#899e89','#5d866c','#b0c581','pine'],
+    ['#30375c','#7a81a7','#e8e3cf','#666f94','#4d5a7f','#354265','#69829f','gem'],
+    ['#4a8e99','#b9dcd0','#fff0ba','#84aaa2','#548b87','#3e716e','#7eaaa0','tower'],
+    ['#68afba','#d1efd3','#fff1ba','#83b69c','#599783','#3a775f','#96bd70','pine'],
+    ['#66517e','#b8a2c9','#ffdfb1','#9786a9','#786387','#503d66','#8d77a1','tower'],
+    ['#bc7b64','#f9cf98','#fff5bd','#cb996e','#a27562','#775650','#b98866','tower']
+  ];
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  const canvas = () => Object.assign(document.createElement('canvas'), {className:'retro-landscape', width:384,height:144});
+  const home = document.querySelector('#homeScreen > .pointer-events-none');
+  const map = document.getElementById('mapScreen');
+  const track = document.getElementById('trackScene');
+  const scenes = [home,map,track].map(host => {
+    const el = canvas(); el.setAttribute('aria-hidden','true'); host.prepend(el);
+    return {host,el,ctx:el.getContext('2d')};
+  });
+  let zone = 0, paused = true, tick = 0, last = 0;
+  const hash = i => ((i * 97 + i * i * 19) % 997 + 997) % 997;
+  function draw({el,ctx:g}, index, t, wide) {
+    if (!g) return;
+    const W=el.width,H=el.height;
+    const [sky,haze,sun,far,mid,shade,grass,kind] = palettes[index] || palettes[0];
+    function rect(c,x,y,w,h) { g.fillStyle=c; g.fillRect(Math.floor(x),Math.floor(y),w,h); }
+    rect(sky,0,0,W,H); rect(haze,0,43,W,39);
+    rect(sun,288,15,24,15); rect(sun,292,11,16,23); rect(haze,296,31,11,2);
+    for(let i=0;i<9;i++) {
+      const x=(hash(i+23)+440-Math.floor(t/180)%440)%440-32, y=9+hash(i+8)%37;
+      rect(haze,x,y+6,38,8); rect(sun,x+5,y+4,25,6); rect(sun,x+11,y,13,9);
+    }
+    for(let layer=0;layer<2;layer++) for(let x=0;x<W;x+=3) {
+      const j=x+Math.floor(t/(wide ? (layer?108:220) : (layer?28:62)));
+      const a=(j+(layer?41:0))%124;
+      const y=(layer?89:70)-Math.floor((62-Math.abs(a-62))/(layer?4:2.7));
+      rect(layer?mid:far,x,y,3,H-y);
+      if(kind==='snow' && !layer && y<56) rect('#edf8f2',x,y,3,3);
+    }
+    rect(shade,0,94,W,H-94); rect(grass,0,98,W,H-98);
+    for(let i=0;i<16;i++) {
+      const x=(hash(i+49)+420-Math.floor(t/(wide?65:20))%420)%420-17;
+      const y=100+hash(i+3)%(wide?40:12), h=11+hash(i+9)%12;
+      rect(shade,x-5,y,20,3);
+      if(kind==='pine'||kind==='snow') {
+        rect(shade,x+2,y-9,4,10);
+        for(let k=0;k<3;k++) {
+          rect(shade,x-k*3,y-h+k*4,8+k*6,6);
+          rect(kind==='snow'?'#edf8f2':mid,x+1-k*3,y-h+k*4,5+k*5,2);
+        }
+      } else if(kind==='palm'||kind==='cactus') {
+        rect(shade,x+3,y-h,4,h); rect(mid,x+3,y-h,2,h);
+        rect(shade,x-3,y-h+(kind==='palm'?0:6),18,3);
+        rect(mid,x+10,y-h+2,3,5);
+      } else if(kind==='tower') {
+        rect(shade,x-4,y-h,15,h); rect(mid,x-3,y-h,2,h);
+        rect(shade,x-6,y-h-3,19,4); rect(sun,x+3,y-h+4,2,3);
+      } else {
+        rect(shade,x,y-h+3,9,h-3); rect(mid,x+1,y-h,6,h-1);
+        rect(sun,x+2,y-h+2,2,kind==='gem'?6:4);
+      }
+    }
+    if (!wide) for (let i=0;i<8;i++) {
+      // Mốc gần đủ lớn để nhìn thấy rõ hướng cuộn trên mọi bảng màu.
+      const x = ((i*55 - Math.floor(t/9))%440+440)%440-24;
+      const y=86+hash(i+702)%8;
+      rect(shade,x,y,19,4); rect(shade,x+3,y-17,5,17);
+      rect(mid,x,y-21,17,9); rect(sun,x+2,y-20,13,3);
+      rect(shade,x+8,y-16,6,2); rect(shade,x+12,y-18,2,2);
+    }
+    for(let i=0;i<34;i++) {
+      const x=(hash(i+122)+W-Math.floor(t/(wide?42:12))%W)%W;
+      const y=104+hash(i+70)%(wide?39:15);
+      rect(i%4===0?sun:mid,x,y,i%3+1,1);
+    }
+    if(['snow','gem','fire','tower'].includes(kind)) for(let i=0;i<17;i++) {
+      const y=(hash(i+221)+Math.floor(t/(kind==='fire'?110:145)))%107;
+      const x=(hash(i+132)+Math.floor(y/4))%W;
+      rect(i%2?sun:haze,x,kind==='fire'?107-y:y,i%3===0?2:1,1);
+    }
+  }
+  function frame(now) {
+    requestAnimationFrame(frame);
+    if (now-last<16) return;
+    if(!paused && !reduce.matches && !document.hidden) tick+=Math.min(85,now-last);
+    last=now;
+    const t=reduce.matches?0:now;
+    if(home.parentElement.getClientRects().length) draw(scenes[0],0,t,true);
+    if(map.getClientRects().length) draw(scenes[1],17,t,true);
+
+  }
+  requestAnimationFrame(frame);
+  return { setZone(i){zone=i;tick=0;draw(scenes[2],zone,0,false);}, pause(value){paused=value;}, playFrame(ms){draw(scenes[2],zone,ms,false);} };
+})();
+
+// Phản hồi lấy từ kết quả gõ thật, không bắt phím hoặc tính điểm lần hai.
+function retroKeyFeedback(ch, correct) {
+  const key = [...virtualKeyboard.querySelectorAll('[data-key]')].find(el => el.dataset.key === ch);
+  if (!key) return;
+  clearTimeout(key.retroTimer);
+  key.classList.remove('retro-hit','retro-miss');
+  key.classList.add(correct?'retro-hit':'retro-miss');
+  key.retroTimer = setTimeout(() => key.classList.remove('retro-hit','retro-miss'),170);
+}
+
+// Thành tích và báo cáo cục bộ, dùng mã học sinh thay vì họ tên.
+const lessonKey='poke_typing_classroom_v1';
+let lessonData;
+try { lessonData=JSON.parse(localStorage.getItem(lessonKey)) || {}; } catch { lessonData={}; }
+const historyRows=Array.isArray(lessonData.rows)?lessonData.rows:[];
+const earnedBadges=new Set(Array.isArray(lessonData.badges)?lessonData.badges:[]);
+const badgeNames=['Bước chân đầu tiên','Bàn tay nhanh','Xạ thủ chính xác','Chuỗi bất bại','Thiên tài đánh máy','Thợ săn Boss','Nhà vô địch'];
+let keyErrors={}, keyStreak=0, bestStreak=0, bossHp=0;
+const panel=document.getElementById('classroomPanel');
+const pupil=document.getElementById('pupilCode');
+const studentGate=document.getElementById('studentGate');
+const studentName=document.getElementById('studentName');
+const studentCode=document.getElementById('studentCode');
+let profile={name:lessonData.profile?.name || '',code:lessonData.profile?.code || lessonData.pupil || ''};
+function openStudentGate(){studentName.value=profile.name;studentCode.value=profile.code;studentGate.showModal();}
+studentGate.addEventListener('cancel', e=>{if(!profile.name || !profile.code)e.preventDefault();});
+document.getElementById('studentForm').onsubmit=e=>{
+  e.preventDefault();
+  for(const field of [studentName,studentCode]){field.value=field.value.trim();if(!field.reportValidity())return;}
+  profile={name:studentName.value,code:studentCode.value};classSave();studentGate.close();
+};
+document.getElementById('changeStudent').onclick=openStudentGate;
+function classSave(){
+  try { localStorage.setItem(lessonKey,JSON.stringify({rows:historyRows,badges:[...earnedBadges],profile})); return true; }
+  catch { return false; }
+}
+function summarizeErrors(rows){
+  const totals=new Map();
+  for(const row of rows) for(const [key,n] of Object.entries(row.errors)) totals.set(key,(totals.get(key)||0)+n);
+  return [...totals].sort((a,b)=>b[1]-a[1]).slice(0,5);
+}
+const keyLabel=k=>k===' '?'Space':k.toUpperCase();
+function drawClassroom(){
+  const rows=historyRows.filter(r=>!pupil.value.trim() || r.pupil===pupil.value.trim());
+  const mean=k=>rows.length?Math.round(rows.reduce((n,r)=>n+r[k],0)/rows.length):0;
+  document.getElementById('classSummary').textContent=`${rows.length} lượt · Trung bình ${mean('wpm')} WPM · ${mean('acc')}% chính xác`;
+  document.getElementById('classErrors').textContent=summarizeErrors(rows).map(([k,n])=>`${keyLabel(k)} (${n})`).join(' · ') || 'Chưa ghi nhận phím gõ sai.';
+  const tbody=document.getElementById('classRows');tbody.replaceChildren();
+  for(const r of rows.slice(-15).reverse()) {
+    const tr=tbody.insertRow();
+    for(const value of [new Date(r.date).toLocaleString('vi-VN'),r.pupil||'Ẩn danh',r.name||'—',r.level,r.wpm,`${r.acc}%`,r.won?'Qua màn':'Chưa qua']) tr.insertCell().textContent=value;
+  }
+  const list=document.getElementById('badgeList');list.replaceChildren();
+  badgeNames.forEach((name,i)=>{const li=document.createElement('li');li.textContent=`${earnedBadges.has(i)?'★':'☆'} ${name}`;list.append(li);});
+  return rows;
+}
+for(const btn of document.querySelectorAll('[data-classroom]')) btn.onclick=()=>{
+  panel.dataset.mode=btn.dataset.classroom;drawClassroom();panel.showModal();
+};
+pupil.addEventListener('input',()=>{classSave();drawClassroom();});
+document.getElementById('classExport').onclick=()=>{
+  const rows=drawClassroom();
+  const cell=v=>{const a=String(v);return '"'+(/^[\s]*[=+@-]/.test(a)?"'":'')+a.replaceAll('"','""')+'"';};
+  const csv=[['Ngày giờ','Mã học sinh','Tên học viên','Màn','WPM','Độ chính xác (%)','Qua màn','Phím gõ sai'],...rows.map(r=>[r.date,r.pupil,r.name||'',r.level,r.wpm,r.acc,r.won?'Có':'Không',Object.entries(r.errors).map(([k,n])=>`${keyLabel(k)}:${n}`).join(' | ')])].map(r=>r.map(cell).join(',')).join('\r\n');
+  const url=URL.createObjectURL(new Blob(['\ufeff',csv],{type:'text/csv;charset=utf-8'}));
+  const a=document.createElement('a');a.href=url;a.download='bao-cao-luyen-go.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+};
+function recordLesson(lv,won,wpm,acc){
+  historyRows.push({date:new Date().toISOString(),pupil:profile.code,name:profile.name,level:lv.number,wpm,acc,won,errors:keyErrors});
+  if(historyRows.length>1000)historyRows.shift();
+  const rules=[won,totalKeys>=20&&wpm>=20,totalKeys>=20&&acc>=98,bestStreak>=50,totalKeys>=20&&wpm>=40,won&&lv.isBoss,won&&LEVELS.every((_,i)=>saveData.levelStars[i]>0)];
+  const fresh=[];rules.forEach((ok,i)=>{if(ok&&!earnedBadges.has(i)){earnedBadges.add(i);fresh.push(badgeNames[i]);}});
+  const saved=classSave();
+  document.getElementById('lessonResult').textContent=[fresh.length?'Huy hiệu mới: '+fresh.join(' · '):'',saved?'':'Không lưu được báo cáo; dữ liệu chỉ còn trong phiên này.'].filter(Boolean).join(' ');
+}
+// Boss luân phiên khiên, xung kích và hồi máu; cuối trận đều có pha cuồng nộ.
+const bossPanel=document.getElementById('bossHud');
+function bossStyle(lv){return ["Khiên kép","Xung kích","Hồi phục"][(Math.floor(lv.number/10)-1)%3];}
+function bossPhase(lv){return bossHp<=Math.ceil(lv.count/3)?2:bossHp<=Math.ceil(lv.count*2/3)?1:0;}
+function bossHit(lv,obs){bossHp=Math.max(0,bossHp-(obs.guard?2:1));}
+function renderBossHud(lv){
+  bossPanel.hidden=!lv.isBoss;
+  if(!lv.isBoss)return;
+  const phase=bossPhase(lv);
+  bossPanel.querySelector('progress').max=lv.count;
+  bossPanel.querySelector('progress').value=bossHp;
+  bossPanel.querySelector('b').textContent=`Boss: ${bossHp}/${lv.count} HP · ${phase===2?'Cuồng nộ':phase===1?bossStyle(lv):'Thăm dò'}`;
+  bossPanel.querySelector('small').textContent=phase===2?'Mục tiêu lao nhanh hơn.':phase===1?{'Khiên kép':'Mục tiêu khiên có hai cụm; gõ cả dấu cách để gây 2 sát thương.','Xung kích':'Mục tiêu màu cam lao nhanh hơn.','Hồi phục':'Bỏ lỡ mục tiêu xanh khiến Boss hồi 1 HP.'}[bossStyle(lv)]:'Gõ hết mục tiêu để trừ HP của Boss.';
+}
+
     window.addEventListener('DOMContentLoaded', () => {
       renderKeyboard();
       showHomeScreen();
+      openStudentGate();
     });
   </script>
 </body>
