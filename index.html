@@ -897,6 +897,16 @@
       <input id="trainerNameInput" type="text" maxlength="16" placeholder="Nhập tên huấn luyện viên..." class="w-full border-2 border-slate-900 rounded-xl px-3.5 py-2 text-base font-bold mb-4 focus:outline-none focus:ring-2 focus:ring-amber-400" />
       <div class="text-sm font-extrabold text-slate-700 mb-2">Chọn nhân vật:</div>
       <div id="trainerGrid" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 mb-5"></div>
+      <div class="bg-amber-50 border-2 border-slate-900 rounded-xl p-3 mb-5 flex items-center justify-between gap-3">
+        <div>
+          <div class="text-sm font-extrabold text-slate-900">🔓 Mở khóa tất cả các màn chơi</div>
+          <div class="text-xs font-bold text-slate-600">Cho phép chọn chơi ngay bất kỳ màn nào từ 1 đến 200</div>
+        </div>
+        <label class="relative inline-flex items-center cursor-pointer shrink-0">
+          <input id="unlockAllLevelsToggle" type="checkbox" class="sr-only peer">
+          <div class="w-12 h-7 bg-slate-300 border-2 border-slate-900 rounded-full peer peer-checked:bg-emerald-500 transition after:content-[''] after:absolute after:top-1 after:left-1 after:bg-white after:border-2 after:border-slate-900 after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:after:translate-x-5"></div>
+        </label>
+      </div>
       <div class="flex justify-end">
         <button id="saveTrainerBtn" class="pill-8bit bg-emerald-500 hover:bg-emerald-600 text-white font-pixel text-2xl font-bold px-7 py-1.5">Bắt đầu</button>
       </div>
@@ -1231,6 +1241,7 @@
       hasChosenTrainer: false,
       trainerName: 'Red',
       trainerId: 'red',
+      unlockAllLevels: false,
       stars: 0,
       coins: 0,
       levelStars: {},
@@ -1247,6 +1258,7 @@
     }
 
     function isLevelUnlocked(idx) {
+      if (saveData.unlockAllLevels) return true;
       if (idx === 0) return true;
       return ((saveData.levelStars && saveData.levelStars[idx - 1]) || 0) >= 1;
     }
@@ -1376,6 +1388,7 @@
     const trainerModal = document.getElementById('trainerModal');
     const trainerNameInput = document.getElementById('trainerNameInput');
     const trainerGrid = document.getElementById('trainerGrid');
+    const unlockAllLevelsToggle = document.getElementById('unlockAllLevelsToggle');
     const mapMuteBtn = document.getElementById('mapMuteBtn');
     const gameMuteBtn = document.getElementById('gameMuteBtn');
 
@@ -1756,6 +1769,7 @@
     function openTrainerModal() {
       trainerModal.dataset.selectedId = saveData.trainerId || 'red';
       trainerNameInput.value = saveData.trainerName || 'Red';
+      if (unlockAllLevelsToggle) unlockAllLevelsToggle.checked = !!saveData.unlockAllLevels;
       renderTrainerModal();
       trainerModal.classList.remove('hidden');
       trainerModal.classList.add('flex');
@@ -1963,7 +1977,7 @@
       hudLevelBadge.textContent = `Màn ${lv.number}`;
       hudLevelTitle.textContent = lv.title;
       gameMessage.textContent = lv.isBoss
-        ? `Cẩn thận! Boss ${POKEDEX[lv.bossId].name} có thể tung chữ đột xuất ở giữa!`
+        ? `Cẩn thận! Boss ${POKEDEX[lv.bossId].name} đang tấn công!`
         : (lv.isVietnamese ? 'Chế độ Tiếng Việt có dấu (Bật Unikey/EVKey hoặc gõ trực tiếp)!' : `Gõ đúng chữ trên quả Poké Ball để ${saveData.trainerName} đâm vỡ nó!`);
       hudStars.textContent = saveData.stars;
       hudCoins.textContent = saveData.coins;
@@ -2011,9 +2025,8 @@
       spawnedCount++;
       const word = pickWord(lv.pool);
       const el = document.createElement('div');
-      const midSpawn = lv.isBoss && Math.random() < 0.5;
-      el.className = `absolute bottom-[30px] flex flex-col items-center gap-1 ${midSpawn ? 'boss-mid-spawn' : ''}`;
-      const startX = midSpawn ? Math.floor(trackScene.clientWidth * (0.42 + Math.random() * 0.22)) : (trackScene.clientWidth + 20);
+      el.className = 'absolute bottom-[30px] flex flex-col items-center gap-1';
+      const startX = trackScene.clientWidth + 20;
       el.style.left = `${startX}px`;
 
       const obs = { word, typed: 0, x: startX, el };
@@ -2258,6 +2271,7 @@
     document.getElementById('saveTrainerBtn').onclick = () => {
       saveData.trainerName = (trainerNameInput.value || '').trim() || 'Red';
       saveData.trainerId = trainerModal.dataset.selectedId || 'red';
+      saveData.unlockAllLevels = !!(unlockAllLevelsToggle && unlockAllLevelsToggle.checked);
       saveData.hasChosenTrainer = true;
       persistSave();
       trainerModal.classList.add('hidden');
