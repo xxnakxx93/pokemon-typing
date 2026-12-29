@@ -366,7 +366,7 @@
               Hành Trình Pokémon
             </h1>
             <p class="font-pixel text-base sm:text-lg font-bold text-slate-700 leading-tight mt-0.5">
-              Đạt ít nhất 1★ để mở khóa màn tiếp theo • Mỗi 10 màn được Tiến hóa!
+              Đạt ít nhất 1★ để mở khóa màn tiếp theo • Mỗi 10 màn đấu Boss Huyền Thoại!
             </p>
           </div>
         </div>
@@ -445,6 +445,7 @@
         <rect x="4" y="3" width="4" height="2" fill="#ffffff"/>
       </svg>
       <div id="companionStrip" class="pill-8bit absolute top-3 left-3 flex items-center gap-1.5 bg-white/90 px-2.5 py-1 font-pixel text-base font-bold z-20 leading-none"></div>
+      <div id="bossSpriteEl" class="hidden absolute right-6 bottom-[78px] z-20 flex-col items-center pointer-events-none"></div>
       <div id="sceneFence" class="scrolling-fence absolute inset-x-0 bottom-[82px] h-5 border-b-4 border-slate-900 z-10"></div>
       <div id="sceneRoad" class="scrolling-road absolute inset-x-0 bottom-0 h-[82px] bg-[#fde68a] border-t-4 border-[#92400e]"></div>
       <div id="ashWrapper" class="absolute left-6 sm:left-10 bottom-[26px] z-20 ash-bike">
@@ -609,36 +610,42 @@
 
   <!-- ===================== MODAL: TẠM DỪNG ===================== -->
   <div id="pauseModal" class="hidden fixed inset-0 z-50 bg-slate-900/70 backdrop-blur-sm items-center justify-center p-4">
-    <div class="bg-white border-4 border-slate-800 rounded-3xl p-6 max-w-xs w-full text-center shadow-2xl">
-      <h2 class="font-display font-extrabold text-2xl text-slate-900 mb-4">Tạm Dừng</h2>
+    <div class="box-8bit bg-white p-6 max-w-xs w-full text-center">
+      <h2 class="font-display font-bold text-3xl text-slate-900 mb-4">Tạm Dừng</h2>
       <div class="flex flex-col gap-2.5">
-        <button id="resumeBtn" class="bg-emerald-500 hover:bg-emerald-600 text-white font-extrabold py-2.5 rounded-2xl border-2 border-slate-900 shadow">▶ Tiếp tục</button>
-        <button id="restartBtn" class="bg-amber-400 hover:bg-amber-500 text-slate-900 font-extrabold py-2.5 rounded-2xl border-2 border-slate-900 shadow">↻ Chơi lại màn này</button>
-        <button id="backToMapBtn" class="bg-sky-500 hover:bg-sky-600 text-white font-extrabold py-2.5 rounded-2xl border-2 border-slate-900 shadow">🗺 Về Bản đồ</button>
+        <button id="resumeBtn" class="pill-8bit bg-emerald-500 hover:bg-emerald-600 text-white font-extrabold py-2.5">▶ Tiếp tục</button>
+        <button id="restartBtn" class="pill-8bit bg-amber-400 hover:bg-amber-500 text-slate-900 font-extrabold py-2.5">↻ Chơi lại màn này</button>
+        <button id="backToMapBtn" class="pill-8bit bg-sky-500 hover:bg-sky-600 text-white font-extrabold py-2.5 flex items-center justify-center gap-2">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21 3 6"/><line x1="9" y1="3" x2="9" y2="18"/><line x1="15" y1="6" x2="15" y2="21"/></svg>
+          <span>Về Bản đồ</span>
+        </button>
       </div>
     </div>
   </div>
 
-  <!-- ===================== MODAL: KẾT QUẢ & THU PHỤC / TIẾN HÓA ===================== -->
+  <!-- ===================== MODAL: KẾT QUẢ & THU PHỤC / TIẾN HÓA (8-BIT RPG) ===================== -->
   <div id="resultModal" class="hidden fixed inset-0 z-50 bg-slate-900/75 backdrop-blur-sm items-center justify-center p-4 overflow-y-auto">
-    <div class="bg-white border-4 border-slate-800 rounded-3xl p-5 sm:p-6 max-w-lg w-full text-center shadow-2xl my-auto">
-      <h2 id="resultTitle" class="font-display font-extrabold text-2xl sm:text-3xl text-slate-900">Hoàn Thành!</h2>
+    <div class="box-8bit bg-white p-5 sm:p-6 max-w-lg w-full text-center my-auto">
+      <h2 id="resultTitle" class="font-display font-bold text-3xl sm:text-4xl text-slate-900">Hoàn Thành!</h2>
       <div id="resultStars" class="text-4xl my-2">⭐⭐⭐</div>
-      <div class="flex justify-center gap-3 text-xs sm:text-sm font-extrabold mb-3">
-        <span class="bg-indigo-100 text-indigo-800 px-3 py-1 rounded-full">⚡ <span id="resWpm">0</span> WPM</span>
-        <span class="bg-emerald-100 text-emerald-800 px-3 py-1 rounded-full">🎯 <span id="resAcc">100</span>%</span>
-        <span class="bg-amber-100 text-amber-800 px-3 py-1 rounded-full">🪙 +<span id="resCoins">0</span></span>
+      <div class="flex justify-center gap-2.5 text-xs sm:text-sm font-extrabold mb-3">
+        <span class="pill-8bit bg-indigo-100 text-indigo-900 px-3 py-1">⚡ <span id="resWpm">0</span> WPM</span>
+        <span class="pill-8bit bg-emerald-100 text-emerald-900 px-3 py-1">🎯 <span id="resAcc">100</span>%</span>
+        <span class="pill-8bit bg-amber-100 text-amber-900 px-3 py-1">🪙 +<span id="resCoins">0</span></span>
       </div>
 
-      <div id="catchSection" class="hidden bg-sky-50 border-2 border-slate-800 rounded-2xl p-3 mb-4">
-        <h3 id="catchTitle" class="font-display font-extrabold text-base text-slate-900 mb-2">Chọn 1 Pokémon để thu phục!</h3>
+      <div id="catchSection" class="hidden box-8bit bg-sky-50 p-3 mb-4">
+        <h3 id="catchTitle" class="font-display font-bold text-xl sm:text-2xl text-slate-900 mb-2">Chọn 1 Pokémon để thu phục!</h3>
         <div id="catchGrid" class="grid grid-cols-3 gap-2"></div>
       </div>
 
-      <div class="flex flex-wrap justify-center gap-2">
-        <button id="resMapBtn" class="bg-slate-200 hover:bg-slate-300 text-slate-900 font-extrabold px-4 py-2 rounded-2xl border-2 border-slate-900 shadow">🗺 Bản đồ</button>
-        <button id="resRetryBtn" class="bg-amber-400 hover:bg-amber-500 text-slate-900 font-extrabold px-4 py-2 rounded-2xl border-2 border-slate-900 shadow">↻ Chơi lại</button>
-        <button id="resNextBtn" class="bg-emerald-500 hover:bg-emerald-600 text-white font-extrabold px-4 py-2 rounded-2xl border-2 border-slate-900 shadow">Màn tiếp ➜</button>
+      <div class="flex flex-wrap justify-center gap-2.5">
+        <button id="resMapBtn" class="pill-8bit bg-slate-200 hover:bg-slate-300 text-slate-900 font-extrabold px-4 py-2 flex items-center gap-1.5">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21 3 6"/><line x1="9" y1="3" x2="9" y2="18"/><line x1="15" y1="6" x2="15" y2="21"/></svg>
+          <span>Bản đồ</span>
+        </button>
+        <button id="resRetryBtn" class="pill-8bit bg-amber-400 hover:bg-amber-500 text-slate-900 font-extrabold px-4 py-2">↻ Chơi lại</button>
+        <button id="resNextBtn" class="pill-8bit bg-emerald-500 hover:bg-emerald-600 text-white font-extrabold px-5 py-2">Màn tiếp ➜</button>
       </div>
     </div>
   </div>
@@ -674,7 +681,7 @@
   </div>
 
   <script>
-    // ===================== DANH SÁCH 8 HUẤN LUYỆN VIÊN (SHOWDOWN) =====================
+    // ===================== DANH SÁCH 8 HUẤN LUYỆN VIÊN =====================
     const TRAINERS = [
       { id: 'red',     name: 'Red',     icon: '🧢' },
       { id: 'ethan',   name: 'Ethan',   icon: '🎒' },
@@ -749,26 +756,158 @@
       { name: 'Giải Vô Địch', icon: '🏆', bg: 'linear-gradient(135deg, #eab308, #a16207)', sky: 'linear-gradient(180deg, #f59e0b, #fef08a)', road: '#fef9c3', decos: ['🏆','👑','⭐','✨'] }
     ];
 
-    // ===================== POKÉDEX (PHÂN CẤP 1 / 2 / 3) =====================
-    const POKEDEX = {
-      pikachu:    { id: 'pikachu',    name: 'Pikachu',    icon: '⚡', stage: 1, evolvesTo: 'raichu',     type: 'electric', move: 'Điện 100.000V!' },
-      raichu:     { id: 'raichu',     name: 'Raichu',     icon: '🌩️', stage: 2, evolvesTo: null,         type: 'electric', move: 'Sấm Sét!' },
-      bulbasaur:  { id: 'bulbasaur',  name: 'Bulbasaur',  icon: '🌱', stage: 1, evolvesTo: 'ivysaur',    type: 'grass',    move: 'Phi Tiêu Lá!' },
-      ivysaur:    { id: 'ivysaur',    name: 'Ivysaur',    icon: '🌿', stage: 2, evolvesTo: 'venusaur',   type: 'grass',    move: 'Roi Dây Leo!' },
-      venusaur:   { id: 'venusaur',   name: 'Venusaur',   icon: '🌺', stage: 3, evolvesTo: null,         type: 'grass',    move: 'Tia Năng Lượng!' },
-      charmander: { id: 'charmander', name: 'Charmander', icon: '🔥', stage: 1, evolvesTo: 'charmeleon', type: 'fire',     move: 'Phun Lửa!' },
-      charmeleon: { id: 'charmeleon', name: 'Charmeleon', icon: '🦎', stage: 2, evolvesTo: 'charizard',  type: 'fire',     move: 'Cầu Lửa!' },
-      charizard:  { id: 'charizard',  name: 'Charizard',  icon: '🐉', stage: 3, evolvesTo: null,         type: 'fire',     move: 'Bão Lửa!' },
-      squirtle:   { id: 'squirtle',   name: 'Squirtle',   icon: '💧', stage: 1, evolvesTo: 'wartortle',  type: 'water',    move: 'Súng Nước!' },
-      wartortle:  { id: 'wartortle',  name: 'Wartortle',  icon: '🐢', stage: 2, evolvesTo: 'blastoise',  type: 'water',    move: 'Tia Áp Lực!' },
-      blastoise:  { id: 'blastoise',  name: 'Blastoise',  icon: '🌊', stage: 3, evolvesTo: null,         type: 'water',    move: 'Đại Pháo Nước!' },
-      eevee:      { id: 'eevee',      name: 'Eevee',      icon: '🦊', stage: 1, evolvesTo: 'sylveon',    type: 'normal',   move: 'Tia Sao!' },
-      sylveon:    { id: 'sylveon',    name: 'Sylveon',    icon: '🎀', stage: 2, evolvesTo: null,         type: 'fairy',    move: 'Ánh Trăng!' },
-      gastly:     { id: 'gastly',     name: 'Gastly',     icon: '👻', stage: 1, evolvesTo: 'gengar',     type: 'ghost',    move: 'Bóng Ma!' },
-      gengar:     { id: 'gengar',     name: 'Gengar',     icon: '😈', stage: 2, evolvesTo: null,         type: 'ghost',    move: 'Cầu Bóng Tối!' },
-      snorlax:    { id: 'snorlax',    name: 'Snorlax',    icon: '😴', stage: 2, evolvesTo: null,         type: 'normal',   move: 'Chấn Động!' },
-      dragonite:  { id: 'dragonite',  name: 'Dragonite',  icon: '🐲', stage: 3, evolvesTo: null,         type: 'dragon',   move: 'Hơi Thở Rồng!' }
+    // ===================== POKÉDEX: TRỌN BỘ 151 POKÉMON GEN 1 & 4 CHIÊU THỨC =====================
+    const TYPE_MOVES = {
+      electric: ['⚡', 'Điện 100.000V!'],
+      fire:     ['🔥', 'Phun Lửa!'],
+      water:    ['💧', 'Súng Nước!'],
+      grass:    ['🌿', 'Phi Tiêu Lá!'],
+      ghost:    ['👻', 'Cầu Bóng Tối!'],
+      fairy:    ['✨', 'Ánh Trăng!'],
+      dragon:   ['🐲', 'Hơi Thở Rồng!'],
+      normal:   ['⭐', 'Tia Sao Băng!']
     };
+
+    const TYPE_MOVESET = {
+      electric: [
+        { name: 'Thunderbolt',    vi: 'Điện 100.000V', style: 'bolt' },
+        { name: 'Electro Ball',   vi: 'Cầu Điện',      style: 'barrage' },
+        { name: 'Volt Tackle',    vi: 'Tia Sét Lao',   style: 'beam' },
+        { name: 'Thunder',        vi: 'Thiên Lôi',     style: 'rain' }
+      ],
+      fire: [
+        { name: 'Flamethrower',   vi: 'Phun Lửa',      style: 'beam' },
+        { name: 'Fire Blast',     vi: 'Đại Tự Viêm',   style: 'barrage' },
+        { name: 'Ember',          vi: 'Tia Lửa',       style: 'rain' },
+        { name: 'Flame Wheel',    vi: 'Vòng Lửa',      style: 'ring' }
+      ],
+      water: [
+        { name: 'Hydro Pump',     vi: 'Đại Pháo Nước', style: 'beam' },
+        { name: 'Water Pulse',    vi: 'Sóng Nước',     style: 'ring' },
+        { name: 'Bubble Beam',    vi: 'Tia Bong Bóng', style: 'barrage' },
+        { name: 'Surf',           vi: 'Lướt Sóng',     style: 'rain' }
+      ],
+      grass: [
+        { name: 'Razor Leaf',     vi: 'Phi Tiêu Lá',   style: 'barrage' },
+        { name: 'Solar Beam',     vi: 'Tia Năng Lượng',style: 'beam' },
+        { name: 'Vine Whip',      vi: 'Roi Dây Leo',   style: 'slash' },
+        { name: 'Petal Blizzard', vi: 'Bão Cánh Hoa',  style: 'rain' }
+      ],
+      ghost: [
+        { name: 'Shadow Ball',    vi: 'Cầu Bóng Tối',  style: 'barrage' },
+        { name: 'Shadow Claw',    vi: 'Vuốt Bóng Ma',  style: 'slash' },
+        { name: 'Dark Pulse',     vi: 'Sóng Hắc Ám',   style: 'ring' },
+        { name: 'Night Shade',    vi: 'Bóng Đêm',      style: 'beam' }
+      ],
+      fairy: [
+        { name: 'Moonblast',      vi: 'Ánh Trăng',     style: 'barrage' },
+        { name: 'Dazzling Gleam', vi: 'Hào Quang Tiên',style: 'ring' },
+        { name: 'Fairy Wind',     vi: 'Gió Tiên',      style: 'rain' },
+        { name: 'Draining Kiss',  vi: 'Tia Ánh Sáng',  style: 'beam' }
+      ],
+      dragon: [
+        { name: 'Dragon Pulse',   vi: 'Hơi Thở Rồng',  style: 'beam' },
+        { name: 'Draco Meteor',   vi: 'Mưa Sao Rồng',  style: 'rain' },
+        { name: 'Dragon Claw',    vi: 'Vuốt Rồng',     style: 'slash' },
+        { name: 'Outrage',        vi: 'Cuồng Nộ',      style: 'ring' }
+      ],
+      normal: [
+        { name: 'Swift',          vi: 'Tia Sao Băng',  style: 'barrage' },
+        { name: 'Hyper Beam',     vi: 'Siêu Tia Sáng', style: 'beam' },
+        { name: 'Slash',          vi: 'Chém Mạnh',     style: 'slash' },
+        { name: 'Body Slam',      vi: 'Chấn Động',     style: 'ring' }
+      ]
+    };
+
+    const POKEMON_SIGNATURE_MOVES = {
+      pikachu:   [{ name:'Thunderbolt', vi:'Điện 100.000V', style:'bolt' }, { name:'Volt Tackle', vi:'Tia Sét Lao', style:'beam' }, { name:'Iron Tail', vi:'Đuôi Sắt', style:'slash' }, { name:'Electro Ball', vi:'Cầu Điện', style:'barrage' }],
+      charizard: [{ name:'Flamethrower', vi:'Phun Lửa', style:'beam' }, { name:'Blast Burn', vi:'Bão Lửa', style:'ring' }, { name:'Fire Blast', vi:'Đại Tự Viêm', style:'barrage' }, { name:'Air Slash', vi:'Chém Gió', style:'slash' }],
+      blastoise: [{ name:'Hydro Pump', vi:'Đại Pháo Nước', style:'beam' }, { name:'Hydro Cannon', vi:'Pháo Thủy Lực', style:'barrage' }, { name:'Surf', vi:'Lướt Sóng', style:'rain' }, { name:'Water Pulse', vi:'Sóng Nước', style:'ring' }],
+      venusaur:  [{ name:'Solar Beam', vi:'Tia Năng Lượng', style:'beam' }, { name:'Razor Leaf', vi:'Phi Tiêu Lá', style:'barrage' }, { name:'Vine Whip', vi:'Roi Dây Leo', style:'slash' }, { name:'Petal Dance', vi:'Vũ Điệu Hoa', style:'rain' }],
+      gengar:    [{ name:'Shadow Ball', vi:'Cầu Bóng Tối', style:'barrage' }, { name:'Shadow Claw', vi:'Vuốt Bóng Ma', style:'slash' }, { name:'Sludge Bomb', vi:'Bom Độc', style:'rain' }, { name:'Dark Pulse', vi:'Sóng Hắc Ám', style:'ring' }],
+      dragonite: [{ name:'Draco Meteor', vi:'Mưa Sao Rồng', style:'rain' }, { name:'Dragon Claw', vi:'Vuốt Rồng', style:'slash' }, { name:'Hyper Beam', vi:'Siêu Tia Sáng', style:'beam' }, { name:'Dragon Pulse', vi:'Hơi Thở Rồng', style:'barrage' }],
+      mewtwo:    [{ name:'Psystrike', vi:'Tâm Linh Đột Kích', style:'beam' }, { name:'Shadow Ball', vi:'Cầu Bóng Tối', style:'barrage' }, { name:'Aura Sphere', vi:'Cầu Khí Công', style:'ring' }, { name:'Psychic', vi:'Niệm Lực', style:'rain' }],
+      articuno:  [{ name:'Ice Beam', vi:'Tia Băng', style:'beam' }, { name:'Blizzard', vi:'Bão Tuyết', style:'rain' }, { name:'Hurricane', vi:'Lốc Xoáy', style:'ring' }, { name:'Freeze-Dry', vi:'Đóng Băng', style:'slash' }],
+      zapdos:    [{ name:'Thunderbolt', vi:'Điện 100.000V', style:'bolt' }, { name:'Thunder', vi:'Thiên Lôi', style:'rain' }, { name:'Zap Cannon', vi:'Pháo Điện', style:'beam' }, { name:'Drill Peck', vi:'Mỏ Khoan', style:'slash' }],
+      moltres:   [{ name:'Fire Blast', vi:'Đại Tự Viêm', style:'barrage' }, { name:'Flamethrower', vi:'Phun Lửa', style:'beam' }, { name:'Heat Wave', vi:'Sóng Nhiệt', style:'ring' }, { name:'Sky Attack', vi:'Đột Kích Trời', style:'slash' }]
+    };
+
+    const GEN1_DATA = [
+      [1,'bulbasaur','Bulbasaur','grass',1,'ivysaur'],[2,'ivysaur','Ivysaur','grass',2,'venusaur'],[3,'venusaur','Venusaur','grass',3,null],
+      [4,'charmander','Charmander','fire',1,'charmeleon'],[5,'charmeleon','Charmeleon','fire',2,'charizard'],[6,'charizard','Charizard','fire',3,null],
+      [7,'squirtle','Squirtle','water',1,'wartortle'],[8,'wartortle','Wartortle','water',2,'blastoise'],[9,'blastoise','Blastoise','water',3,null],
+      [10,'caterpie','Caterpie','grass',1,'metapod'],[11,'metapod','Metapod','grass',2,'butterfree'],[12,'butterfree','Butterfree','grass',3,null],
+      [13,'weedle','Weedle','grass',1,'kakuna'],[14,'kakuna','Kakuna','grass',2,'beedrill'],[15,'beedrill','Beedrill','grass',3,null],
+      [16,'pidgey','Pidgey','normal',1,'pidgeotto'],[17,'pidgeotto','Pidgeotto','normal',2,'pidgeot'],[18,'pidgeot','Pidgeot','normal',3,null],
+      [19,'rattata','Rattata','normal',1,'raticate'],[20,'raticate','Raticate','normal',2,null],
+      [21,'spearow','Spearow','normal',1,'fearow'],[22,'fearow','Fearow','normal',2,null],
+      [23,'ekans','Ekans','ghost',1,'arbok'],[24,'arbok','Arbok','ghost',2,null],
+      [25,'pikachu','Pikachu','electric',1,'raichu'],[26,'raichu','Raichu','electric',2,null],
+      [27,'sandshrew','Sandshrew','normal',1,'sandslash'],[28,'sandslash','Sandslash','normal',2,null],
+      [29,'nidoranf','Nidoran♀','ghost',1,'nidorina'],[30,'nidorina','Nidorina','ghost',2,'nidoqueen'],[31,'nidoqueen','Nidoqueen','ghost',3,null],
+      [32,'nidoranm','Nidoran♂','ghost',1,'nidorino'],[33,'nidorino','Nidorino','ghost',2,'nidoking'],[34,'nidoking','Nidoking','ghost',3,null],
+      [35,'clefairy','Clefairy','fairy',1,'clefable'],[36,'clefable','Clefable','fairy',2,null],
+      [37,'vulpix','Vulpix','fire',1,'ninetales'],[38,'ninetales','Ninetales','fire',2,null],
+      [39,'jigglypuff','Jigglypuff','fairy',1,'wigglytuff'],[40,'wigglytuff','Wigglytuff','fairy',2,null],
+      [41,'zubat','Zubat','ghost',1,'golbat'],[42,'golbat','Golbat','ghost',2,null],
+      [43,'oddish','Oddish','grass',1,'gloom'],[44,'gloom','Gloom','grass',2,'vileplume'],[45,'vileplume','Vileplume','grass',3,null],
+      [46,'paras','Paras','grass',1,'parasect'],[47,'parasect','Parasect','grass',2,null],
+      [48,'venonat','Venonat','grass',1,'venomoth'],[49,'venomoth','Venomoth','grass',2,null],
+      [50,'diglett','Diglett','normal',1,'dugtrio'],[51,'dugtrio','Dugtrio','normal',2,null],
+      [52,'meowth','Meowth','normal',1,'persian'],[53,'persian','Persian','normal',2,null],
+      [54,'psyduck','Psyduck','water',1,'golduck'],[55,'golduck','Golduck','water',2,null],
+      [56,'mankey','Mankey','normal',1,'primeape'],[57,'primeape','Primeape','normal',2,null],
+      [58,'growlithe','Growlithe','fire',1,'arcanine'],[59,'arcanine','Arcanine','fire',2,null],
+      [60,'poliwag','Poliwag','water',1,'poliwhirl'],[61,'poliwhirl','Poliwhirl','water',2,'poliwrath'],[62,'poliwrath','Poliwrath','water',3,null],
+      [63,'abra','Abra','ghost',1,'kadabra'],[64,'kadabra','Kadabra','ghost',2,'alakazam'],[65,'alakazam','Alakazam','ghost',3,null],
+      [66,'machop','Machop','normal',1,'machoke'],[67,'machoke','Machoke','normal',2,'machamp'],[68,'machamp','Machamp','normal',3,null],
+      [69,'bellsprout','Bellsprout','grass',1,'weepinbell'],[70,'weepinbell','Weepinbell','grass',2,'victreebel'],[71,'victreebel','Victreebel','grass',3,null],
+      [72,'tentacool','Tentacool','water',1,'tentacruel'],[73,'tentacruel','Tentacruel','water',2,null],
+      [74,'geodude','Geodude','normal',1,'graveler'],[75,'graveler','Graveler','normal',2,'golem'],[76,'golem','Golem','normal',3,null],
+      [77,'ponyta','Ponyta','fire',1,'rapidash'],[78,'rapidash','Rapidash','fire',2,null],
+      [79,'slowpoke','Slowpoke','water',1,'slowbro'],[80,'slowbro','Slowbro','water',2,null],
+      [81,'magnemite','Magnemite','electric',1,'magneton'],[82,'magneton','Magneton','electric',2,null],
+      [83,'farfetchd','Farfetch’d','normal',1,null],
+      [84,'doduo','Doduo','normal',1,'dodrio'],[85,'dodrio','Dodrio','normal',2,null],
+      [86,'seel','Seel','water',1,'dewgong'],[87,'dewgong','Dewgong','water',2,null],
+      [88,'grimer','Grimer','ghost',1,'muk'],[89,'muk','Muk','ghost',2,null],
+      [90,'shellder','Shellder','water',1,'cloyster'],[91,'cloyster','Cloyster','water',2,null],
+      [92,'gastly','Gastly','ghost',1,'haunter'],[93,'haunter','Haunter','ghost',2,'gengar'],[94,'gengar','Gengar','ghost',3,null],
+      [95,'onix','Onix','normal',1,null],
+      [96,'drowzee','Drowzee','ghost',1,'hypno'],[97,'hypno','Hypno','ghost',2,null],
+      [98,'krabby','Krabby','water',1,'kingler'],[99,'kingler','Kingler','water',2,null],
+      [100,'voltorb','Voltorb','electric',1,'electrode'],[101,'electrode','Electrode','electric',2,null],
+      [102,'exeggcute','Exeggcute','grass',1,'exeggutor'],[103,'exeggutor','Exeggutor','grass',2,null],
+      [104,'cubone','Cubone','normal',1,'marowak'],[105,'marowak','Marowak','normal',2,null],
+      [106,'hitmonlee','Hitmonlee','normal',2,null],[107,'hitmonchan','Hitmonchan','normal',2,null],
+      [108,'lickitung','Lickitung','normal',1,null],
+      [109,'koffing','Koffing','ghost',1,'weezing'],[110,'weezing','Weezing','ghost',2,null],
+      [111,'rhyhorn','Rhyhorn','normal',1,'rhydon'],[112,'rhydon','Rhydon','normal',2,null],
+      [113,'chansey','Chansey','fairy',2,null],[114,'tangela','Tangela','grass',1,null],[115,'kangaskhan','Kangaskhan','normal',2,null],
+      [116,'horsea','Horsea','water',1,'seadra'],[117,'seadra','Seadra','water',2,null],
+      [118,'goldeen','Goldeen','water',1,'seaking'],[119,'seaking','Seaking','water',2,null],
+      [120,'staryu','Staryu','water',1,'starmie'],[121,'starmie','Starmie','water',2,null],
+      [122,'mrmime','Mr. Mime','fairy',2,null],[123,'scyther','Scyther','grass',2,null],[124,'jynx','Jynx','fairy',2,null],
+      [125,'electabuzz','Electabuzz','electric',2,null],[126,'magmar','Magmar','fire',2,null],[127,'pinsir','Pinsir','grass',2,null],
+      [128,'tauros','Tauros','normal',2,null],[129,'magikarp','Magikarp','water',1,'gyarados'],[130,'gyarados','Gyarados','water',2,null],
+      [131,'lapras','Lapras','water',2,null],[132,'ditto','Ditto','normal',1,null],
+      [133,'eevee','Eevee','normal',1,'vaporeon'],[134,'vaporeon','Vaporeon','water',2,null],[135,'jolteon','Jolteon','electric',2,null],[136,'flareon','Flareon','fire',2,null],
+      [137,'porygon','Porygon','normal',1,null],[138,'omanyte','Omanyte','water',1,'omastar'],[139,'omastar','Omastar','water',2,null],
+      [140,'kabuto','Kabuto','water',1,'kabutops'],[141,'kabutops','Kabutops','water',2,null],[142,'aerodactyl','Aerodactyl','dragon',2,null],
+      [143,'snorlax','Snorlax','normal',2,null],
+      [144,'articuno','Articuno','water',3,null,true],[145,'zapdos','Zapdos','electric',3,null,true],[146,'moltres','Moltres','fire',3,null,true],
+      [147,'dratini','Dratini','dragon',1,'dragonair'],[148,'dragonair','Dragonair','dragon',2,'dragonite'],[149,'dragonite','Dragonite','dragon',3,null],
+      [150,'mewtwo','Mewtwo','ghost',3,null,true],[151,'mew','Mew','fairy',3,null,true]
+    ];
+
+    const POKEDEX = {};
+    GEN1_DATA.forEach(([num, id, name, type, stage, evolvesTo, isLegendary]) => {
+      const [icon, move] = TYPE_MOVES[type] || TYPE_MOVES.normal;
+      const moves = POKEMON_SIGNATURE_MOVES[id] || TYPE_MOVESET[type] || TYPE_MOVESET.normal;
+      POKEDEX[id] = { num, id, name, icon, stage, evolvesTo, type, move, moves, isLegendary: !!isLegendary };
+    });
+    const LEGENDARY_BOSSES = ['articuno', 'zapdos', 'moltres', 'mewtwo', 'mew'];
+    const pokeMoveCounter = {};
 
     const TYPE_FX = {
       electric: { colors: ['#facc15', '#ea580c', '#0f172a'], bg: '#fef08a', text: '#713f12', beam: 'linear-gradient(90deg, #ea580c, #facc15, #ffffff)' },
@@ -853,15 +992,17 @@
 
       const count = isBoss ? 6 : Math.min(14, 7 + Math.floor(lv / 15));
       const speed = 58 + lv * 0.95 + (isBoss ? 18 : 0);
+      const bossId = isBoss ? LEGENDARY_BOSSES[(Math.floor(lv / 10) - 1) % LEGENDARY_BOSSES.length] : null;
       return {
         index: i,
         number: lv,
         isBoss,
+        bossId,
         isVietnamese: lv >= 50,
         pool,
         count,
         speed,
-        title: isBoss ? `Boss Màn ${lv}${lv >= 50 ? ' (TV)' : ''}` : `${MAP_ZONES[Math.floor(i / 10)].name}${lv >= 50 ? ' • Tiếng Việt' : ''}`
+        title: isBoss ? `Boss ${POKEDEX[bossId].name}${lv >= 50 ? ' (TV)' : ''}` : `${MAP_ZONES[Math.floor(i / 10)].name}${lv >= 50 ? ' • Tiếng Việt' : ''}`
       };
     });
 
@@ -1003,6 +1144,7 @@
 
     const trackScene = document.getElementById('trackScene');
     const sceneDecoLayer = document.getElementById('sceneDecoLayer');
+    const bossSpriteEl = document.getElementById('bossSpriteEl');
     const sceneFence = document.getElementById('sceneFence');
     const sceneRoad = document.getElementById('sceneRoad');
     const ashWrapper = document.getElementById('ashWrapper');
@@ -1103,11 +1245,17 @@
       attackerTurn++;
       const poke = POKEDEX[attackerId] || POKEDEX.pikachu;
       const fx = TYPE_FX[poke.type] || TYPE_FX.normal;
+      const moves = poke.moves || TYPE_MOVESET[poke.type] || TYPE_MOVESET.normal;
+      const moveIdx = (pokeMoveCounter[poke.id] || 0) % moves.length;
+      pokeMoveCounter[poke.id] = moveIdx + 1;
+      const activeMove = moves[moveIdx];
 
       const startX = 96;
       const startY = 196;
       const dx = targetX - startX;
       const dy = targetY - startY;
+      const dist = Math.max(40, Math.hypot(dx, dy));
+      const angleDeg = (Math.atan2(dy, dx) * 180) / Math.PI;
 
       // Rung nhẹ màn hình & chớp sáng theo hệ kiểu Pokémon Showdown
       trackScene.classList.remove('shake-hit');
@@ -1129,14 +1277,12 @@
       particlesLayer.appendChild(ring);
       setTimeout(() => ring.remove(), 430);
 
-      if (poke.type === 'electric') {
-        // Làm tối nhẹ bầu trời chớp nhoáng để tia sét nổi bật rực rỡ
+      if (activeMove.style === 'bolt') {
         const dim = document.createElement('div');
         dim.className = 'sky-dim-overlay';
         particlesLayer.appendChild(dim);
         setTimeout(() => dim.remove(), 450);
 
-        // Tia sét chính đánh thẳng từ trên trời xuống với lõi trắng + viền vàng phát quang + viền đen nhẹ
         const h = Math.max(150, targetY + 12);
         const w = 96;
         const mainPts = [
@@ -1171,7 +1317,6 @@
         particlesLayer.appendChild(bolt);
         setTimeout(() => bolt.remove(), 520);
 
-        // Tia lửa điện li ti bắn tung tóe quanh điểm va chạm
         for (let i = 0; i < 10; i++) {
           const sp = document.createElement('div');
           sp.className = 'absolute w-2.5 h-1 bg-yellow-300 border border-slate-900';
@@ -1185,84 +1330,91 @@
             { transform: `rotate(${ang}rad) translate(${d}px,0) scale(0.2)`, opacity: 0 }
           ], { duration: 380, easing: 'ease-out' }).onfinish = () => sp.remove();
         }
-      } else if (poke.type === 'fire') {
-        const fireSvg = `<svg width="40" height="40" viewBox="0 0 12 12" shape-rendering="crispEdges">
-          <rect x="3" y="1" width="6" height="10" fill="#0f172a"/>
-          <rect x="1" y="3" width="10" height="6" fill="#0f172a"/>
-          <rect x="2" y="3" width="8" height="6" fill="#dc2626"/>
-          <rect x="3" y="4" width="6" height="4" fill="#f97316"/>
-          <rect x="5" y="5" width="3" height="2" fill="#fef08a"/>
-        </svg>`;
-        for (let i = 0; i < 5; i++) {
-          const proj = document.createElement('div');
-          proj.className = 'pixel-projectile';
-          proj.style.left = `${startX}px`;
-          proj.style.top = `${startY - 20 + (i - 2) * 8}px`;
-          proj.innerHTML = fireSvg;
-          particlesLayer.appendChild(proj);
-          proj.animate([
-            { transform: 'translate(0, 0) scale(0.7)' },
-            { transform: `translate(${dx - 16}px, ${dy}px) rotate(220deg) scale(1.35)` }
-          ], { duration: 340 + i * 65, delay: i * 45, easing: 'ease-out' }).onfinish = () => proj.remove();
-        }
-      } else if (poke.type === 'water') {
-        const dist = Math.max(40, Math.hypot(dx, dy));
-        const angleDeg = (Math.atan2(dy, dx) * 180) / Math.PI;
+      } else if (activeMove.style === 'beam') {
         const beam = document.createElement('div');
         beam.className = 'attack-beam rounded-full';
         beam.style.left = `${startX}px`;
-        beam.style.top = `${startY - 14}px`;
+        beam.style.top = `${startY - 16}px`;
         beam.style.width = `${dist}px`;
-        beam.style.height = '28px';
+        beam.style.height = '32px';
         beam.style.background = fx.beam;
         beam.style.transform = `rotate(${angleDeg}deg)`;
         particlesLayer.appendChild(beam);
         setTimeout(() => beam.remove(), 520);
-      } else if (poke.type === 'grass') {
-        const leafSvg = `<svg width="36" height="36" viewBox="0 0 12 12" shape-rendering="crispEdges">
-          <rect x="2" y="6" width="2" height="2" fill="#14532d"/>
-          <rect x="4" y="4" width="4" height="4" fill="#16a34a"/>
-          <rect x="6" y="2" width="4" height="4" fill="#22c55e"/>
-          <rect x="8" y="2" width="2" height="2" fill="#bbf7d0"/>
-        </svg>`;
+      } else if (activeMove.style === 'rain') {
+        for (let i = 0; i < 6; i++) {
+          const drop = document.createElement('div');
+          drop.className = 'pixel-projectile';
+          drop.style.left = `${targetX - 42 + i * 16}px`;
+          drop.style.top = '0px';
+          drop.innerHTML = `<svg width="26" height="36" viewBox="0 0 12 16" shape-rendering="crispEdges"><rect x="4" y="0" width="4" height="12" fill="${fx.colors[0]}"/><rect x="5" y="2" width="2" height="10" fill="#ffffff"/></svg>`;
+          particlesLayer.appendChild(drop);
+          drop.animate([
+            { transform: 'translate(0,-10px) scale(0.9)', opacity: 0.9 },
+            { transform: `translate(0,${targetY}px) scale(1.25)`, opacity: 1 }
+          ], { duration: 280 + i * 35, delay: i * 30, easing: 'ease-in' }).onfinish = () => drop.remove();
+        }
+      } else if (activeMove.style === 'slash') {
+        for (let i = 0; i < 3; i++) {
+          const s = document.createElement('div');
+          s.className = 'absolute pointer-events-none';
+          s.style.left = `${targetX - 45}px`;
+          s.style.top = `${targetY - 40 + i * 14}px`;
+          s.style.width = '90px';
+          s.style.height = '10px';
+          s.style.borderRadius = '9999px';
+          s.style.background = `linear-gradient(90deg, transparent, ${fx.colors[0]}, #ffffff, ${fx.colors[1]}, transparent)`;
+          s.style.transform = `rotate(${-35 + i * 22}deg)`;
+          s.style.zIndex = '29';
+          particlesLayer.appendChild(s);
+          s.animate([
+            { opacity: 1, transform: `rotate(${-35 + i * 22}deg) scaleX(0.2)` },
+            { opacity: 0, transform: `rotate(${-35 + i * 22}deg) scaleX(1.3)` }
+          ], { duration: 260, delay: i * 50, easing: 'ease-out' }).onfinish = () => s.remove();
+        }
+      } else if (activeMove.style === 'ring') {
+        for (let i = 0; i < 3; i++) {
+          const r = document.createElement('div');
+          r.className = 'impact-ring';
+          r.style.left = `${targetX}px`;
+          r.style.top = `${targetY}px`;
+          r.style.borderColor = fx.colors[i % fx.colors.length];
+          r.style.borderStyle = i % 2 === 0 ? 'solid' : 'dashed';
+          r.style.animationDelay = `${i * 75}ms`;
+          particlesLayer.appendChild(r);
+          setTimeout(() => r.remove(), 460 + i * 75);
+        }
+      } else {
+        const isStar = poke.type === 'normal' || poke.type === 'fairy';
+        const projSvg = isStar
+          ? `<svg width="38" height="38" viewBox="0 0 24 24" fill="${fx.colors[1]}" stroke="#0f172a" stroke-width="2"><polygon points="12 2 15 9 22 9.5 16.5 14 18.2 21 12 17.2 5.8 21 7.5 14 2 9.5 9 9 12 2"/></svg>`
+          : `<svg width="40" height="40" viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="4" y="2" width="8" height="12" fill="#0f172a"/><rect x="2" y="4" width="12" height="8" fill="#0f172a"/><rect x="4" y="4" width="8" height="8" fill="${fx.colors[1]}"/><rect x="6" y="6" width="4" height="4" fill="#ffffff"/></svg>`;
         for (let i = 0; i < 4; i++) {
           const proj = document.createElement('div');
           proj.className = 'pixel-projectile';
           proj.style.left = `${startX}px`;
-          proj.style.top = `${startY - 18 + (i - 1.5) * 14}px`;
-          proj.innerHTML = leafSvg;
+          proj.style.top = `${startY - 20 + (i - 1.5) * 12}px`;
+          proj.innerHTML = projSvg;
           particlesLayer.appendChild(proj);
           proj.animate([
-            { transform: 'translate(0, 0) rotate(0deg)' },
-            { transform: `translate(${dx - 14}px, ${dy}px) rotate(720deg) scale(1.2)` }
-          ], { duration: 360 + i * 55, delay: i * 40, easing: 'ease-in-out' }).onfinish = () => proj.remove();
+            { transform: 'translate(0,0) scale(0.75) rotate(0deg)' },
+            { transform: `translate(${dx - 12}px,${dy}px) scale(1.25) rotate(540deg)` }
+          ], { duration: 340 + i * 50, delay: i * 35, easing: 'ease-out' }).onfinish = () => proj.remove();
         }
-      } else {
-        const swirl = document.createElement('div');
-        swirl.className = 'impact-ring';
-        swirl.style.left = `${targetX}px`;
-        swirl.style.top = `${targetY}px`;
-        swirl.style.width = '92px';
-        swirl.style.height = '92px';
-        swirl.style.borderColor = fx.colors[0];
-        swirl.style.borderStyle = 'dashed';
-        particlesLayer.appendChild(swirl);
-        setTimeout(() => swirl.remove(), 480);
       }
 
-      // Callout badge có sprite Pokémon to rõ nét
       const callout = document.createElement('div');
       callout.className = 'move-callout flex items-center gap-1.5';
       callout.style.left = `${targetX}px`;
       callout.style.top = `${Math.max(40, targetY - 78)}px`;
       callout.style.background = fx.bg;
       callout.style.color = fx.text;
-      callout.innerHTML = `${getPokeSprite(poke.id, 34)} <span>${saveData.trainerName || 'Ash'} • ${poke.name}: ${poke.move}</span>`;
+      callout.innerHTML = `${getPokeSprite(poke.id, 34)} <span>${saveData.trainerName || 'Ash'} • ${poke.name}: ${activeMove.vi}!</span>`;
       particlesLayer.appendChild(callout);
       setTimeout(() => callout.remove(), 1250);
 
       spawnBurst(targetX, targetY, fx.colors);
-      return poke;
+      return { ...poke, move: activeMove.vi };
     }
 
     function highlightNextKey() {
@@ -1343,6 +1495,7 @@
         `;
         card.onclick = () => {
           trainerModal.dataset.selectedId = tr.id;
+          trainerNameInput.value = tr.name;
           renderTrainerModal();
         };
         trainerGrid.appendChild(card);
@@ -1519,11 +1672,22 @@
         sceneDecoLayer.appendChild(d);
       }
 
-      // Companion strip (sprite Pokémon to, rõ nét)
       companionStrip.innerHTML = `<span>Đội hình:</span>` + saveData.team.map(id => {
         const p = POKEDEX[id];
         return p ? `<span title="${p.name}" class="inline-flex items-center">${getPokeSprite(id, 44)}</span>` : '';
       }).join('');
+
+      if (bossSpriteEl) {
+        if (lv.isBoss && lv.bossId) {
+          const bp = POKEDEX[lv.bossId];
+          bossSpriteEl.classList.remove('hidden');
+          bossSpriteEl.classList.add('flex');
+          bossSpriteEl.innerHTML = `<span class="bg-red-600 text-white text-xs font-extrabold px-2.5 py-0.5 rounded-full border-2 border-slate-900 mb-1 shadow">👑 BOSS ${bp.name}</span>${getPokeSprite(bp.id, 86)}`;
+        } else {
+          bossSpriteEl.classList.add('hidden');
+          bossSpriteEl.classList.remove('flex');
+        }
+      }
 
       hudLevelBadge.textContent = `Màn ${lv.number}`;
       hudLevelTitle.textContent = lv.title;
@@ -1741,7 +1905,21 @@
 
       if (won) {
         const evolvable = saveData.collection.filter(id => POKEDEX[id] && POKEDEX[id].evolvesTo && !saveData.collection.includes(POKEDEX[id].evolvesTo));
-        if (lv.number % 10 === 0 && evolvable.length > 0) {
+        if (lv.isBoss && lv.bossId) {
+          const bp = POKEDEX[lv.bossId];
+          catchSection.classList.remove('hidden');
+          catchTitle.textContent = `👑 Thu phục Huyền Thoại ${bp.name}!`;
+          const card = document.createElement('button');
+          card.className = 'col-span-3 box-8bit bg-amber-100 hover:bg-amber-200 p-3 flex flex-col items-center';
+          card.innerHTML = `${getPokeSprite(bp.id, 78)}<span class="text-sm font-extrabold mt-1">${bp.name} (Huyền Thoại)</span>`;
+          card.onclick = () => {
+            if (!saveData.collection.includes(bp.id)) saveData.collection.push(bp.id);
+            if (saveData.team.length < 6 && !saveData.team.includes(bp.id)) saveData.team.push(bp.id);
+            persistSave();
+            catchSection.classList.add('hidden');
+          };
+          catchGrid.appendChild(card);
+        } else if (lv.number % 10 === 0 && evolvable.length > 0) {
           catchSection.classList.remove('hidden');
           catchTitle.textContent = '✨ Mốc 10 màn! Chọn 1 Pokémon để Tiến hóa:';
           evolvable.slice(0, 3).forEach(id => {
@@ -1761,13 +1939,13 @@
           });
         } else {
           const maxStage = lv.number <= 20 ? 1 : (lv.number <= 50 ? 2 : 3);
-          const pool = Object.values(POKEDEX).filter(p => p.stage <= maxStage);
+          const pool = Object.values(POKEDEX).filter(p => !p.isLegendary && p.stage <= maxStage);
           const shuffled = pool.sort(() => 0.5 - Math.random()).slice(0, 3);
           catchSection.classList.remove('hidden');
-          catchTitle.textContent = `Chọn 1 Pokémon (Cấp ≤ ${maxStage}) để thu phục:`;
+          catchTitle.textContent = `Chọn 1 Pokémon Gen 1 (Cấp ≤ ${maxStage}) để thu phục:`;
           shuffled.forEach(p => {
             const card = document.createElement('button');
-            card.className = 'bg-white hover:bg-sky-100 border-2 border-slate-800 rounded-xl p-2 flex flex-col items-center shadow-sm';
+            card.className = 'pill-8bit bg-white hover:bg-sky-100 p-2 flex flex-col items-center';
             card.innerHTML = `${getPokeSprite(p.id, 64)}<span class="text-xs font-extrabold">${p.name}</span><span class="text-[10px] text-slate-500">Cấp ${p.stage}</span>`;
             card.onclick = () => {
               if (!saveData.collection.includes(p.id)) saveData.collection.push(p.id);
